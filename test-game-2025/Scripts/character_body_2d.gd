@@ -10,15 +10,15 @@ func _process(delta)-> void:
 	pass
 	print(global_position)
 	match cur_state:
-		State.CIRCLE:	
+		State.CIRCLE:
 			velocity = Vector2.ZERO
-			if Input.is_key_pressed(KEY_D):
+			if Input.is_action_pressed("right"):
 				velocity += Vector2.RIGHT * speed
-			if Input.is_key_pressed(KEY_A):
+			if Input.is_action_pressed("left"):
 				velocity += Vector2.LEFT * speed
-			if Input.is_key_pressed(KEY_W):
+			if Input.is_action_pressed("up"):
 				velocity += Vector2.UP * speed
-			if Input.is_key_pressed(KEY_S):
+			if Input.is_action_pressed("down"):
 				velocity += Vector2.DOWN * speed
 		State.SEATED:
 			hit_box.disabled = true
