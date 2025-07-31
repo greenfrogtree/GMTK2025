@@ -28,22 +28,10 @@ func _process(_delta)-> void:
 			velocity = Vector2.ZERO
 	move_and_slide()
 
-
-#func sit(chair):
-	#if chair.taken == true:
-		#return
-	#if cur_state == State.SEATED:
-		#return
-	#global_position = chair.global_position
-	#cur_state = State.SEATED
-	#chair.taken = true
-	#chair.occupant = self
-	#print('sat')
-#func unsit():
-	#cur_state = State.CIRCLE
-
 func am_i_going_to_die():
 	if cur_state == State.CIRCLE:
 		SignalBus.get_eaten.emit(self)
 		await get_tree().create_timer(2).timeout
 		SignalBus.fail.emit()
+	#if the player is dying from going out of the Area,
+	#the animation and fail.emit() is done by the Area

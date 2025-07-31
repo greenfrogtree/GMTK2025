@@ -17,7 +17,6 @@ func _ready()->void:
 
 
 func eject()->void:
-	print(occupant)
 	sit_detector.get_child(0).disabled = true
 	hit_box.disabled = false
 	if occupant == null:
@@ -27,7 +26,6 @@ func eject()->void:
 		body = occupant.get_child(0)
 	if moveTween and moveTween.is_valid():
 		moveTween.kill()
-	#moveTween = create_tween()
 	occupant.hit_box.disabled = false
 	
 	moveTween = create_tween()

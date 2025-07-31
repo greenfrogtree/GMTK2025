@@ -6,6 +6,7 @@ var target_pos : Vector2
 var start_position : Vector2
 var holding := false
 func _ready():
+	#await get_tree().create_timer(0.01).timeout 
 	death_animation_1(target)
 ##enemy sticks to the Marker2D's position
 ##search's for the current target's position even if it's moving
@@ -23,10 +24,11 @@ func _process(delta: float) -> void:
 		target.queue_free()
 		self.queue_free()
 	else:
-		var target_pos = target.global_position
+		
+		target_pos = target.global_position
+		
 		if "enemy_character_body" in target:
 			target_pos = target.enemy_character_body.global_position
-			
 		global_position = lerp(global_position, target_pos, delta*5)
 		
 		await get_tree().create_timer(1).timeout
@@ -36,6 +38,7 @@ func _process(delta: float) -> void:
 ##gets the basic parameters needed for the animation
 func death_animation_1(target_anim : Node2D):
 	target = target_anim
+	target_pos = target.global_position
 	#gets a random position on the sides of the camera
 	var pathFollow : PathFollow2D
 	if target_pos < camera.get_target_position():
