@@ -9,7 +9,8 @@ func _process(delta: float) -> void:
 		else:
 			music_start()
 			music_on = true
-	
+
+#region Music start and stop functio n s
 func music_stop():
 	SignalBus.emit_signal("music_stopped")
 	for chair in Global.chairs:

@@ -8,9 +8,10 @@ resource_local_to_scene = true
 radius = 12.0416
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yohk1"]
-radius = 26.0
+radius = 15.5242
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("sit_detector", "ejection_point")]
+scale = Vector2(0.8, 0.8)
 script = ExtResource("1_kh1t1")
 sit_detector = NodePath("SitRange")
 ejection_point = NodePath("EjectionPoint")

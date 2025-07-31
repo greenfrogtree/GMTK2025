@@ -22,8 +22,9 @@ func _process(delta)-> void:
 		State.SITTING:
 			velocity = Vector2.ZERO
 	move_and_slide()
+
+
 func sit(chair):
-	
 	if chair.taken == true:
 		return
 	if cur_state == State.SITTING:
