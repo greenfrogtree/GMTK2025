@@ -32,7 +32,6 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		taken = true
 		occupant = body
 		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
-		moveTween.play()
 
 
 
