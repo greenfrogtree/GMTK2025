@@ -9,6 +9,7 @@ func _ready()->void:
 	
 func _process(delta)-> void:
 	pass
+	print(global_position)
 	match cur_state:
 		State.CIRCLE:	
 			velocity = Vector2.ZERO
