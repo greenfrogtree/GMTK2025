@@ -3,6 +3,7 @@ class_name Chair extends Node2D
 @export var hit_box: CollisionShape2D
 @export var ejection_point:Node2D
 @export var sitting_point: Node2D
+@export var tween_duration: float
 var taken = false
 var occupant
 var moveTween: Tween
@@ -23,14 +24,13 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 			return
 		#for smooth movement
 		hit_box.disabled = true
+		body.hit_box.disabled = true
 		body.cur_state = body.State.SEATED
 		taken = true
 		occupant = body
-		moveTween.tween_property(body, "global_position", sitting_point.global_position,100.0/body.speed)
-		
-		body.hit_box.disabled = true
+		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
 		moveTween.play()
-		body.global_position = sitting_point.global_position
+		#body.global_position = sitting_point.global_position
 		
 
 
