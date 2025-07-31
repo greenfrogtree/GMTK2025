@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://dfobtd0o27fa0"]
+
+[ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://chair.gd" id="1_kh1t1"]
+[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_np02i"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ay6m1"]
+resource_local_to_scene = true
+radius = 12.0416
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yohk1"]
+radius = 26.0
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sit_detector", "ejection_point")]
+script = ExtResource("1_kh1t1")
+sit_detector = NodePath("SitRange")
+ejection_point = NodePath("EjectionPoint")
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 1, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_np02i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_ay6m1")
+
+[node name="SitRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SitRange"]
+shape = SubResource("CircleShape2D_yohk1")
+disabled = true
+
+[node name="EjectionPoint" type="Node2D" parent="."]
+position = Vector2(0, -42)
+
+[connection signal="body_entered" from="SitRange" to="." method="_on_sit_range_body_entered"]
