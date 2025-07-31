@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dkjey73c58r3"]
+[gd_scene load_steps=5 format=3 uid="uid://dkjey73c58r3"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_epypp"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="2_6whob"]
@@ -13,41 +13,12 @@ point_count = 9
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_epypp")
+chairs_radius = 50
+chairs_num = 8
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_6whob")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-
-[node name="Node2D" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(0, -50)
-
-[node name="Node2D2" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(50, 0)
-rotation = 1.5708
-
-[node name="Node2D3" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(1.13687e-11, 66)
-rotation = 3.14159
-
-[node name="Node2D4" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(-67, 3.63798e-12)
-rotation = 4.71239
-
-[node name="Node2D5" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(41, 41)
-rotation = 2.35619
-
-[node name="Node2D6" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(-44, 37)
-rotation = 3.92699
-
-[node name="Node2D7" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(43, -34)
-rotation = 0.785398
-
-[node name="Node2D8" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(-42, -38)
-rotation = 5.49779
 
 [node name="EnemyPath" type="Path2D" parent="."]
 curve = SubResource("Curve2D_u7krg")

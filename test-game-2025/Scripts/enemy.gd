@@ -25,8 +25,7 @@ var is_dead := false #the space to emit the animation's signal is repeating ever
 func _ready() -> void:
 	SignalBus.music_stopped.connect(music_stopped)
 	SignalBus.music_started.connect(music_started)
-	print("Enemy ready with state: %s" % State.keys()[cur_state])
-
+	SignalBus.get_eaten.connect(freeze)
 func _physics_process(delta: float) -> void:
 	match cur_state:
 		State.CIRCLE:
@@ -37,6 +36,10 @@ func _physics_process(delta: float) -> void:
 			enemy_character_body.velocity = Vector2.ZERO
 			enemy_character_body.move_and_slide() 
 			hit_box.disabled = true
+
+func freeze(body):
+	if body != self:
+		cur_state = State.SEATED
 
 # --- State Handlers ---
 
@@ -84,7 +87,6 @@ func _find_nearest_available_chair():
 	if cur_nearest_chair != null:
 		nearest_chair_target = cur_nearest_chair
 		is_targeting_chair = true
-		print("Enemy targeting chair at %s" % nearest_chair_target.global_position)
 	else:
 		nearest_chair_target = null
 		is_targeting_chair = false
@@ -109,7 +111,7 @@ func music_stopped():
 	is_targeting_chair = false
 	nearest_chair_target = null
 	enemy_character_body.velocity = Vector2.ZERO
-	print("Music stopped, Enemy %s switching to CHAIR state." % name)
+	#print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
@@ -118,4 +120,4 @@ func music_started():
 	#cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null
-	print("Music started, Enemy %s switching to CIRCLE state." % name)
+	#print("Music started, Enemy %s switching to CIRCLE state." % name)

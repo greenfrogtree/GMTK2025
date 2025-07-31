@@ -15,4 +15,3 @@ func _ready() -> void:
 
 func _on_start():
 	get_tree().change_scene_to_file(level)
-	#get_tree().reload_current_scene()
