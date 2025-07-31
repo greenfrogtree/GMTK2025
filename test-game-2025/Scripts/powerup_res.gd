@@ -6,3 +6,11 @@ class_name powerupres extends Resource
 @export var description: String
 @export var image: Texture2D
 #endregion
+
+
+#region idk
+@export_category("Type of Powerup")
+@export var isOneUse: bool
+@export var isPassive: bool
+@export var isStartofRound: bool
+#endregion

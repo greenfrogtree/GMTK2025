@@ -9,10 +9,8 @@ func _ready()->void:
 func _process(_delta)-> void:
 	pass
 	match cur_state:
-
-		State.CIRCLE:	
+		State.CIRCLE:
 			hit_box.disabled = false
-
 			velocity = Vector2.ZERO
 			if Input.is_action_pressed("right"):
 				velocity += Vector2.RIGHT * speed
@@ -42,6 +40,7 @@ func _process(_delta)-> void:
 #func unsit():
 	#cur_state = State.CIRCLE
 
+#No you won't die
 func am_i_going_to_die():
 	if cur_state == State.CIRCLE:
 		SignalBus.get_eaten.emit(self)
