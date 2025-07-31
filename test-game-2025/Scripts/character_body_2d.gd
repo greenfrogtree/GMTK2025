@@ -9,8 +9,7 @@ func _ready()->void:
 func _process(_delta)-> void:
 	pass
 	match cur_state:
-
-		State.CIRCLE:	
+		State.CIRCLE:
 			hit_box.disabled = false
 			velocity = Vector2.ZERO
 			if Input.is_action_pressed("right"):

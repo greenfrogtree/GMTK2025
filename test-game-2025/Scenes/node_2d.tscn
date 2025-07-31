@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_epypp"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="2_6whob"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="2_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://dfobtd0o27fa0" path="res://Scenes/Entity/Chair.tscn" id="4_0hol4"]
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
