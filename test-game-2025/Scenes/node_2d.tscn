@@ -1,10 +1,10 @@
 [gd_scene load_steps=7 format=3 uid="uid://b2cpdbdyhjtim"]
 
-[ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://character_body_2d.gd" id="1_0e48y"]
-[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://node_2d.gd" id="1_epypp"]
+[ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_0e48y"]
+[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_epypp"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_epypp"]
-[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://enemy.tscn" id="2_q6r6c"]
-[ext_resource type="PackedScene" uid="uid://dfobtd0o27fa0" path="res://Chair.tscn" id="4_0hol4"]
+[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/enemy.tscn" id="2_q6r6c"]
+[ext_resource type="PackedScene" uid="uid://dfobtd0o27fa0" path="res://Scenes/Chair.tscn" id="4_0hol4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
 radius = 67.3647

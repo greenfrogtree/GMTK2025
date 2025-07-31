@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://c58farj2miamj"]
 
-[ext_resource type="Script" uid="uid://b4l51ahplpfg8" path="res://title.gd" id="1_c0dwi"]
+[ext_resource type="Script" uid="uid://b4l51ahplpfg8" path="res://Scripts/title.gd" id="1_c0dwi"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_e704d"]
 font_size = 50
