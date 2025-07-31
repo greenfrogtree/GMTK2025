@@ -1,10 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://dkjey73c58r3"]
+
+[gd_scene load_steps=5 format=3 uid="uid://dkjey73c58r3"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_epypp"]
-[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="2_6whob"]
-[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="2_q6r6c"]
-[ext_resource type="PackedScene" uid="uid://dfobtd0o27fa0" path="res://Scenes/Entity/Chair.tscn" id="4_0hol4"]
-
+[ext_resource type="PackedScene" uid="uid://y1x7aruaf70t" path="res://Scenes/player.tscn" id="2_6whob"]
+[ext_resource type="PackedScene" uid="uid://bu4qmdxhnyb52" path="res://Scenes/enemy.tscn" id="2_q6r6c"]
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -14,41 +13,12 @@ point_count = 9
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_epypp")
+chairs_radius = 50
+chairs_num = 8
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_6whob")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-
-[node name="Node2D" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(0, -50)
-
-[node name="Node2D2" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(50, 0)
-rotation = 1.5708
-
-[node name="Node2D3" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(1.13687e-11, 66)
-rotation = 3.14159
-
-[node name="Node2D4" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(-67, 3.63798e-12)
-rotation = 4.71239
-
-[node name="Node2D5" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(41, 41)
-rotation = 2.35619
-
-[node name="Node2D6" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(-44, 37)
-rotation = 3.92699
-
-[node name="Node2D7" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(43, -34)
-rotation = 0.785398
-
-[node name="Node2D8" parent="." instance=ExtResource("4_0hol4")]
-position = Vector2(-42, -38)
-rotation = 5.49779
 
 [node name="EnemyPath" type="Path2D" parent="."]
 curve = SubResource("Curve2D_u7krg")
@@ -57,61 +27,37 @@ curve = SubResource("Curve2D_u7krg")
 position = Vector2(-87.8131, -55.458)
 rotation = -0.588003
 progress = 534.018
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
 
 [node name="CharacterBody2D6" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
 position = Vector2(-102, -8.74496)
 rotation = -1.5708
 progress = 479.7
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
 
 [node name="CharacterBody2D2" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
 position = Vector2(-102, 42.5712)
 rotation = -1.5708
 progress = 428.379
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
 
 [node name="CharacterBody2D4" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
 position = Vector2(-68.1982, 76.2706)
 rotation = -2.44507
 progress = 378.904
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
 
 [node name="CharacterBody2D5" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
 position = Vector2(2.15535, 96.5871)
 rotation = -3.08901
 progress = 302.039
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
 
 [node name="CharacterBody2D7" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
 position = Vector2(61.4351, 75.1459)
 rotation = 2.08373
 progress = 228.75
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
 
 [node name="CharacterBody2D9" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
 position = Vector2(57.4276, -70.2177)
 rotation = 0.295441
 progress = 61.1229
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
 
 [node name="CharacterBody2D8" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
 position = Vector2(-1, -88)
 rotation = 0.295441
-speed = 100.0
-chair_rush_speed = 150.0
-chair_arrival_threshold = 5.0
