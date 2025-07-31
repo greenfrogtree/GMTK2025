@@ -6,19 +6,20 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_iifgy"]
 radius = 43.192
 
-[node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("hit_box") groups=["sitter"]]
+
+[node name="PathFollow2D" type="PathFollow2D"]
+script = ExtResource("1_4gyqm")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]
 modulate = Color(0, 1, 1, 1)
 scale = Vector2(0.7, 0.7)
-script = ExtResource("1_4gyqm")
-speed = 100
-target_radius = 50
-hit_box = NodePath("CollisionShape2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 modulate = Color(1, 1, 0, 1)
 scale = Vector2(0.264599, 0.264599)
 texture = ExtResource("2_qi2p4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 scale = Vector2(0.264599, 0.264599)
 shape = SubResource("CircleShape2D_iifgy")

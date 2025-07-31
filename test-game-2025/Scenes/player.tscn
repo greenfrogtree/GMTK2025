@@ -6,10 +6,13 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
 radius = 67.3647
 
+
+
 [node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("hit_box") groups=["sitter"]]
 script = ExtResource("1_kyqiw")
 speed = 100
 hit_box = NodePath("CollisionShape2D")
+
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.264599, 0.264599)

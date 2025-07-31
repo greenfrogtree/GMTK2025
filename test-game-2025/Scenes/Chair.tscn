@@ -3,14 +3,12 @@
 [ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://Scripts/chair.gd" id="1_kh1t1"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_np02i"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ay6m1"]
-resource_local_to_scene = true
-radius = 12.0416
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mf1i"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_yohk1"]
-radius = 15.5242
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbj34"]
+size = Vector2(32.5, 32.5)
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sit_detector", "hit_box", "ejection_point", "sitting_point")]
+[node name="Node2D2" type="Node2D" node_paths=PackedStringArray("sit_detector", "hit_box", "ejection_point", "sitting_point")]
 scale = Vector2(0.8, 0.8)
 script = ExtResource("1_kh1t1")
 sit_detector = NodePath("SitRange")
@@ -27,12 +25,13 @@ texture = ExtResource("2_np02i")
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-shape = SubResource("CircleShape2D_ay6m1")
+shape = SubResource("RectangleShape2D_8mf1i")
 
 [node name="SitRange" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SitRange"]
-shape = SubResource("CircleShape2D_yohk1")
+position = Vector2(-1.78814e-06, -1.78814e-06)
+shape = SubResource("RectangleShape2D_gbj34")
 disabled = true
 
 [node name="EjectionPoint" type="Node2D" parent="."]
