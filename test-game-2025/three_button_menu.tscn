@@ -1,0 +1,256 @@
+[gd_scene load_steps=4 format=3 uid="uid://wuc1w8bv5g56"]
+
+[ext_resource type="Script" uid="uid://5yol1jc3b2l1" path="res://three_button_menu.gd" id="1_8mtn4"]
+[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_cxony"]
+[ext_resource type="Script" uid="uid://nrkvfqoujqjd" path="res://powerup_button.gd" id="2_hcrnh"]
+
+[node name="ThreeButtonMenu" type="Control" node_paths=PackedStringArray("buttons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8mtn4")
+buttons = [NodePath("HBoxContainer/Button1"), NodePath("HBoxContainer/Button2"), NodePath("HBoxContainer/Button3")]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Button1" type="Control" parent="HBoxContainer" node_paths=PackedStringArray("image", "description", "item_name")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_hcrnh")
+image = NodePath("TextureButton/Image")
+description = NodePath("TextureButton/Description")
+item_name = NodePath("TextureButton/ItemName")
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031
+anchor_top = 0.049
+anchor_right = 0.969
+anchor_bottom = 0.951
+offset_left = 0.188999
+offset_top = 0.247999
+offset_right = -0.189026
+offset_bottom = -0.248047
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_cxony")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Image" type="TextureRect" parent="HBoxContainer/Button1/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.218
+anchor_top = 0.325
+anchor_right = 0.801
+anchor_bottom = 0.661
+offset_left = 0.173996
+offset_top = 0.199997
+offset_right = 0.0429688
+offset_bottom = -0.0240173
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cxony")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/Button1/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.107
+anchor_top = 0.643
+anchor_right = 0.924
+anchor_bottom = 0.92
+offset_left = -0.126003
+offset_top = 0.151978
+offset_right = 0.131989
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+feiwonfoiewnoiewnfoiewf
+fwfnweoifnewoinfwoiefn"
+horizontal_alignment = 1
+
+[node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button1/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.107
+anchor_top = 0.643
+anchor_right = 0.924
+anchor_bottom = 0.92
+offset_left = -0.199001
+offset_top = -282.512
+offset_right = 0.0589905
+offset_bottom = -282.664
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+feiwonfoiewnoiewnfoiewf
+fwfnweoifnewoinfwoiefn"
+horizontal_alignment = 1
+
+[node name="Button2" type="Control" parent="HBoxContainer" node_paths=PackedStringArray("image", "description", "item_name")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_hcrnh")
+image = NodePath("TextureButton/Image")
+description = NodePath("TextureButton/Description")
+item_name = NodePath("TextureButton/ItemName")
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031
+anchor_top = 0.049
+anchor_right = 0.969
+anchor_bottom = 0.951
+offset_left = 0.188999
+offset_top = 0.247999
+offset_right = -0.189026
+offset_bottom = -0.248047
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_cxony")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Image" type="TextureRect" parent="HBoxContainer/Button2/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.218
+anchor_top = 0.325
+anchor_right = 0.801
+anchor_bottom = 0.661
+offset_left = 0.173996
+offset_top = 0.199997
+offset_right = 0.0429688
+offset_bottom = -0.0240173
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cxony")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/Button2/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.107
+anchor_top = 0.643
+anchor_right = 0.924
+anchor_bottom = 0.92
+offset_left = -0.126003
+offset_top = 0.151978
+offset_right = 0.131989
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+feiwonfoiewnoiewnfoiewf
+fwfnweoifnewoinfwoiefn"
+horizontal_alignment = 1
+
+[node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button2/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.107
+anchor_top = 0.643
+anchor_right = 0.924
+anchor_bottom = 0.92
+offset_left = -0.199001
+offset_top = -282.512
+offset_right = 0.0589905
+offset_bottom = -282.664
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+feiwonfoiewnoiewnfoiewf
+fwfnweoifnewoinfwoiefn"
+horizontal_alignment = 1
+
+[node name="Button3" type="Control" parent="HBoxContainer" node_paths=PackedStringArray("image", "description", "item_name")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("2_hcrnh")
+image = NodePath("TextureButton/Image")
+description = NodePath("TextureButton/Description")
+item_name = NodePath("TextureButton/ItemName")
+
+[node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031
+anchor_top = 0.049
+anchor_right = 0.969
+anchor_bottom = 0.951
+offset_left = 0.188999
+offset_top = 0.247999
+offset_right = -0.189026
+offset_bottom = -0.248047
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_cxony")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Image" type="TextureRect" parent="HBoxContainer/Button3/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.218
+anchor_top = 0.325
+anchor_right = 0.801
+anchor_bottom = 0.661
+offset_left = 0.173996
+offset_top = 0.199997
+offset_right = 0.0429688
+offset_bottom = -0.0240173
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cxony")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/Button3/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.107
+anchor_top = 0.643
+anchor_right = 0.924
+anchor_bottom = 0.92
+offset_left = -0.126003
+offset_top = 0.151978
+offset_right = 0.131989
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+feiwonfoiewnoiewnfoiewf
+fwfnweoifnewoinfwoiefn"
+horizontal_alignment = 1
+
+[node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button3/TextureButton"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.107
+anchor_top = 0.643
+anchor_right = 0.924
+anchor_bottom = 0.92
+offset_left = -0.199001
+offset_top = -282.512
+offset_right = 0.0589905
+offset_bottom = -282.664
+grow_horizontal = 2
+grow_vertical = 2
+text = "
+feiwonfoiewnoiewnfoiewf
+fwfnweoifnewoinfwoiefn"
+horizontal_alignment = 1
