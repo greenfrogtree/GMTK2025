@@ -20,15 +20,6 @@ point_count = 9
 script = ExtResource("1_epypp")
 
 
-
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
-scale = Vector2(0.264599, 0.264599)
-texture = ExtResource("2_epypp")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
-scale = Vector2(0.264599, 0.264599)
-shape = SubResource("CircleShape2D_0e48y")
-
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_6whob")]
 
 
