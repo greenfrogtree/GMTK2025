@@ -11,6 +11,7 @@ extends PathFollow2D # IMPORTANT: Change base class to PathFollow2D
 enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
+
 # Variables fdor chair seeking
 var nearest_chair_target: Chair = null # The actual Chair node instance
 var is_targeting_chair: bool = false # Flag to prevent multiple enemies from targeting the same chair
@@ -24,6 +25,7 @@ var is_targeting_chair: bool = false # Flag to prevent multiple enemies from tar
 # var perpendicular = Vector2(0,0)
 # var radius: int
 var moveTween: Tween
+
 
 func _ready() -> void:
 	SignalBus.music_stopped.connect(music_stopped)

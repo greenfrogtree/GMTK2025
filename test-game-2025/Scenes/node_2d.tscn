@@ -1,10 +1,11 @@
+
 [gd_scene load_steps=8 format=3 uid="uid://b2cpdbdyhjtim"]
 
-[ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_epypp"]
-[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/player.tscn" id="2_6whob"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/enemy.tscn" id="2_q6r6c"]
 [ext_resource type="PackedScene" uid="uid://dfobtd0o27fa0" path="res://Scenes/Chair.tscn" id="4_0hol4"]
+
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
 radius = 67.3647
@@ -18,10 +19,7 @@ point_count = 9
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_epypp")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]
-position = Vector2(100, 0)
-script = ExtResource("1_0e48y")
-speed = 100
+
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 scale = Vector2(0.264599, 0.264599)
@@ -30,6 +28,9 @@ texture = ExtResource("2_epypp")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 scale = Vector2(0.264599, 0.264599)
 shape = SubResource("CircleShape2D_0e48y")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_6whob")]
+
 
 [node name="Camera2D" type="Camera2D" parent="."]
 

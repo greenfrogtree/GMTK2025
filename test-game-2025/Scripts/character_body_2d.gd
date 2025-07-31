@@ -1,13 +1,14 @@
 extends CharacterBody2D
 @export var speed = 10
+@export var hit_box: CollisionShape2D
 enum State{CIRCLE, SEATED}
 var cur_state: State
-
 func _ready()->void:
 	pass
 	
 func _process(delta)-> void:
 	pass
+	print(global_position)
 	match cur_state:
 		State.CIRCLE:	
 			velocity = Vector2.ZERO
@@ -20,6 +21,7 @@ func _process(delta)-> void:
 			if Input.is_key_pressed(KEY_S):
 				velocity += Vector2.DOWN * speed
 		State.SEATED:
+			hit_box.disabled = true
 			velocity = Vector2.ZERO
 	move_and_slide()
 
