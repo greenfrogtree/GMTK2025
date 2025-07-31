@@ -12,7 +12,10 @@ enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
 
-# Variables fdor chair seeking/returning
+
+# Variables fdor chair seeking
+
+
 var nearest_chair_target: Chair = null # The actual Chair node instance
 var is_targeting_chair: bool = false # Flag to prevent multiple enemies from targeting the same chair
 var moveTween: Tween
@@ -111,6 +114,7 @@ func music_stopped():
 func music_started():
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
 	enemy_character_body.velocity = Vector2.ZERO
+
 	#cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null

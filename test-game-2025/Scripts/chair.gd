@@ -7,12 +7,14 @@ class_name Chair extends Node2D
 var taken = false
 var occupant
 var old_occupant
+
 var moveTween: Tween
 
 func _ready()->void:
 	SignalBus.music_stopped.connect(_on_music_stopped)
 	SignalBus.music_started.connect(_on_music_start)
 	Global.chairs.append(self)
+
 
 func eject()->void:
 	print(occupant)
@@ -52,10 +54,10 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 			occupant = body
 		else:
 			occupant = body.get_parent()
+
 		if occupant.cur_state == occupant.State.SEATED:
 			occupant = old_occupant
 			return
-
 		if taken == true:
 			occupant = old_occupant
 			return
