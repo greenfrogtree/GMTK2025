@@ -1,0 +1,79 @@
+[gd_scene load_steps=9 format=3 uid="uid://b2cpdbdyhjtim"]
+
+[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
+[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_sm8sn"]
+[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="4_kal3t"]
+[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_kbanu"]
+[ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="6_3wdqi"]
+[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
+
+[sub_resource type="Curve2D" id="Curve2D_u7krg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 3, -96, 0, 0, 0, 0, 55, -83, 0, 0, 0, 0, 92, -50, 0, 0, 0, 0, 109, 0, 0, 0, 0, 0, 88, 59, 0, 0, 0, 0, 61, 90, 0, 0, 0, 0, 1, 107, 0, 0, 0, 0, -69, 85, 0, 0, 0, 0, -98, 52, 0, 0, 0, 0, -109, -3, 0, 0, 0, 0, -91, -58, 0, 0, 0, 0, -48, -87, 0, 0, 0, 0, 2, -96)
+}
+point_count = 13
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ca3il")
+death_animation_packed = ExtResource("2_x3bmf")
+fail_screen_packed = ExtResource("3_sm8sn")
+chairs_radius = 50
+chairs_num = 8
+
+[node name="ChairManager" type="Node" parent="."]
+script = ExtResource("4_kal3t")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("5_kbanu")]
+position = Vector2(93, 10)
+
+[node name="Camera2D" parent="." instance=ExtResource("6_3wdqi")]
+
+[node name="PathFollow2D" parent="Camera2D/Right" index="0"]
+position = Vector2(0, -150)
+
+[node name="EnemyPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_u7krg")
+
+[node name="Enemy1" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(-97.0651, -39.4677)
+rotation = -1.25451
+progress = 534.018
+
+[node name="Enemy2" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(-105.878, 12.6085)
+rotation = -1.76819
+progress = 479.7
+
+[node name="Enemy3" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(-90.749, 60.2511)
+rotation = -2.29177
+progress = 428.379
+
+[node name="Enemy4" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(-53.2138, 89.9614)
+rotation = -2.83708
+progress = 378.904
+
+[node name="Enemy5" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(20.2843, 101.536)
+rotation = 2.8655
+progress = 302.039
+
+[node name="Enemy6" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(81.3598, 66.6239)
+rotation = 2.28734
+progress = 228.75
+
+[node name="Enemy7" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(60.5995, -78.0058)
+rotation = 0.728317
+progress = 61.1229
+
+[node name="Enemy8" parent="EnemyPath" instance=ExtResource("8_hjdec")]
+position = Vector2(3, -96)
+rotation = 0.244979
+
+[connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
+
+[editable path="Camera2D"]

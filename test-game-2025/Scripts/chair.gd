@@ -7,12 +7,15 @@ class_name Chair extends Node2D
 var taken = false
 var occupant
 var old_occupant
+enum OccupantType {ENEMY, PLAYER}
+var occupant_type
 
 var moveTween: Tween
 
 func _ready()->void:
 	SignalBus.music_stopped.connect(_on_music_stopped)
 	SignalBus.music_started.connect(_on_music_start)
+	SignalBus.chairs_swapped.connect(_on_chairs_swapped)
 	Global.chairs.append(self)
 
 
@@ -31,8 +34,8 @@ func eject()->void:
 	occupant.hit_box.disabled = false
 	
 	moveTween = create_tween()
-	moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
-	await get_tree().create_timer(tween_duration).timeout
+	#moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
+	#await get_tree().create_timer(tween_duration).timeout
 	occupant.cur_state = occupant.State.CIRCLE
 	set_taken(false)
 	occupant = null
@@ -46,12 +49,35 @@ func _on_music_start():
 func _on_music_stopped():
 	set_taken(false)
 	sit_detector.get_child(0).disabled = false
-
+func _on_chairs_swapped():
+	print(occupant)
+	if occupant == null:
+		return
+	var body = occupant
+	if occupant.get_parent() != get_parent():
+		body = occupant.get_child(0)
+		occupant_type = OccupantType.ENEMY
+	else:
+		occupant_type = OccupantType.PLAYER
+	if moveTween and moveTween.is_valid():
+		moveTween.kill()
+	#moveTween = create_tween()
+	occupant.hit_box.disabled = false
+	moveTween = create_tween()
+	if occupant_type == OccupantType.PLAYER:
+		moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
+	else:
+		occupant.progress = occupant.get_parent().curve.get_closest_offset(get_parent().to_local(occupant.enemy_character_body.global_position))
+		moveTween.tween_property(body, "global_position", occupant.global_position,tween_duration)
+	await get_tree().create_timer(tween_duration).timeout
 func _on_sit_range_body_entered(body: Node2D) -> void:
 	if body.is_in_group("sitter"):
 		old_occupant = occupant
 		if body.get_parent() == get_parent():
 			occupant = body
+			if Global.chairs.size()<=1:
+				SignalBus.emit_signal("player_won")
+				print("playerwon")
 		else:
 			occupant = body.get_parent()
 
@@ -71,3 +97,9 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		occupant.cur_state = occupant.State.SEATED
 		set_taken(true)
 		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
+func remove():
+	visible = false
+	hit_box.disabled = true
+	await SignalBus.music_started
+	eject()
+	queue_free()
