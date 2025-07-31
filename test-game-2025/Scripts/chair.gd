@@ -28,8 +28,8 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 			moveTween.kill()
 		moveTween = create_tween()
 		#for smooth movement
-		hit_box.disabled = true
-		occupant.hit_box.disabled = true
+		hit_box.set_deferred("disabled",true)
+		occupant.hit_box.set_deferred("disabled",true)
 		occupant.cur_state = occupant.State.SEATED
 		taken = true
 		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
