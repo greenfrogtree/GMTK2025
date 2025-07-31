@@ -1,0 +1,52 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4bf4v2i0hc7b"]
+
+[ext_resource type="Script" uid="uid://4eh8igwcoj3o" path="res://settings.gd" id="1_x2hje"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 188.0
+offset_bottom = 188.0
+grow_horizontal = 2
+script = ExtResource("1_x2hje")
+
+[node name="music_slider" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = -136.0
+offset_top = 80.0
+offset_right = 57.0
+offset_bottom = 96.0
+max_value = 10.0
+
+[node name="sfx_slider" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = -136.0
+offset_top = 106.0
+offset_right = 57.0
+offset_bottom = 122.0
+max_value = 10.0
+
+[node name="MusicSwitch" type="CheckButton" parent="."]
+layout_mode = 0
+offset_left = -136.0
+offset_right = -37.0
+offset_bottom = 31.0
+text = "MUSIC"
+
+[node name="SFXSwitch" type="CheckButton" parent="."]
+layout_mode = 0
+offset_left = -136.0
+offset_top = -32.0
+offset_right = -37.0
+offset_bottom = -1.0
+text = "SFX"
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="changed" from="sfx_slider" to="." method="_on_sfx_slider_changed"]
+[connection signal="value_changed" from="sfx_slider" to="." method="_on_sfx_slider_value_changed"]
