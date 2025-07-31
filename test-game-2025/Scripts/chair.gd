@@ -7,9 +7,38 @@ class_name Chair extends Node2D
 var taken = false
 var occupant
 var moveTween: Tween
+
 func _ready()->void:
+	SignalBus.music_stopped.connect(_on_music_stopped)
 	Global.chairs.append(self)
-	
+
+func eject()->void:
+	sit_detector.get_child(0).disabled = true
+	hit_box.disabled = false
+	if occupant == null:
+		return
+	var body = occupant
+	if occupant.get_parent() != get_parent():
+		body = occupant.get_child(0)
+	if moveTween and moveTween.is_valid():
+		moveTween.kill()
+	moveTween = create_tween()
+	occupant.hit_box.disabled = false
+	moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
+	occupant.cur_state = occupant.State.CIRCLE
+	set_taken(false)
+	occupant = null
+	hit_box.disabled = false
+func set_taken(value : bool):
+	taken = value
+	SignalBus.chair_count_changed.emit(self)
+
+func _on_music_start():
+	eject()
+func _on_music_stopped():
+	set_taken(false)
+	sit_detector.get_child(0).disabled = false
+
 func _on_sit_range_body_entered(body: Node2D) -> void:
 	if body.is_in_group("sitter"):
 
@@ -33,29 +62,3 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		occupant.cur_state = occupant.State.SEATED
 		set_taken(true)
 		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
-		#moveTween.play()
-		#body.global_position = sitting_point.global_position
-
-
-
-func eject()->void:
-	sit_detector.get_child(0).disabled = true
-	hit_box.disabled = false
-	if occupant == null:
-		return
-	var body = occupant
-	if occupant.get_parent() != get_parent():
-		body = occupant.get_child(0)
-	if moveTween and moveTween.is_valid():
-		moveTween.kill()
-	moveTween = create_tween()
-	occupant.hit_box.disabled = false
-	moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
-	occupant.cur_state = occupant.State.CIRCLE
-	set_taken(false)
-	occupant = null
-	hit_box.disabled = false
-
-func set_taken(value : bool):
-	taken = value
-	SignalBus.chair_count_changed.emit(self)

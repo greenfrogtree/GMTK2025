@@ -23,15 +23,13 @@ func music_stop():
 	SignalBus.emit_signal("music_stopped")
 	# This loop directly interacts with Global.chairs and chair.gd's 'taken' property
 	# This is allowed by the constraint.
-	for chair in Global.chairs:
-		chair.taken = false
-		chair.sit_detector.get_child(0).disabled = false
+	#hey so uuuuh I changed it since it kept crashing stuff when reloading the tree
+	#Now chairs are reacting when they receive that signal - Astrolo
 func music_start():
 	SignalBus.emit_signal("music_started")
 	# This loop directly interacts with Global.chairs and chair.gd's 'eject' method
 	# This is allowed by the constraint.
-	for chair in Global.chairs:
-		chair.eject()
+
 
 ##spawn in death for enemies and player animations
 func spawn_animation(target):
@@ -44,3 +42,4 @@ func spawn_animation(target):
 func spawn_fail_screen():
 	var fail_screen = fail_screen_packed.instantiate()
 	$Camera2D.add_child(fail_screen)
+	print("SPAWNING IN FAIL SCREEN")
