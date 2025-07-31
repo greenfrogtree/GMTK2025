@@ -116,7 +116,7 @@ func music_stopped():
 	print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
-	?cur_state = State.CIRCLE
+	#cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null
 	enemy_character_body.velocity = Vector2.ZERO
