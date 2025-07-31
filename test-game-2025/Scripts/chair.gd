@@ -35,6 +35,8 @@ func eject()->void:
 	#moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
 	#await get_tree().create_timer(tween_duration).timeout
 	occupant.cur_state = occupant.State.CIRCLE
+	print(occupant, occupant.cur_state)
+
 	set_taken(false)
 	occupant = null
 	hit_box.disabled = false
@@ -48,7 +50,6 @@ func _on_music_stopped():
 	set_taken(false)
 	sit_detector.get_child(0).disabled = false
 func _on_chairs_swapped():
-	print(occupant)
 	if occupant == null:
 		return
 	var body = occupant

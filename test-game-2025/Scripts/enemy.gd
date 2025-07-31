@@ -71,7 +71,6 @@ func _handle_chair_seeking(_delta: float):
 		#start death animation
 		if is_dead == false:
 			is_dead = true
-			print(self)
 			SignalBus.get_eaten.emit(self)
 
 func _find_nearest_available_chair():
@@ -112,7 +111,7 @@ func music_stopped():
 	is_targeting_chair = false
 	nearest_chair_target = null
 	enemy_character_body.velocity = Vector2.ZERO
-	print("Music stopped, Enemy %s switching to CHAIR state." % name)
+	#print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
@@ -121,4 +120,4 @@ func music_started():
 	#cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null
-	print("Music started, Enemy %s switching to CIRCLE state." % name)
+	#print("Music started, Enemy %s switching to CIRCLE state." % name)

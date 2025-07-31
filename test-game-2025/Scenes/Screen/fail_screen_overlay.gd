@@ -5,7 +5,6 @@ func fade_in(node : Control):
 	node.position = node.position - Vector2(0,-10)
 	var tween = create_tween()
 	tween.tween_property(node,"self_modulate",Color(1,1,1,1),0.2)
-	print(self_modulate)
 	tween.parallel()
 	tween.tween_property(node,"position",node.position + Vector2(0,-10),1)
 

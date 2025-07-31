@@ -52,7 +52,7 @@ func chairs_swap():
 		
 	print(Global.chairs.size())
 	if chair_tween and chair_tween.is_valid():
-			chair_tween.kill()
+		chair_tween.kill()
 	for chair in Global.chairs:
 		if chair != null:
 			chair_tween = create_tween()
@@ -62,7 +62,6 @@ func chairs_swap():
 
 ##spawn in death for enemies and player animations
 func spawn_animation(target):
-	print(target)
 	var death_animation = death_animation_packed.instantiate()
 	death_animation.target = target
 	death_animation.camera = $Camera2D
@@ -72,4 +71,3 @@ func spawn_animation(target):
 func spawn_fail_screen():
 	var fail_screen = fail_screen_packed.instantiate()
 	$Camera2D.add_child(fail_screen)
-	print("SPAWNING IN FAIL SCREEN")

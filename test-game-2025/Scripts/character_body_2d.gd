@@ -29,7 +29,9 @@ func _process(_delta)-> void:
 	move_and_slide()
 
 func am_i_going_to_die():
+	print("CUR STATE",cur_state)
 	if cur_state == State.CIRCLE:
+		print("am I going to die?")
 		SignalBus.get_eaten.emit(self)
 		await get_tree().create_timer(2).timeout
 		SignalBus.fail.emit()
