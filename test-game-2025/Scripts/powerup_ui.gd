@@ -2,14 +2,17 @@ extends Control
 
 
 @export var powerup_resource: powerupres
+@onready var button: Button = $Button
 
 
 func setup_powerup():
-	$Button.text = powerup_resource.description
+	button.icon = powerup_resource.image
+
 
 
 #region use powerup
 func _on_button_button_down() -> void:
-	if !powerup_resource.isOneUse: return
+	print("Hello world!")
+	#do something
 	
 #endregion
