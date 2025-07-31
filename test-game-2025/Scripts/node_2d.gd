@@ -62,6 +62,7 @@ func chairs_swap():
 
 ##spawn in death for enemies and player animations
 func spawn_animation(target):
+	print(target)
 	var death_animation = death_animation_packed.instantiate()
 	death_animation.target = target
 	death_animation.camera = $Camera2D

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://djcjjjewavit"]
+
+[ext_resource type="Script" uid="uid://bfpea8wbwfhys" path="res://Scripts/level_area.gd" id="1_81842"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_81842"]
+radius = 140.0
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_81842")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_81842")
+debug_color = Color(0, 0.6, 0.701961, 0.376471)
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
