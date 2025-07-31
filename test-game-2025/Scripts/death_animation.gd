@@ -12,20 +12,20 @@ func _ready():
 ##search's for the current target's position even if it's moving
 func _process(delta: float) -> void:
 	if holding:
-		if "enemy_character_body" in target:
-			target.enemy_character_body.global_position = %Marker2D.global_position
-		else:
-			target.global_position = lerp(target.global_position,%Marker2D.global_position,delta*50)
+		if target:
+			if "enemy_character_body" in target:
+				target.enemy_character_body.global_position = %Marker2D.global_position
+			else:
+				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta*50)
 		
-		global_position = lerp(global_position, start_position, delta*5)
-		
-		await get_tree().create_timer(1).timeout
-		
-		target.queue_free()
-		self.queue_free()
+			global_position = lerp(global_position, start_position, delta*5)
+			
+			await get_tree().create_timer(1).timeout
+			target.queue_free()
+			self.queue_free()
 	else:
-		
-		target_pos = target.global_position
+		if target:
+			target_pos = target.global_position
 		
 		if "enemy_character_body" in target:
 			target_pos = target.enemy_character_body.global_position
