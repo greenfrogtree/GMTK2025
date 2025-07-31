@@ -72,27 +72,12 @@ func chair():
 			cur_nearest_length = (i.global_position-global_position).length()
 	nearest_chair = cur_nearest
 
-
-func sit(chair: Chair):
-	if !moveTween:
-		moveTween = create_tween()
-	moveTween = create_tween()
-	if moveTween.is_running():
-		moveTween.kill()
-	
-	if cur_state == State.SEATED:
-		return
-	#for smooth movement
-	moveTween.tween_property(self, "position", chair.position, speed/100)
-#	global_position = chair.global_position
-	if chair.taken == true:
-		return
-	cur_state = State.SEATED
-	chair.taken = true
-	chair.occupant = self
-
-func unsit():
-	cur_state = State.CIRCLE
+#
+#func sit(chair: Chair):
+	#pass
+#
+#func unsit():
+	#cur_state = State.CIRCLE
 #endregion
 
 #region Music functions
