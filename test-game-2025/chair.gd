@@ -1,4 +1,3 @@
-#chair.gd
 extends Node2D
 @export var sit_detector:Area2D
 @export var ejection_point:Node2D
