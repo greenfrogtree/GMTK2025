@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=8 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_0e48y"]
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_epypp"]
@@ -8,6 +8,12 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
 radius = 67.3647
+
+[sub_resource type="Curve2D" id="Curve2D_u7krg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1, -88, 0, 0, 0, 0, 68, -67, 0, 0, 0, 0, 97, 12, 0, 0, 0, 0, 48, 99, 0, 0, 0, 0, -47, 94, 0, 0, 0, 0, -102, 48, 0, 0, 0, 0, -102, -46, 0, 0, 0, 0, -51, -80, 0, 0, 0, 0, -1, -88)
+}
+point_count = 9
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_epypp")
@@ -58,35 +64,44 @@ rotation = 0.785398
 position = Vector2(-42, -38)
 rotation = 5.49779
 
-[node name="CharacterBody2D2" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(-89, -66)
-speed = 50
-target_radius = 100
+[node name="EnemyPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_u7krg")
 
-[node name="CharacterBody2D3" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(-113, -21)
-target_radius = 100
+[node name="CharacterBody2D3" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(-87.8129, -55.4581)
+rotation = -0.588003
+progress = 534.018
 
-[node name="CharacterBody2D4" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(-107, 50)
-target_radius = 100
+[node name="CharacterBody2D6" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(-102, -8.7445)
+rotation = -1.5708
+progress = 479.7
 
-[node name="CharacterBody2D5" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(-131, 95)
-target_radius = 100
+[node name="CharacterBody2D2" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(-102, 42.5707)
+rotation = -1.5708
+progress = 428.379
 
-[node name="CharacterBody2D6" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(174, -91)
-target_radius = 100
+[node name="CharacterBody2D4" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(-68.1985, 76.2703)
+rotation = -2.44507
+progress = 378.904
 
-[node name="CharacterBody2D7" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(150, -46)
-target_radius = 100
+[node name="CharacterBody2D5" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(2.15486, 96.5871)
+rotation = -3.08901
+progress = 302.039
 
-[node name="CharacterBody2D8" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(108, 65)
-target_radius = 100
+[node name="CharacterBody2D7" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(61.4353, 75.1455)
+rotation = 2.08373
+progress = 228.75
 
-[node name="CharacterBody2D9" parent="." instance=ExtResource("2_q6r6c")]
-position = Vector2(68, 83)
-target_radius = 100
+[node name="CharacterBody2D9" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(57.4276, -70.2177)
+rotation = 0.295441
+progress = 61.1229
+
+[node name="CharacterBody2D8" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
+position = Vector2(-1, -88)
+rotation = 0.295441
