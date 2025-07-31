@@ -12,7 +12,7 @@ enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
 
-# Variables fdor chair seeking
+# Variables fdor chair seeking/leaving
 var nearest_chair_target: Chair = null # The actual Chair node instance
 var is_targeting_chair: bool = false # Flag to prevent multiple enemies from targeting the same chair
 
@@ -116,7 +116,7 @@ func music_stopped():
 	print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
-	cur_state = State.CIRCLE
+	?cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null
 	enemy_character_body.velocity = Vector2.ZERO
