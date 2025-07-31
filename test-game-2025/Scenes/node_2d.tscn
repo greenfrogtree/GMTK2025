@@ -13,7 +13,6 @@ radius = 67.3647
 script = ExtResource("1_epypp")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]
-position = Vector2(-159, -45)
 script = ExtResource("1_0e48y")
 speed = 100
 

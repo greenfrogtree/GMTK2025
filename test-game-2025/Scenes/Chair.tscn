@@ -10,11 +10,13 @@ radius = 12.0416
 [sub_resource type="CircleShape2D" id="CircleShape2D_yohk1"]
 radius = 15.5242
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sit_detector", "ejection_point")]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sit_detector", "hit_box", "ejection_point", "sitting_point")]
 scale = Vector2(0.8, 0.8)
 script = ExtResource("1_kh1t1")
 sit_detector = NodePath("SitRange")
+hit_box = NodePath("StaticBody2D/CollisionShape2D")
 ejection_point = NodePath("EjectionPoint")
+sitting_point = NodePath("SitPoint")
 
 [node name="Icon" type="Sprite2D" parent="."]
 modulate = Color(1, 0, 1, 1)
@@ -34,5 +36,7 @@ disabled = true
 
 [node name="EjectionPoint" type="Node2D" parent="."]
 position = Vector2(0, -42)
+
+[node name="SitPoint" type="Node2D" parent="."]
 
 [connection signal="body_entered" from="SitRange" to="." method="_on_sit_range_body_entered"]
