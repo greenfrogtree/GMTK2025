@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=10 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_e258q"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="2_71j3f"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_sq2oc"]
+[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_bqe14"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="3_sq2oc"]
 [ext_resource type="PackedScene" uid="uid://dfobtd0o27fa0" path="res://Scenes/Entity/Chair.tscn" id="4_bqe14"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="5_hrn3f"]
@@ -17,6 +18,7 @@ point_count = 13
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_e258q")
 death_animation_packed = ExtResource("2_sq2oc")
+fail_screen_packed = ExtResource("3_bqe14")
 
 [node name="ChairManager" type="Node" parent="."]
 script = ExtResource("5_sq2oc")

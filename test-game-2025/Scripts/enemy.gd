@@ -66,7 +66,7 @@ func _handle_chair_seeking(_delta: float):
 		#start death animation
 		if is_dead == false:
 			is_dead = true
-			SignalBus.enemy_gets_eaten.emit(self)
+			SignalBus.get_eaten.emit(self)
 
 func _find_nearest_available_chair():
 	var cur_nearest_chair: Chair = null

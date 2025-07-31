@@ -4,7 +4,7 @@ extends CharacterBody2D
 enum State{CIRCLE, SEATED}
 var cur_state: State
 func _ready()->void:
-	pass
+	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	
 func _process(_delta)-> void:
 	pass
@@ -37,3 +37,9 @@ func _process(_delta)-> void:
 	#print('sat')
 #func unsit():
 	#cur_state = State.CIRCLE
+
+func am_i_going_to_die():
+	if cur_state == State.CIRCLE:
+		SignalBus.get_eaten.emit(self)
+		await get_tree().create_timer(2).timeout
+		SignalBus.fail.emit()

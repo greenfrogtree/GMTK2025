@@ -31,7 +31,7 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		hit_box.set_deferred("disabled",true)
 		occupant.hit_box.set_deferred("disabled",true)
 		occupant.cur_state = occupant.State.SEATED
-		taken = true
+		set_taken(true)
 		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
 		#moveTween.play()
 		#body.global_position = sitting_point.global_position
@@ -52,6 +52,10 @@ func eject()->void:
 	occupant.hit_box.disabled = false
 	moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
 	occupant.cur_state = occupant.State.CIRCLE
-	taken = false
+	set_taken(false)
 	occupant = null
 	hit_box.disabled = false
+
+func set_taken(value : bool):
+	taken = value
+	SignalBus.chair_count_changed.emit(self)

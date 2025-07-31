@@ -3,7 +3,7 @@ extends Control
 
 
 func _on_play_button_down() -> void:
-	print("play")
+	SignalBus.start.emit()
 
 func _on_settings_button_down() -> void:
 	print("settings")

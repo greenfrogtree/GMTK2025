@@ -35,7 +35,7 @@ shape = SubResource("RectangleShape2D_gbj34")
 disabled = true
 
 [node name="EjectionPoint" type="Node2D" parent="."]
-position = Vector2(0, -42)
+position = Vector2(0, -53.75)
 
 [node name="SitPoint" type="Node2D" parent="."]
 
