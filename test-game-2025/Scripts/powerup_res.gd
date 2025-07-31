@@ -1,5 +1,9 @@
 class_name powerupres extends Resource
 
+var count := 0
+var isused: bool = false
+
+
 #region Basic Info
 @export_category("Powerup Info")
 @export var powerup_name: String

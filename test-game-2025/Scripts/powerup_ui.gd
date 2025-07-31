@@ -12,7 +12,7 @@ func setup_powerup():
 
 #region use powerup
 func _on_button_button_down() -> void:
-	print("Hello world!")
-	#do something
+	if powerup_resource.isOneUse and powerup_resource.isused: return
+
 	
 #endregion
