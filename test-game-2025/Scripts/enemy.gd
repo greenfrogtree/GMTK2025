@@ -19,6 +19,7 @@ var moveTween: Tween
 #region Export variables
 @export var speed: int
 @export var target_radius: int
+@export var hit_box: CollisionShape2D
 #endregion
 
 #region Overloaded functions
