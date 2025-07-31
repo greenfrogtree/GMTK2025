@@ -101,4 +101,5 @@ func remove():
 	hit_box.disabled = true
 	await SignalBus.music_started
 	eject()
+	SignalBus.emit_signal("chair_destroyed", self)
 	queue_free()

@@ -12,7 +12,6 @@ func _process(_delta)-> void:
 
 		State.CIRCLE:	
 			hit_box.disabled = false
-
 			velocity = Vector2.ZERO
 			if Input.is_action_pressed("right"):
 				velocity += Vector2.RIGHT * speed

@@ -5,6 +5,7 @@ var chairs_dictionary = {}
 
 func _ready() -> void:
 	SignalBus.chair_count_changed.connect(update_chair_count)
+	SignalBus.chair_destroyed.connect(remove_chair)
 
 func update_chair_count(node: Node):
 	if node is Chair:
@@ -16,6 +17,7 @@ func update_chair_count(node: Node):
 func chairs_left():
 	if chairs_dictionary.size() == 0:
 		SignalBus.all_chairs_taken.emit()
+		print("all chairs taken")
 
 func remove_chair(chair:Chair):
 	if chair in chairs_dictionary:

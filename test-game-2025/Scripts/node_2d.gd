@@ -47,8 +47,9 @@ func music_start():
 	# This is allowed by the constraint.
 func chairs_swap():
 	SignalBus.emit_signal("chairs_swapped")
-	Global.chairs.pop_back().remove()	
-	chairs_num -= 1
+	if Global.chairs.size()>=1:
+		Global.chairs.pop_back().remove()	
+		chairs_num -= 1
 		
 	print(Global.chairs.size())
 	if chair_tween and chair_tween.is_valid():
@@ -58,7 +59,7 @@ func chairs_swap():
 			chair_tween = create_tween()
 			chair_tween.tween_property(chair, "global_position", Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
 			chair.rotation = theta+PI/2
-			theta+=TAU/Global.chairs.size()
+			theta+=TAU/chairs_num
 
 ##spawn in death for enemies and player animations
 func spawn_animation(target):
