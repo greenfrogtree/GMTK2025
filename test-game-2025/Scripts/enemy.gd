@@ -12,10 +12,9 @@ enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
 
-# Variables fdor chair seeking
+# Variables fdor chair seeking/returning
 var nearest_chair_target: Chair = null # The actual Chair node instance
 var is_targeting_chair: bool = false # Flag to prevent multiple enemies from targeting the same chair
-
 var moveTween: Tween
 
 var is_dead := false #the space to emit the animation's signal is repeating every frame ToT
@@ -112,7 +111,7 @@ func music_stopped():
 func music_started():
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
 	enemy_character_body.velocity = Vector2.ZERO
-	cur_state = State.CIRCLE
+	#cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null
 	print("Music started, Enemy %s switching to CIRCLE state." % name)

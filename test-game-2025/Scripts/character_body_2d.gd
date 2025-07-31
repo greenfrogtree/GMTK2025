@@ -19,6 +19,7 @@ func _process(_delta)-> void:
 				velocity += Vector2.UP * speed
 			if Input.is_action_pressed("down"):
 				velocity += Vector2.DOWN * speed
+			hit_box.disabled = false
 		State.SEATED:
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
