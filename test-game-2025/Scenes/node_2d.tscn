@@ -19,7 +19,7 @@ point_count = 9
 script = ExtResource("1_epypp")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]
-position = Vector2(-159, -45)
+position = Vector2(100, 0)
 script = ExtResource("1_0e48y")
 speed = 100
 
@@ -68,32 +68,32 @@ rotation = 5.49779
 curve = SubResource("Curve2D_u7krg")
 
 [node name="CharacterBody2D3" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
-position = Vector2(-87.8129, -55.4581)
+position = Vector2(-87.8131, -55.458)
 rotation = -0.588003
 progress = 534.018
 
 [node name="CharacterBody2D6" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
-position = Vector2(-102, -8.7445)
+position = Vector2(-102, -8.74496)
 rotation = -1.5708
 progress = 479.7
 
 [node name="CharacterBody2D2" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
-position = Vector2(-102, 42.5707)
+position = Vector2(-102, 42.5712)
 rotation = -1.5708
 progress = 428.379
 
 [node name="CharacterBody2D4" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
-position = Vector2(-68.1985, 76.2703)
+position = Vector2(-68.1982, 76.2706)
 rotation = -2.44507
 progress = 378.904
 
 [node name="CharacterBody2D5" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
-position = Vector2(2.15486, 96.5871)
+position = Vector2(2.15535, 96.5871)
 rotation = -3.08901
 progress = 302.039
 
 [node name="CharacterBody2D7" parent="EnemyPath" instance=ExtResource("2_q6r6c")]
-position = Vector2(61.4353, 75.1455)
+position = Vector2(61.4351, 75.1459)
 rotation = 2.08373
 progress = 228.75
 

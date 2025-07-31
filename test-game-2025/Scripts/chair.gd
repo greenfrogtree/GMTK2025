@@ -23,7 +23,6 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		if moveTween.is_running():
 			moveTween.kill()
 		
-		
 		if occupant.cur_state == occupant.State.SEATED:
 			return
 		#for smooth movement
@@ -33,10 +32,7 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		if taken == true:
 			return
 		occupant.cur_state = occupant.State.SEATED
-		taken = true
-		
-
-
+		taken = true	
 
 func eject()->void:
 	sit_detector.get_child(0).disabled = true
