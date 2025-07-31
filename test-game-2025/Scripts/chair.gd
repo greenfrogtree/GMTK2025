@@ -46,8 +46,11 @@ func eject()->void:
 	var body = occupant
 	if occupant.get_parent() != get_parent():
 		body = occupant.get_child(0)
+	if moveTween and moveTween.is_valid():
+		moveTween.kill()
+	moveTween = create_tween()
 	occupant.hit_box.disabled = false
-	body.global_position = ejection_point.global_position
+	moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
 	occupant.cur_state = occupant.State.CIRCLE
 	taken = false
 	occupant = null
