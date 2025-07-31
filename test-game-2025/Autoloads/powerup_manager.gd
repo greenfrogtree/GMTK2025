@@ -52,6 +52,7 @@ func _ready():
 	print("PowerupManager ready. Defined %d powerups." % _all_powerups.size())
 
 func _on_player_won():
+	print("triggererdaa")
 	if _all_powerups.size() < 3:
 		return
 

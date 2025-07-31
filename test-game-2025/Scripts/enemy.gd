@@ -23,6 +23,7 @@ var moveTween: Tween
 var is_dead := false #the space to emit the animation's signal is repeating every frame ToT
 
 func _ready() -> void:
+	enemy_character_body.scale *= Global.passive_mults["enemy_size"]
 	SignalBus.music_stopped.connect(music_stopped)
 	SignalBus.music_started.connect(music_started)
 	SignalBus.get_eaten.connect(freeze)

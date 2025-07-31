@@ -1,18 +1,18 @@
-extends Control
-@export var image: TextureRect
-@export var description: RichTextLabel
-@export var item_name: RichTextLabel
+extends TextureButton
+@onready var image: TextureRect = $Image
+@onready var description: RichTextLabel = $Description
+@onready var item_name: RichTextLabel = $ItemName
 
+var _powerup_info: Dictionary
 
-func set_details(info: Resource):
-	image.texture = info.image
-	description.text = info.description
-	item_name.text = info.powerup_name
+func _ready():
+	self.pressed.connect(_on_button_pressed)
 
+func set_details(info: Dictionary):
+	_powerup_info = info
+	#image.texture = _powerup_info.image
+	description.text = _powerup_info["description"]
+	item_name.text = _powerup_info["powerup_name"]
 
-func add_powerup(powerup: powerupres):
-	if Global.powerups.has(powerup):
-		powerup.count += 1
-	else:
-		Global.powerups.append(powerup)
-	
+func _on_button_pressed():
+	SignalBus.powerup_selected.emit(_powerup_info)

@@ -24,13 +24,9 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="Button1" type="Control" parent="HBoxContainer" node_paths=PackedStringArray("image", "description", "item_name")]
+[node name="Button1" type="Control" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("2_hcrnh")
-image = NodePath("TextureButton/Image")
-description = NodePath("TextureButton/Description")
-item_name = NodePath("TextureButton/ItemName")
 
 [node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button1"]
 layout_mode = 1
@@ -48,6 +44,7 @@ grow_vertical = 2
 texture_normal = ExtResource("1_cxony")
 ignore_texture_size = true
 stretch_mode = 5
+script = ExtResource("2_hcrnh")
 
 [node name="Image" type="TextureRect" parent="HBoxContainer/Button1/TextureButton"]
 layout_mode = 1
@@ -73,15 +70,18 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -0.126003
-offset_top = 0.151978
-offset_right = 0.131989
+offset_left = 4.22699
+offset_top = 35.2448
+offset_right = 4.48499
+offset_bottom = 35.0928
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 8
 text = "
 feiwonfoiewnoiewnfoiewf
 fwfnweoifnewoinfwoiefn"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button1/TextureButton"]
 layout_mode = 1
@@ -90,24 +90,21 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -0.199001
-offset_top = -282.512
-offset_right = 0.0589905
-offset_bottom = -282.664
+offset_left = 1.22699
+offset_top = -167.755
+offset_right = 1.48499
+offset_bottom = -167.907
 grow_horizontal = 2
 grow_vertical = 2
 text = "
 feiwonfoiewnoiewnfoiewf
 fwfnweoifnewoinfwoiefn"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Button2" type="Control" parent="HBoxContainer" node_paths=PackedStringArray("image", "description", "item_name")]
+[node name="Button2" type="Control" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("2_hcrnh")
-image = NodePath("TextureButton/Image")
-description = NodePath("TextureButton/Description")
-item_name = NodePath("TextureButton/ItemName")
 
 [node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button2"]
 layout_mode = 1
@@ -125,6 +122,7 @@ grow_vertical = 2
 texture_normal = ExtResource("1_cxony")
 ignore_texture_size = true
 stretch_mode = 5
+script = ExtResource("2_hcrnh")
 
 [node name="Image" type="TextureRect" parent="HBoxContainer/Button2/TextureButton"]
 layout_mode = 1
@@ -150,15 +148,18 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -0.126003
-offset_top = 0.151978
-offset_right = 0.131989
+offset_left = 4.22699
+offset_top = 33.2448
+offset_right = 4.48499
+offset_bottom = 33.0928
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 8
 text = "
 feiwonfoiewnoiewnfoiewf
 fwfnweoifnewoinfwoiefn"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button2/TextureButton"]
 layout_mode = 1
@@ -167,24 +168,21 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -0.199001
-offset_top = -282.512
-offset_right = 0.0589905
-offset_bottom = -282.664
+offset_left = -3.77301
+offset_top = -176.755
+offset_right = -3.51501
+offset_bottom = -176.907
 grow_horizontal = 2
 grow_vertical = 2
 text = "
 feiwonfoiewnoiewnfoiewf
 fwfnweoifnewoinfwoiefn"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Button3" type="Control" parent="HBoxContainer" node_paths=PackedStringArray("image", "description", "item_name")]
+[node name="Button3" type="Control" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-script = ExtResource("2_hcrnh")
-image = NodePath("TextureButton/Image")
-description = NodePath("TextureButton/Description")
-item_name = NodePath("TextureButton/ItemName")
 
 [node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button3"]
 layout_mode = 1
@@ -202,6 +200,7 @@ grow_vertical = 2
 texture_normal = ExtResource("1_cxony")
 ignore_texture_size = true
 stretch_mode = 5
+script = ExtResource("2_hcrnh")
 
 [node name="Image" type="TextureRect" parent="HBoxContainer/Button3/TextureButton"]
 layout_mode = 1
@@ -227,15 +226,18 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -0.126003
-offset_top = 0.151978
-offset_right = 0.131989
+offset_left = -0.904385
+offset_top = 31.2448
+offset_right = -0.646393
+offset_bottom = 31.0928
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 8
 text = "
 feiwonfoiewnoiewnfoiewf
 fwfnweoifnewoinfwoiefn"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button3/TextureButton"]
 layout_mode = 1
@@ -244,13 +246,14 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -0.199001
-offset_top = -282.512
-offset_right = 0.0589905
-offset_bottom = -282.664
+offset_left = 1.09562
+offset_top = -168.755
+offset_right = 1.35361
+offset_bottom = -168.907
 grow_horizontal = 2
 grow_vertical = 2
 text = "
 feiwonfoiewnoiewnfoiewf
 fwfnweoifnewoinfwoiefn"
 horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,13 +1,11 @@
 extends Node
 
 var chairs = []
-@export var abilities: Dictionary
-var target: String
-var impacted_value: String
-var impact: float
-
-var powerups: Array[powerupres]
-
+var player_powerups = []
+var passive_mults = {
+	"player_speed": 1,
+	"enemy_size": 1,
+}
 var level = "res://Scenes/Screen/level_test.tscn" #I guess I'll put this here for now
 
 func _ready() -> void:
