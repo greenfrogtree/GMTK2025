@@ -12,15 +12,12 @@ func _ready()->void:
 	
 func _on_sit_range_body_entered(body: Node2D) -> void:
 	if body.is_in_group("sitter"):
-
 		if body.get_parent() == get_parent():
 			occupant = body
 		else:
 			occupant = body.get_parent()
 		if !moveTween:
 			moveTween = create_tween()
-		moveTween = create_tween()
-		
 		
 		if occupant.cur_state == occupant.State.SEATED:
 			return
@@ -28,14 +25,14 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		if taken == true:
 			return
 		#for smooth movement
-		hit_box.disabled = true
-		body.hit_box.disabled = true
-		body.cur_state = body.State.SEATED
+		hit_box.set_deferred("disabled", true)
+		print(occupant)
+		if "cur_state" in occupant:
+			occupant.cur_state = occupant.State.SEATED
 		taken = true
 		occupant = body
 		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
 		moveTween.play()
-		#body.global_position = sitting_point.global_position
 
 
 

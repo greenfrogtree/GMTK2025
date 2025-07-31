@@ -1,10 +1,13 @@
 # node_2d.gd (Assuming this is your MainGame.gd or a GameController)
 extends Node2D
 
+@export var death_animation_packed : PackedScene
 var music_on = true
 
-func _process(delta: float) -> void:
-	pass # Keep this pass if no other _process logic is needed
+func _ready() -> void:
+	SignalBus.enemy_gets_eaten.connect(spawn_animation)
+func _process(_delta: float) -> void:
+	#pass # Keep this pass if no other _process logic is needed
 	if Input.is_action_just_pressed("debug1"):
 		if music_on:
 			music_stop()
@@ -21,11 +24,17 @@ func music_stop():
 	for chair in Global.chairs:
 		chair.taken = false
 		chair.sit_detector.get_child(0).disabled = false
-	
-		
+
 func music_start():
 	SignalBus.emit_signal("music_started")
 	# This loop directly interacts with Global.chairs and chair.gd's 'eject' method
 	# This is allowed by the constraint.
 	for chair in Global.chairs:
 		chair.eject()
+
+#spawn in animations
+func spawn_animation(target):
+	var death_animation = death_animation_packed.instantiate()
+	death_animation.target = target
+	death_animation.camera = $Camera2D
+	add_child(death_animation)
