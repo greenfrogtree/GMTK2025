@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dfobtd0o27fa0"]
+[gd_scene load_steps=5 format=3 uid="uid://bngw6wlfermfo"]
 
 [ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://Scripts/chair.gd" id="1_kh1t1"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_np02i"]
@@ -35,7 +35,7 @@ shape = SubResource("RectangleShape2D_gbj34")
 disabled = true
 
 [node name="EjectionPoint" type="Node2D" parent="."]
-position = Vector2(0, -42)
+position = Vector2(0, -41.25)
 
 [node name="SitPoint" type="Node2D" parent="."]
 

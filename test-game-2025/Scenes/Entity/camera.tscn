@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3 uid="uid://nbb4yvyg2afe"]
+
+[sub_resource type="Curve2D" id="Curve2D_6whob"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, -150, 0, 0, 0, 0, 0, 150)
+}
+point_count = 2
+
+[node name="Camera2D" type="Camera2D"]
+
+[node name="Left" type="Path2D" parent="."]
+position = Vector2(-270, 0)
+curve = SubResource("Curve2D_6whob")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Left"]
+position = Vector2(0, -150)
+rotation = 1.5708
+
+[node name="Marker2D" type="Marker2D" parent="Left/PathFollow2D"]
+
+[node name="Right" type="Path2D" parent="."]
+position = Vector2(270, 0)
+curve = SubResource("Curve2D_6whob")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Right"]
+position = Vector2(-540, -150)
+rotation = 1.5708
+
+[node name="Marker2D" type="Marker2D" parent="Right/PathFollow2D"]

@@ -6,26 +6,21 @@ extends PathFollow2D # IMPORTANT: Change base class to PathFollow2D
 @export var chair_arrival_threshold: float = 5.0 # How close to chair to be considered "arrived"
 
 @onready var enemy_character_body: CharacterBody2D = $CharacterBody2D # Reference to the actual CharacterBody2D child
-@onready var collision_shape_2d: CollisionShape2D = $CharacterBody2D/CollisionShape2D # Reference to its collision shape
+@onready var hit_box: CollisionShape2D = $CharacterBody2D/CollisionShape2D # Reference to its collision shape
 
 enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
 
-# Variables fdor chair seeking/leaving
+
+# Variables fdor chair seeking
+
+
 var nearest_chair_target: Chair = null # The actual Chair node instance
 var is_targeting_chair: bool = false # Flag to prevent multiple enemies from targeting the same chair
-
-# Remove old unused variables
-# const CENTER = Vector2(0,0)
-# var cur_point: Vector2
-# var next_point: Vector2
-# var relposition
-# var tangent = Vector2(0,0)
-# var perpendicular = Vector2(0,0)
-# var radius: int
 var moveTween: Tween
 
+var is_dead := false #the space to emit the animation's signal is repeating every frame ToT
 
 func _ready() -> void:
 	SignalBus.music_stopped.connect(music_stopped)
@@ -41,12 +36,12 @@ func _physics_process(delta: float) -> void:
 		State.SEATED:
 			enemy_character_body.velocity = Vector2.ZERO
 			enemy_character_body.move_and_slide() 
-			collision_shape_2d.disabled = true
+			hit_box.disabled = true
 
 # --- State Handlers ---
 
 func _handle_circling(delta: float):
-	collision_shape_2d.disabled = false 
+	hit_box.disabled = false 
 	is_targeting_chair = false
 	nearest_chair_target = null
 
@@ -55,8 +50,8 @@ func _handle_circling(delta: float):
 
 	enemy_character_body.global_position = global_position
 
-func _handle_chair_seeking(delta: float):
-	collision_shape_2d.disabled = false
+func _handle_chair_seeking(_delta: float):
+	hit_box.disabled = false
 
 	if nearest_chair_target == null or nearest_chair_target.taken:
 		_find_nearest_available_chair()
@@ -70,9 +65,10 @@ func _handle_chair_seeking(delta: float):
 			enemy_character_body.rotation = enemy_character_body.velocity.angle()
 
 	else:
-		cur_state = State.CIRCLE
-		is_targeting_chair = false
-		print("Enemy: No chair found, reverting to circling.")
+		#start death animation
+		if is_dead == false:
+			is_dead = true
+			SignalBus.get_eaten.emit(self)
 
 func _find_nearest_available_chair():
 	var cur_nearest_chair: Chair = null
@@ -116,8 +112,10 @@ func music_stopped():
 	print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
+	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
+	enemy_character_body.velocity = Vector2.ZERO
+
 	#cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null
-	enemy_character_body.velocity = Vector2.ZERO
 	print("Music started, Enemy %s switching to CIRCLE state." % name)

@@ -1,0 +1,42 @@
+[gd_scene load_steps=5 format=3 uid="uid://dfobtd0o27fa0"]
+
+[ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://Scripts/chair.gd" id="1_kh1t1"]
+[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_np02i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mf1i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbj34"]
+size = Vector2(32.5, 32.5)
+
+[node name="Chair" type="Node2D" node_paths=PackedStringArray("sit_detector", "hit_box", "ejection_point", "sitting_point")]
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_kh1t1")
+sit_detector = NodePath("SitRange")
+hit_box = NodePath("StaticBody2D/CollisionShape2D")
+ejection_point = NodePath("EjectionPoint")
+sitting_point = NodePath("SitPoint")
+tween_duration = 0.1
+
+[node name="Icon" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 1, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_np02i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_8mf1i")
+
+[node name="SitRange" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SitRange"]
+position = Vector2(-1.78814e-06, -1.78814e-06)
+shape = SubResource("RectangleShape2D_gbj34")
+disabled = true
+
+[node name="EjectionPoint" type="Node2D" parent="."]
+position = Vector2(0, -42)
+
+[node name="SitPoint" type="Node2D" parent="."]
+
+[connection signal="body_entered" from="SitRange" to="." method="_on_sit_range_body_entered"]

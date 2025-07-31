@@ -4,13 +4,15 @@ extends CharacterBody2D
 enum State{CIRCLE, SEATED}
 var cur_state: State
 func _ready()->void:
-	pass
+	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	
-func _process(delta)-> void:
+func _process(_delta)-> void:
 	pass
 	match cur_state:
+
 		State.CIRCLE:	
 			hit_box.disabled = false
+
 			velocity = Vector2.ZERO
 			if Input.is_action_pressed("right"):
 				velocity += Vector2.RIGHT * speed
@@ -20,6 +22,7 @@ func _process(delta)-> void:
 				velocity += Vector2.UP * speed
 			if Input.is_action_pressed("down"):
 				velocity += Vector2.DOWN * speed
+			hit_box.disabled = false
 		State.SEATED:
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
@@ -38,3 +41,9 @@ func _process(delta)-> void:
 	#print('sat')
 #func unsit():
 	#cur_state = State.CIRCLE
+
+func am_i_going_to_die():
+	if cur_state == State.CIRCLE:
+		SignalBus.get_eaten.emit(self)
+		await get_tree().create_timer(2).timeout
+		SignalBus.fail.emit()
