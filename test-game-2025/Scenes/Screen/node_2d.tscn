@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=9 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_e258q"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="2_71j3f"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="3_sq2oc"]
 [ext_resource type="PackedScene" uid="uid://dfobtd0o27fa0" path="res://Scenes/Entity/Chair.tscn" id="4_bqe14"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="5_hrn3f"]
+[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="5_sq2oc"]
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -17,6 +18,9 @@ point_count = 13
 script = ExtResource("1_e258q")
 death_animation_packed = ExtResource("2_sq2oc")
 
+[node name="ChairManager" type="Node" parent="."]
+script = ExtResource("5_sq2oc")
+
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_71j3f")]
 position = Vector2(93, 10)
 
@@ -25,36 +29,39 @@ position = Vector2(93, 10)
 [node name="PathFollow2D" parent="Camera2D/Right" index="0"]
 position = Vector2(0, -150)
 
-[node name="Node2D" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair1" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(0, -56)
 
-[node name="Node2D2" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair2" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(56, 2)
 rotation = 1.5708
 
-[node name="Node2D3" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair3" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(1.13687e-11, 66)
 rotation = 3.14159
 
-[node name="Node2D4" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair4" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(-62, 3)
-rotation = 4.71239
+rotation = -1.5708
 
-[node name="Node2D5" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair5" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(44, 48)
 rotation = 2.35619
+scale = Vector2(0.8, 0.8)
 
-[node name="Node2D6" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair6" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(-45, 44)
-rotation = 3.92699
+rotation = -2.3562
+scale = Vector2(0.8, 0.8)
 
-[node name="Node2D7" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair7" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(42, -38)
 rotation = 0.785398
 
-[node name="Node2D8" parent="." instance=ExtResource("4_bqe14")]
+[node name="Chair8" parent="." instance=ExtResource("4_bqe14")]
 position = Vector2(-42, -38)
-rotation = 5.49779
+rotation = -0.785396
+scale = Vector2(0.8, 0.8)
 
 [node name="EnemyPath" type="Path2D" parent="."]
 curve = SubResource("Curve2D_u7krg")
@@ -97,5 +104,7 @@ progress = 61.1229
 [node name="Enemy8" parent="EnemyPath" instance=ExtResource("5_hrn3f")]
 position = Vector2(3, -96)
 rotation = 0.244979
+
+[connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 
 [editable path="Camera2D"]
