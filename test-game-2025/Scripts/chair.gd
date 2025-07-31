@@ -10,12 +10,12 @@ func _ready()->void:
 	Global.chairs.append(self)
 	
 func _on_sit_range_body_entered(body: Node2D) -> void:
-	if body.get_parent() == get_parent():
-		occupant = body
-	else:
-		occupant = body.get_parent()
-
 	if body.is_in_group("sitter"):
+		if body.get_parent() == get_parent():
+			occupant = body
+		else:
+			occupant = body.get_parent()
+		
 		
 		if !moveTween:
 			moveTween = create_tween()

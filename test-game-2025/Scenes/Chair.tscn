@@ -8,7 +8,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbj34"]
 size = Vector2(32.5, 32.5)
 
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("sit_detector", "hit_box", "ejection_point", "sitting_point")]
+[node name="Node2D2" type="Node2D" node_paths=PackedStringArray("sit_detector", "hit_box", "ejection_point", "sitting_point")]
 scale = Vector2(0.8, 0.8)
 script = ExtResource("1_kh1t1")
 sit_detector = NodePath("SitRange")
