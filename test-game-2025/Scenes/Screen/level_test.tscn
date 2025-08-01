@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_sm8sn"]
+[ext_resource type="PackedScene" uid="uid://dec5thotsr3pk" path="res://Scenes/Entity/player.tscn" id="4_ca3il"]
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="4_kal3t"]
-[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_kbanu"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="6_3wdqi"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
@@ -26,14 +26,14 @@ point_count = 14
 script = ExtResource("1_ca3il")
 death_animation_packed = ExtResource("2_x3bmf")
 fail_screen_packed = ExtResource("3_sm8sn")
-chairs_radius = 50
+chairs_radius = 75
 chairs_num = 8
+
+[node name="CharacterBody2D3" parent="." instance=ExtResource("4_ca3il")]
+position = Vector2(88, -39)
 
 [node name="ChairManager" type="Node" parent="."]
 script = ExtResource("4_kal3t")
-
-[node name="CharacterBody2D" parent="." groups=["Player"] instance=ExtResource("5_kbanu")]
-position = Vector2(93, 10)
 
 [node name="Camera2D" parent="." instance=ExtResource("6_3wdqi")]
 
@@ -43,6 +43,7 @@ position = Vector2(0, -150)
 [node name="Area2D" parent="." instance=ExtResource("7_x3bmf")]
 
 [node name="shape" type="Panel" parent="Area2D"]
+visible = false
 custom_minimum_size = Vector2(280, 280)
 anchors_preset = 8
 anchor_left = 0.5

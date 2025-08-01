@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://bngw6wlfermfo"]
 
 [ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://Scripts/chair.gd" id="1_kh1t1"]
-[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_np02i"]
+[ext_resource type="Texture2D" uid="uid://dsw73u1f7pe1" path="res://Assets/UpscaledPlate.png" id="2_8mf1i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8mf1i"]
 
@@ -19,9 +19,7 @@ sitting_point = NodePath("SitPoint")
 tween_duration = 0.1
 
 [node name="Icon" type="Sprite2D" parent="."]
-modulate = Color(1, 0, 1, 1)
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("2_np02i")
+texture = ExtResource("2_8mf1i")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 

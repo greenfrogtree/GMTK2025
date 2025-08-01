@@ -1,5 +1,5 @@
 extends CharacterBody2D
-var speed = 100
+@export var speed = 50
 @export var hit_box: CollisionShape2D
 enum State{CIRCLE, SEATED}
 var cur_state: State
