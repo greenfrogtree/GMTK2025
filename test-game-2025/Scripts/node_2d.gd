@@ -67,11 +67,11 @@ func chairs_swap():
 	print(Global.chairs.size())
 	if chair_tween and chair_tween.is_valid():
 		chair_tween.kill()
-	for chair in Global.chairs:
-		if chair != null:
+	for chairs in Global.chairs:
+		if chairs != null:
 			chair_tween = create_tween()
-			chair_tween.tween_property(chair, "global_position", Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
-			chair.rotation = theta+PI/2
+			chair_tween.tween_property(chairs, "global_position", Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
+			chairs.rotation = theta+PI/2
 			theta+=TAU/chairs_num
 
 ##spawn in death for enemies and player animations
@@ -87,7 +87,7 @@ func spawn_fail_screen():
 	$Camera2D.add_child(fail_screen)
 
 func player_won():
-	for chair in Global.chairs:
-		chair.queue_free()
+	for chairs in Global.chairs:
+		chairs.queue_free()
 	Global.chairs=[]
 	chairs_num = 0
