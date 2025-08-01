@@ -10,9 +10,10 @@ enum PowerUpType {PASSIVE, ROUND_START, LIMITED_USE}
 @export var powerup_type: PowerUpType
 @export var description: String
 @export var image: Texture2D
-@export var target: String
+@export var target: String = ""
 @export var impact: float = 0.0
 @export var uses: int = 0
 @export var active_ability: String
+@export var duration: int = 0
 
 #endregion

@@ -1,34 +1,23 @@
-[gd_scene load_steps=5 format=3 uid="uid://p0kjy4hr5gd2"]
+[gd_scene load_steps=2 format=3 uid="uid://p0kjy4hr5gd2"]
 
-[ext_resource type="Script" path="res://Scripts/powerup_ui.gd" id="1_x5o0x"]
-[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_m6o0i"]
-[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="3_w15vw"]
-
-[sub_resource type="Resource" id="Resource_m6o0i"]
-script = ExtResource("3_w15vw")
-powerup_name = "powerup"
-powerup_type = 0
-description = "start diggin in yo butt twin"
-image = ExtResource("2_m6o0i")
-target = ""
-impact = 0.0
-uses = 0
-active_ability = ""
-metadata/_custom_type_script = "uid://bfhlu3fib582e"
+[ext_resource type="Script" uid="uid://wx00dov6aj7f" path="res://Scripts/powerup_ui.gd" id="1_x5o0x"]
 
 [node name="Powerup_UI" type="Control"]
+custom_minimum_size = Vector2(64, 270)
 layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 416.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 script = ExtResource("1_x5o0x")
-powerup_resource = SubResource("Resource_m6o0i")
-
-[node name="Button" type="Button" parent="."]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-
-[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]

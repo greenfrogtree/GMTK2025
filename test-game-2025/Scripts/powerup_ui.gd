@@ -1,18 +1,63 @@
-extends Control
+extends VBoxContainer
 
+func _ready():
+	print("Powerup bar ready.") 
+	_update_powerup_bar()
 
-@export var powerup_resource: powerupres
-@onready var button: Button = $Button
-
-
-func setup_powerup():
-	button.icon = powerup_resource.image
-
-
-
-#region use powerup
-func _on_button_button_down() -> void:
-	if powerup_resource.isOneUse and powerup_resource.isused: return
-
+func _update_powerup_bar():
+	for child in get_children():
+		child.queue_free()
 	
-#endregion
+	for powerup in Global.player_powerups:
+		if not powerup.target:
+			var powerup_container = VBoxContainer.new()
+			var powerup_button = TextureButton.new()
+			var uses_label = Label.new()
+			
+			powerup_button.texture_normal = powerup.image
+			powerup_button.pressed.connect(_on_powerup_clicked.bind(powerup))
+			
+			uses_label.text = str(powerup.uses)
+			# You will not understand how hard I tried to make the scale automatic
+			# I just hgave up in the endsa
+			uses_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			powerup_container.add_child(powerup_button)
+			powerup_container.add_child(uses_label)
+			add_child(powerup_container)
+
+func _on_powerup_clicked(powerup: Resource):
+	print("Clicked on powerup: ", powerup.powerup_name)
+	# assuming all powerups here will be mouse directed
+	powerup.uses -= 1
+	if powerup.uses <= 0:
+		Global.player_powerups.erase(powerup)
+	_update_powerup_bar()
+	
+	var mouse_clicked = false
+	var click_position = Vector2.ZERO
+	while not mouse_clicked:
+		await get_tree().create_timer(0.01).timeout
+		mouse_clicked = Input.is_action_just_pressed("click")
+		click_position = get_global_mouse_position() + Vector2(-32, -32)
+	
+	var powerup_img = TextureRect.new()
+	powerup_img.texture = powerup.image
+	powerup_img.size = Vector2(64, 64)
+	
+	match powerup.active_ability:
+		"godot_icon":
+			print("godot icon")
+		"cat_pic":
+			print("cat pic")
+		# here is where you add collision stuff and whatever
+		# to get the abilities working n all
+	
+	get_tree().root.add_child(powerup_img)
+	powerup_img.global_position = click_position
+	
+	if powerup.PowerUpType.LIMITED_USE == powerup.powerup_type:
+		await get_tree().create_timer(powerup.duration).timeout
+		get_tree().root.remove_child(powerup_img)
+		powerup_img.queue_free()
+	elif powerup.PowerUpType.ROUND_START == powerup.powerup_type:
+		Global.round_powerups_active[powerup_img.name] = powerup.duration

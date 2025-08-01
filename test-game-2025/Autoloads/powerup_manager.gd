@@ -6,9 +6,10 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 @export var _all_powerups: Array[powerupres] =[
 	preload("uid://cjnw8fwkmymsl"),
 	preload("uid://nn620afebpcg"),
-	preload("uid://dfu4g8ldrdlrb")
+	preload("uid://dfu4g8ldrdlrb"),
+	preload("uid://df8mlk2ukfl47")
 ]
-#var _all_powerups: Array = [
+#var _all_powerups: Array = [as
 	#{
 		#"powerup_name": "Speedy boi",
 		#"powerup_type": "Passive",
@@ -100,9 +101,11 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 		Global.passive_mults[target] *= chosen_powerup_dict.impact
 	elif ability_type == chosen_powerup_dict.PowerUpType.LIMITED_USE:
 		Global.player_powerups.append(chosen_powerup_dict)
+		if not chosen_powerup_dict.target: SignalBus.bar_powerup_added.emit()
 		print("Added non-passive ability to Global.player_powerups.")
 	elif ability_type == chosen_powerup_dict.PowerUpType.ROUND_START:
 		Global.player_powerups.append(chosen_powerup_dict)
+		if not chosen_powerup_dict.target: SignalBus.bar_powerup_added.emit()
 		print("Added non-passive ability to Global.player_powerups.")
 	
 	SignalBus.start.emit()

@@ -5,12 +5,13 @@
 
 [resource]
 script = ExtResource("2_4qbx8")
-powerup_name = "peepee poopoo"
-powerup_type = 1
-description = "I like dudes"
+powerup_name = "Goodoot"
+powerup_type = 2
+description = "Godot face on yo screen"
 image = ExtResource("1_4qbx8")
-target = "no idea"
+target = ""
 impact = 2.5
-uses = 1
-active_ability = "pees "
+uses = 3
+active_ability = "godot_icon"
+duration = 5
 metadata/_custom_type_script = "uid://bfhlu3fib582e"
