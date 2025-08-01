@@ -43,8 +43,8 @@ func _display_powerup_menu(powerups: Array):
 			_current_menu_instance.queue_free()
 		
 		_current_menu_instance = three_button_menu_scene.instantiate()
-		get_tree().get_root().ui_layer.add_child(_current_menu_instance)
-		_current_menu_instance.global_position = Vector2(-240, -135)
+		Global.cur_level_reference.ui_layer.add_child(_current_menu_instance)
+		#_current_menu_instance.global_position = Vector2(-240, -135)
 		_current_menu_instance.set_variables(powerups)
 		_current_menu_instance.show()
 	else:
@@ -106,7 +106,9 @@ func create_pickup():
 
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
 	print("claimed")
-	var pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
+	var pickup_remove
+	if NodePath(pickups.find_key(powerup)):
+		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 1)
 	if pickup_remove:

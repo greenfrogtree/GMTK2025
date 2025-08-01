@@ -41,12 +41,11 @@ func _on_powerup_clicked(powerup: Resource):
 	while not mouse_clicked:
 		await get_tree().create_timer(0.01).timeout
 		mouse_clicked = Input.is_action_just_pressed("click")
-		click_position = get_global_mouse_position() + Vector2(-32, -32)
+		click_position = Global.cur_level_reference.get_global_mouse_position() +Vector2(-32, -32)
 	
 	var powerup_img = TextureRect.new()
 	powerup_img.texture = powerup.image
 	powerup_img.size = Vector2(64, 64)
-	
 	match powerup.active_ability:
 		"fast":
 			var fast_area = slow_scene.instantiate()
