@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://df8mlk2ukfl47"]
 
-[ext_resource type="Texture2D" uid="uid://dsw73u1f7pe1" path="res://Assets/UpscaledPlate.png" id="1_qqt2i"]
+[ext_resource type="Texture2D" uid="uid://dsw73u1f7pe1" path="res://Assets/Props/UpscaledPlate.png" id="1_qqt2i"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_wu8d6"]
 
 [resource]

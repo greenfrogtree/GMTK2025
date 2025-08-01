@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ywu3qrfppne"
-path="res://.godot/imported/Inari-export.png-949b2900e33bb093e112fb9a34cc321e.ctex"
+uid="uid://jgij6p5y05i0"
+path="res://.godot/imported/CBSR_HR-export.png-a830ec24f8858a16b2e609a9177e0ca3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Inari-export.png"
-dest_files=["res://.godot/imported/Inari-export.png-949b2900e33bb093e112fb9a34cc321e.ctex"]
+source_file="res://Assets/Backgrounds/CBSR_HR-export.png"
+dest_files=["res://.godot/imported/CBSR_HR-export.png-a830ec24f8858a16b2e609a9177e0ca3.ctex"]
 
 [params]
 

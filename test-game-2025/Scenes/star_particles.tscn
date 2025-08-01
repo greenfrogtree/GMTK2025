@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://csroxgw38mmeu"]
 
-[ext_resource type="Texture2D" uid="uid://bhwi2566boat2" path="res://Assets/star.png" id="1_inkt5"]
+[ext_resource type="Texture2D" uid="uid://bhwi2566boat2" path="res://Assets/Props/Star.png" id="1_inkt5"]
 
 [sub_resource type="Gradient" id="Gradient_bsi35"]
 offsets = PackedFloat32Array(0.760331, 1)

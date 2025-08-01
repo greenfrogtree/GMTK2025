@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://mn8o28aa52iq"
-path="res://.godot/imported/salmon nigiri white and black border.png-d8727441a1b6a67a77c407f50ca4aacb.ctex"
+uid="uid://bcejw0amowblb"
+path="res://.godot/imported/Beef nigiri-export.png-cba269ca8af9c3a9cb82ce3ed153eb02.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/salmon nigiri white and black border.png"
-dest_files=["res://.godot/imported/salmon nigiri white and black border.png-d8727441a1b6a67a77c407f50ca4aacb.ctex"]
+source_file="res://Assets/Sushi/Beef nigiri-export.png"
+dest_files=["res://.godot/imported/Beef nigiri-export.png-cba269ca8af9c3a9cb82ce3ed153eb02.ctex"]
 
 [params]
 

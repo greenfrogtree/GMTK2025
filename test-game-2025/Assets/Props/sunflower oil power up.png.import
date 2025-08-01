@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b76glynv2n3v1"
-path="res://.godot/imported/Salmon nigiri white border.png-7f740b57a45149d715e63f67ce4e862d.ctex"
+uid="uid://cnqfuyaj8gykb"
+path="res://.godot/imported/sunflower oil power up.png-0427048e2589ff387bc7ec78bae2a20a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Salmon nigiri white border.png"
-dest_files=["res://.godot/imported/Salmon nigiri white border.png-7f740b57a45149d715e63f67ce4e862d.ctex"]
+source_file="res://Assets/Props/sunflower oil power up.png"
+dest_files=["res://.godot/imported/sunflower oil power up.png-0427048e2589ff387bc7ec78bae2a20a.ctex"]
 
 [params]
 

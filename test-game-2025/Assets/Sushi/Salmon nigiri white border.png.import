@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://syy8jvdxcx3l"
-path="res://.godot/imported/Chief.png-62e7628915b6d15eca3098b909059aac.ctex"
+uid="uid://b76glynv2n3v1"
+path="res://.godot/imported/Salmon nigiri white border.png-668f630a48adaa2c8e3b7fa7196d9176.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Chief.png"
-dest_files=["res://.godot/imported/Chief.png-62e7628915b6d15eca3098b909059aac.ctex"]
+source_file="res://Assets/Sushi/Salmon nigiri white border.png"
+dest_files=["res://.godot/imported/Salmon nigiri white border.png-668f630a48adaa2c8e3b7fa7196d9176.ctex"]
 
 [params]
 

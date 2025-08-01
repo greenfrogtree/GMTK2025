@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxmemo0l4mol6"
-path="res://.godot/imported/CBSR_HR.png-27be79ae408d4291f117ba6b1cdb0cf3.ctex"
+uid="uid://dsw73u1f7pe1"
+path="res://.godot/imported/UpscaledPlate.png-59342180d7f12ab11bf33ab8b73e3e37.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CBSR_HR.png"
-dest_files=["res://.godot/imported/CBSR_HR.png-27be79ae408d4291f117ba6b1cdb0cf3.ctex"]
+source_file="res://Assets/Props/UpscaledPlate.png"
+dest_files=["res://.godot/imported/UpscaledPlate.png-59342180d7f12ab11bf33ab8b73e3e37.ctex"]
 
 [params]
 

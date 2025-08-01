@@ -5,6 +5,7 @@ var cur_level
 
 func _ready() -> void:
 	sequence1()
+
 func switch_to_level(new_level) -> void:
 	if cur_level: cur_level.queue_free()
 	var level = new_level.instantiate()
@@ -22,6 +23,7 @@ func dialogue(list: Array[String]):
 	
 func dialogue_over():
 	get_tree().paused = false
+
 func sequence1():
 	switch_to_level(level_array['tutorial'])
 	dialogue(["Hey there, you've found yourself in a pretty ... unfortunate circumstance. You can get out of here, but you'll have to listen closely", 

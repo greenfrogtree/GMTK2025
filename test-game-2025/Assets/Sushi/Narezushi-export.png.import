@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4qarq76y1gs2"
-path="res://.godot/imported/Hand open.png-1dd4fed6e7f926d689161c05ff907937.ctex"
+uid="uid://c0mikpaggfbic"
+path="res://.godot/imported/Narezushi-export.png-f137eb774eb80db9b9a5f4569cd5bb96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Hand open.png"
-dest_files=["res://.godot/imported/Hand open.png-1dd4fed6e7f926d689161c05ff907937.ctex"]
+source_file="res://Assets/Sushi/Narezushi-export.png"
+dest_files=["res://.godot/imported/Narezushi-export.png-f137eb774eb80db9b9a5f4569cd5bb96.ctex"]
 
 [params]
 

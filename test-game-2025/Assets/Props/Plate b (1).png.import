@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0m4hyy276ra3"
-path="res://.godot/imported/teriyaka sauce splotch.png-ff8907b5b1b346897ef140f4236a18d7.ctex"
+uid="uid://b4b2ctrmokgc3"
+path="res://.godot/imported/Plate b (1).png-03d34ae93fddf8301588caf1d4580afc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/teriyaka sauce splotch.png"
-dest_files=["res://.godot/imported/teriyaka sauce splotch.png-ff8907b5b1b346897ef140f4236a18d7.ctex"]
+source_file="res://Assets/Props/Plate b (1).png"
+dest_files=["res://.godot/imported/Plate b (1).png-03d34ae93fddf8301588caf1d4580afc.ctex"]
 
 [params]
 

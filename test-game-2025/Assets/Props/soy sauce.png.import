@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://jgij6p5y05i0"
-path="res://.godot/imported/CBSR_HR-export.png-b030e11ba99a9025a649a8da6a416d9e.ctex"
+uid="uid://d030thxcrugyu"
+path="res://.godot/imported/soy sauce.png-e99bf45a3486bc647093f87a918a01d3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CBSR_HR-export.png"
-dest_files=["res://.godot/imported/CBSR_HR-export.png-b030e11ba99a9025a649a8da6a416d9e.ctex"]
+source_file="res://Assets/Props/soy sauce.png"
+dest_files=["res://.godot/imported/soy sauce.png-e99bf45a3486bc647093f87a918a01d3.ctex"]
 
 [params]
 

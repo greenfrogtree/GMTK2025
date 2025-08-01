@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bhwi2566boat2"
-path="res://.godot/imported/Star.png-9688141e344f5a28cadfa9cfff8735d8.ctex"
+uid="uid://d2abdeeeyhoxt"
+path="res://.godot/imported/Salmon nigiri.png-9902aa7917d9d010bc5091daa5725a8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Star.png"
-dest_files=["res://.godot/imported/Star.png-9688141e344f5a28cadfa9cfff8735d8.ctex"]
+source_file="res://Assets/Sushi/Salmon nigiri.png"
+dest_files=["res://.godot/imported/Salmon nigiri.png-9902aa7917d9d010bc5091daa5725a8f.ctex"]
 
 [params]
 

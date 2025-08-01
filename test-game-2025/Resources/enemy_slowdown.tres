@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://nvcdn43g5hhu"]
 
-[ext_resource type="Texture2D" uid="uid://btbp7nkp2gk73" path="res://Assets/Tamago-export.png" id="1_8038j"]
-[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_n3g1e"]
+[ext_resource type="Texture2D" uid="uid://btbp7nkp2gk73" path="res://Assets/Sushi/Tamago-export.png" id="1_8038j"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_n3g1e"]
 
 [resource]
 script = ExtResource("2_n3g1e")

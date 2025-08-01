@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6cnwlscyqt87"
-path="res://.godot/imported/Temaki-export.png-e6ba29e3c44944f575beaf810eab69f5.ctex"
+uid="uid://mn8o28aa52iq"
+path="res://.godot/imported/salmon nigiri white and black border.png-5de2e540a27d621ee501942b263fc28f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Temaki-export.png"
-dest_files=["res://.godot/imported/Temaki-export.png-e6ba29e3c44944f575beaf810eab69f5.ctex"]
+source_file="res://Assets/Sushi/salmon nigiri white and black border.png"
+dest_files=["res://.godot/imported/salmon nigiri white and black border.png-5de2e540a27d621ee501942b263fc28f.ctex"]
 
 [params]
 

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://begd7uig3p4t5"]
+[gd_scene load_steps=5 format=3 uid="uid://begd7uig3p4t5"]
 
 [ext_resource type="Script" uid="uid://c8n730ie4tjjx" path="res://dialogue.gd" id="1_qtnsr"]
-[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Chief.png" id="1_tgtc2"]
+[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Characters/Chief.png" id="1_tgtc2"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_4xg4g"]
+[ext_resource type="FontFile" uid="uid://cck1erqrymj7g" path="res://m5x7.ttf" id="4_qn0no"]
 
 [node name="Dialogue" type="Control"]
 process_mode = 3
@@ -35,6 +36,7 @@ expand_mode = 1
 stretch_mode = 2
 
 [node name="TextureRect2" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -51,6 +53,9 @@ layout_mode = 0
 offset_left = 13.0
 offset_top = 108.0
 offset_right = 310.0
-offset_bottom = 189.0
+offset_bottom = 179.0
+theme_override_fonts/normal_font = ExtResource("4_qn0no")
+theme_override_font_sizes/normal_font_size = 16
+scroll_active = false
 
 [node name="Timer" type="Timer" parent="."]

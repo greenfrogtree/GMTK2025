@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0mikpaggfbic"
-path="res://.godot/imported/Narezushi-export.png-039ed5f547ffea0051d58b9a67916b05.ctex"
+uid="uid://dknkwmktn1peu"
+path="res://.godot/imported/Salmon roe gunkan-export.png-6ebd922115d1f2fdb1529bd6a696e07e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Narezushi-export.png"
-dest_files=["res://.godot/imported/Narezushi-export.png-039ed5f547ffea0051d58b9a67916b05.ctex"]
+source_file="res://Assets/Sushi/Salmon roe gunkan-export.png"
+dest_files=["res://.godot/imported/Salmon roe gunkan-export.png-6ebd922115d1f2fdb1529bd6a696e07e.ctex"]
 
 [params]
 
