@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var speed = 50 #dashing and powerups I guess?
-var friction := 150 #the lower the number the more the ground feels like ice
+var friction := 300 #the lower the number the more the ground feels like ice
 var accel = 600
 var input_dir := Vector2.ZERO
 
