@@ -13,10 +13,15 @@ func _update_powerup_bar():
 	#deleting all of the boxes in vbox
 	for child in $VBoxContainer.get_children():
 		child.queue_free()
+	for child in $HBoxContainer.get_children():
+		child.queue_free()
 
 	#placing back containers for all of the powerups
 	for powerup in Global.player_powerups:
-		if powerup.powerup_type == powerup.PowerUpType.SPAWN: #if the powerup isn't applied directly to a target
+		if powerup.uses_left <= 0:
+			Global.player_powerups.erase(powerup)
+			
+		elif powerup.powerup_type == powerup.PowerUpType.SPAWN: #if the powerup isn't applied directly to a target
 			var vertical_box = vertical_box_packed.instantiate()
 			vertical_box.powerup = powerup
 			$VBoxContainer.add_child(vertical_box)
@@ -51,7 +56,7 @@ func _on_powerup_clicked(powerup: Resource):
 	
 	var instance_powerup = powerups_packed[powerup.active_ability].instantiate()
 	powerup_img.add_child(instance_powerup)
-		
+
 	Global.cur_level_reference.add_child(powerup_img)
 	powerup_img.global_position = click_position
 	if powerup.duration_type == 0:

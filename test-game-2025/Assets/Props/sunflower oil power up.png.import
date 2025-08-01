@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy5l32qcb2h51"
-path="res://.godot/imported/ika sushi character-export.png-3b89792bc17eb026c371390bec57e284.ctex"
+uid="uid://cnqfuyaj8gykb"
+path="res://.godot/imported/sunflower oil power up.png-0427048e2589ff387bc7ec78bae2a20a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/ika sushi character-export.png"
-dest_files=["res://.godot/imported/ika sushi character-export.png-3b89792bc17eb026c371390bec57e284.ctex"]
+source_file="res://Assets/Props/sunflower oil power up.png"
+dest_files=["res://.godot/imported/sunflower oil power up.png-0427048e2589ff387bc7ec78bae2a20a.ctex"]
 
 [params]
 

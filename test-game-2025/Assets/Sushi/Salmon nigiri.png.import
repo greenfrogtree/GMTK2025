@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yvdqiuy5trll"
-path="res://.godot/imported/Hand_Closed.png-2202b46c07c9588b6730f8200b341dac.ctex"
+uid="uid://d2abdeeeyhoxt"
+path="res://.godot/imported/Salmon nigiri.png-9902aa7917d9d010bc5091daa5725a8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Hand_Closed.png"
-dest_files=["res://.godot/imported/Hand_Closed.png-2202b46c07c9588b6730f8200b341dac.ctex"]
+source_file="res://Assets/Sushi/Salmon nigiri.png"
+dest_files=["res://.godot/imported/Salmon nigiri.png-9902aa7917d9d010bc5091daa5725a8f.ctex"]
 
 [params]
 

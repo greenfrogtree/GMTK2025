@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b76glynv2n3v1"
-path="res://.godot/imported/Salmon nigiri white border.png-7f740b57a45149d715e63f67ce4e862d.ctex"
+uid="uid://cd47pf7wf1cat"
+path="res://.godot/imported/wasabi.png-79b289d1246aec5919bbe70c3e9845c4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Salmon nigiri white border.png"
-dest_files=["res://.godot/imported/Salmon nigiri white border.png-7f740b57a45149d715e63f67ce4e862d.ctex"]
+source_file="res://Assets/Props/wasabi.png"
+dest_files=["res://.godot/imported/wasabi.png-79b289d1246aec5919bbe70c3e9845c4.ctex"]
 
 [params]
 

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://csroxgw38mmeu" path="res://Scenes/star_particles.tscn" id="2_2tr3c"]
-[ext_resource type="Texture2D" uid="uid://d2abdeeeyhoxt" path="res://Assets/Salmon nigiri.png" id="2_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://d2abdeeeyhoxt" path="res://Assets/Sushi/Salmon nigiri.png" id="2_cvnsp"]
 [ext_resource type="Shader" uid="uid://bh5ohug3ql2q5" path="res://Resources/outline.gdshader" id="3_hw5wg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2roui"]
@@ -23,6 +23,7 @@ viewport_path = NodePath("SubViewport")
 radius = 22.561
 
 [node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("hit_box", "pixel_perfect_viewport_center") groups=["player", "sitter"]]
+y_sort_enabled = true
 position = Vector2(1, 0)
 script = ExtResource("1_kyqiw")
 seated_particles = ExtResource("2_2tr3c")

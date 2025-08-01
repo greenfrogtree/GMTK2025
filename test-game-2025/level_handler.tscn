@@ -1,8 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://13xwqhx7bfdi"]
+[gd_scene load_steps=5 format=3 uid="uid://c83xva5pci4nv"]
 
 [ext_resource type="Script" uid="uid://c7d1a0fadbiuh" path="res://level_handler.gd" id="1_lqfj4"]
 [ext_resource type="PackedScene" uid="uid://b2cpdbdyhjtim" path="res://Scenes/Screen/level_test.tscn" id="2_qhvoi"]
-[ext_resource type="PackedScene" uid="uid://dpix3gfxy6jfu" path="res://Scenes/Screen/tutorial.tscn" id="3_lsvq1"]
+[ext_resource type="PackedScene" uid="uid://bqkcpf0k5hsqa" path="res://Scenes/Screen/tutorial.tscn" id="3_lsvq1"]
 [ext_resource type="PackedScene" uid="uid://begd7uig3p4t5" path="res://Dialogue.tscn" id="4_7ajdv"]
 
 [node name="LevelHandler" type="Node2D"]

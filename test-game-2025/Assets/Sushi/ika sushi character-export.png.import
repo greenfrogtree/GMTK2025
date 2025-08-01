@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxmemo0l4mol6"
-path="res://.godot/imported/CBSR_HR.png-27be79ae408d4291f117ba6b1cdb0cf3.ctex"
+uid="uid://cy5l32qcb2h51"
+path="res://.godot/imported/ika sushi character-export.png-c64fd554e63debcc7b458f9bf549be68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CBSR_HR.png"
-dest_files=["res://.godot/imported/CBSR_HR.png-27be79ae408d4291f117ba6b1cdb0cf3.ctex"]
+source_file="res://Assets/Sushi/ika sushi character-export.png"
+dest_files=["res://.godot/imported/ika sushi character-export.png-c64fd554e63debcc7b458f9bf549be68.ctex"]
 
 [params]
 

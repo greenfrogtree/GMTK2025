@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsw73u1f7pe1"
-path="res://.godot/imported/UpscaledPlate.png-a7a8b85c8cc6f9f5c984894025d8e984.ctex"
+uid="uid://b8r1yjxfyhlmf"
+path="res://.godot/imported/Hand.png-3bd01ba74d82e0703a122fab9b5c3064.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UpscaledPlate.png"
-dest_files=["res://.godot/imported/UpscaledPlate.png-a7a8b85c8cc6f9f5c984894025d8e984.ctex"]
+source_file="res://Assets/Characters/Hand.png"
+dest_files=["res://.godot/imported/Hand.png-3bd01ba74d82e0703a122fab9b5c3064.ctex"]
 
 [params]
 

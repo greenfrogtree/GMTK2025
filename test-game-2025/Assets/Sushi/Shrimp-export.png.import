@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4b2ctrmokgc3"
-path="res://.godot/imported/Plate b (1).png-cc317009bd83ac0fd5783b5db7e17def.ctex"
+uid="uid://cpnfruwcptr65"
+path="res://.godot/imported/Shrimp-export.png-fdd3b89288988966aa593c9f9e3dbcbf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Plate b (1).png"
-dest_files=["res://.godot/imported/Plate b (1).png-cc317009bd83ac0fd5783b5db7e17def.ctex"]
+source_file="res://Assets/Sushi/Shrimp-export.png"
+dest_files=["res://.godot/imported/Shrimp-export.png-fdd3b89288988966aa593c9f9e3dbcbf.ctex"]
 
 [params]
 

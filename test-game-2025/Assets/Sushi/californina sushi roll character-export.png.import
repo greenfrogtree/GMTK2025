@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://syy8jvdxcx3l"
-path="res://.godot/imported/Chief.png-62e7628915b6d15eca3098b909059aac.ctex"
+uid="uid://cbu5sw6u8tfa3"
+path="res://.godot/imported/californina sushi roll character-export.png-8e4190ea70416c17eeabdc650dbf5079.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Chief.png"
-dest_files=["res://.godot/imported/Chief.png-62e7628915b6d15eca3098b909059aac.ctex"]
+source_file="res://Assets/Sushi/californina sushi roll character-export.png"
+dest_files=["res://.godot/imported/californina sushi roll character-export.png-8e4190ea70416c17eeabdc650dbf5079.ctex"]
 
 [params]
 

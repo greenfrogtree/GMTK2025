@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcejw0amowblb"
-path="res://.godot/imported/Beef nigiri-export.png-b502bc09bdb0ed2ac854fc2131b3de6e.ctex"
+uid="uid://btbp7nkp2gk73"
+path="res://.godot/imported/Tamago-export.png-df522ba121252a98e771824f092b11f3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Beef nigiri-export.png"
-dest_files=["res://.godot/imported/Beef nigiri-export.png-b502bc09bdb0ed2ac854fc2131b3de6e.ctex"]
+source_file="res://Assets/Sushi/Tamago-export.png"
+dest_files=["res://.godot/imported/Tamago-export.png-df522ba121252a98e771824f092b11f3.ctex"]
 
 [params]
 

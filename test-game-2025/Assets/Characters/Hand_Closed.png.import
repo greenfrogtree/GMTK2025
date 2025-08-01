@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4qarq76y1gs2"
-path="res://.godot/imported/Hand open.png-1dd4fed6e7f926d689161c05ff907937.ctex"
+uid="uid://yvdqiuy5trll"
+path="res://.godot/imported/Hand_Closed.png-e4d5eb1619b0cb242819cc68e3bf4c51.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Hand open.png"
-dest_files=["res://.godot/imported/Hand open.png-1dd4fed6e7f926d689161c05ff907937.ctex"]
+source_file="res://Assets/Characters/Hand_Closed.png"
+dest_files=["res://.godot/imported/Hand_Closed.png-e4d5eb1619b0cb242819cc68e3bf4c51.ctex"]
 
 [params]
 

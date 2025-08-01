@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ywu3qrfppne"
-path="res://.godot/imported/Inari-export.png-949b2900e33bb093e112fb9a34cc321e.ctex"
+uid="uid://c0mikpaggfbic"
+path="res://.godot/imported/Narezushi-export.png-f137eb774eb80db9b9a5f4569cd5bb96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Inari-export.png"
-dest_files=["res://.godot/imported/Inari-export.png-949b2900e33bb093e112fb9a34cc321e.ctex"]
+source_file="res://Assets/Sushi/Narezushi-export.png"
+dest_files=["res://.godot/imported/Narezushi-export.png-f137eb774eb80db9b9a5f4569cd5bb96.ctex"]
 
 [params]
 

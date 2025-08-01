@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0mikpaggfbic"
-path="res://.godot/imported/Narezushi-export.png-039ed5f547ffea0051d58b9a67916b05.ctex"
+uid="uid://cxmemo0l4mol6"
+path="res://.godot/imported/CBSR_HR.png-c21f6432c5a6aff8d3b247c2eed1a4d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Narezushi-export.png"
-dest_files=["res://.godot/imported/Narezushi-export.png-039ed5f547ffea0051d58b9a67916b05.ctex"]
+source_file="res://Assets/Backgrounds/CBSR_HR.png"
+dest_files=["res://.godot/imported/CBSR_HR.png-c21f6432c5a6aff8d3b247c2eed1a4d0.ctex"]
 
 [params]
 

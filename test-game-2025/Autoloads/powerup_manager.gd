@@ -73,14 +73,17 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
-	if uses == 1 and powerup.target == "player": get_tree().root.get_node("/root/LevelHandler/Node2D/CharacterBody2D3").dash_charges += 1
+	if uses == 1 and powerup.powerup_type == powerup.PowerUpType.ACTION: 
+		var player = get_tree().root.get_node("/root/LevelHandler/Node2D/CharacterBody2D3")
+		if powerup.powerup_name == "Dash": player.dash_charges += 1
+		if powerup.powerup_name == "Fisticuffs": player.punch_charge += 1
 	if uses == 0: uses = powerup.uses
 	if powerup in Global.player_powerups:
 		powerup.uses_left += uses
 	else:
 		powerup.uses_left = uses
 		Global.player_powerups.append(powerup)
-	if powerup.powerup_type == powerup.PowerUpType.SPAWN: SignalBus.bar_powerup_added.emit()
+	SignalBus.bar_powerup_added.emit()
 	print("Added non-passive ability to Global.player_powerups.")
 
 func create_pickup():
@@ -92,7 +95,7 @@ func create_pickup():
 	var pickup_collider_area = Area2D.new()
 	var pickup_collider_shape = CollisionShape2D.new()
 	pickup_collider_shape.shape = CircleShape2D.new()
-	pickup_collider_shape.shape.radius = 64.0
+	pickup_collider_shape.shape.radius = 32.0
 	
 	pickup_collider_area.add_child(pickup_collider_shape)
 	pickup.add_child(pickup_collider_area)

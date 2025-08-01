@@ -73,16 +73,24 @@ func _process(delta)-> void:
 				dash_timer = dash_length
 				dash_direction = velocity.normalized()
 				dash_charges-=1
+				for powerup in Global.player_powerups:
+					if powerup.powerup_name == "Dash":
+						powerup.uses_left -= 1
+				SignalBus.bar_powerup_added.emit()
 			
 			if Input.is_action_just_pressed("click") and punch_charge > 0 and not punch_queued:
 				punch_queued = true
 				punch_charge -= 1
+				for powerup in Global.player_powerups:
+					if powerup.powerup_name == "Fisticuffs":
+						powerup.uses_left -= 1
 				punchTween = create_tween()
 				moveTween = create_tween()
 				var last_saved_pos = self.position
 				moveTween.parallel().tween_property(self, "position.x", position.x + 600, 0.25)
 				punchTween.parallel().tween_property(hitbox, "disabled", false, 0.55)
 				moveTween.tween_property(self, "position", last_saved_pos, 0.25)
+				SignalBus.bar_powerup_added.emit()
 
 		State.SEATED:
 			hit_box.disabled = true

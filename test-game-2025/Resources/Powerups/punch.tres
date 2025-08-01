@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://bea5qeg61q3c8"]
 
-[ext_resource type="Texture2D" uid="uid://mn8o28aa52iq" path="res://Assets/salmon nigiri white and black border.png" id="1_ug7ay"]
+[ext_resource type="Texture2D" uid="uid://mn8o28aa52iq" path="res://Assets/Sushi/salmon nigiri white and black border.png" id="1_ug7ay"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_6hler"]
 
 [resource]

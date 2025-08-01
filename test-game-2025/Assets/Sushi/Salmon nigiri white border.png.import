@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btbp7nkp2gk73"
-path="res://.godot/imported/Tamago-export.png-2888f0f19c5df2da88300c8c80239526.ctex"
+uid="uid://b76glynv2n3v1"
+path="res://.godot/imported/Salmon nigiri white border.png-668f630a48adaa2c8e3b7fa7196d9176.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tamago-export.png"
-dest_files=["res://.godot/imported/Tamago-export.png-2888f0f19c5df2da88300c8c80239526.ctex"]
+source_file="res://Assets/Sushi/Salmon nigiri white border.png"
+dest_files=["res://.godot/imported/Salmon nigiri white border.png-668f630a48adaa2c8e3b7fa7196d9176.ctex"]
 
 [params]
 
