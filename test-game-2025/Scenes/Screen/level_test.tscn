@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=13 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
 [ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="9_x3bmf"]
+[ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/slow.tscn" id="10_sm8sn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3bmf"]
 bg_color = Color(0.847059, 0.847059, 0.847059, 0.643137)
@@ -120,6 +121,10 @@ chair_rush_speed = 50.0
 
 [node name="converyor_belt" parent="." instance=ExtResource("9_x3bmf")]
 position = Vector2(38, 97)
+
+[node name="slow" parent="." instance=ExtResource("10_sm8sn")]
+position = Vector2(0.999996, 106)
+scale = Vector2(0.1, 0.1)
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 
