@@ -47,7 +47,7 @@ func _on_powerup_clicked(powerup: Resource):
 	powerup_img.size = Vector2(64, 64)
 	
 	match powerup.active_ability:
-		"godot_icon":
+		"fast":
 			var fast_area = slow_scene.instantiate()
 			fast_area.slow_speed_mult = 3
 			fast_area.get_node("Area2D/CollisionShape2D").shape = CircleShape2D.new()
@@ -57,7 +57,7 @@ func _on_powerup_clicked(powerup: Resource):
 			powerup_img.add_child(fast_area)
 			fast_area.position = Vector2(32, 32)
 			print("godot icon")
-		"cat_pic":
+		"slow":
 			var slow_area = slow_scene.instantiate()
 			slow_area.get_node("Area2D/CollisionShape2D").shape = CircleShape2D.new()
 			slow_area.get_node("Area2D/CollisionShape2D").shape.radius = 32
@@ -66,6 +66,16 @@ func _on_powerup_clicked(powerup: Resource):
 			powerup_img.add_child(slow_area)
 			slow_area.position = Vector2(32, 32)
 			print("cat pic")
+		"freeze":
+			var slow_area = slow_scene.instantiate()
+			slow_area.slow_speed_mult = 0.01
+			slow_area.get_node("Area2D/CollisionShape2D").shape = CircleShape2D.new()
+			slow_area.get_node("Area2D/CollisionShape2D").shape.radius = 32
+			slow_area.get_node("Sprite2D").visible = false
+			powerup_img.z_index = -2
+			powerup_img.add_child(slow_area)
+			slow_area.position = Vector2(32, 32)
+			print("freeeeeze")
 		# here is where you add collision stuff and whatever
 		# to get the abilities working n all
 	

@@ -7,50 +7,11 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://cjnw8fwkmymsl"),
 	preload("uid://nn620afebpcg"),
 	preload("uid://dfu4g8ldrdlrb"),
-	preload("uid://df8mlk2ukfl47")
+	preload("uid://df8mlk2ukfl47"),
+	preload("uid://b1015ukwf0oou"),
+	preload("uid://cdwl83s81bxm0")
 ]
-#var _all_powerups: Array = [as
-	#{
-		#"powerup_name": "Speedy boi",
-		#"powerup_type": "Passive",
-		#"description": "Speed so fast it breaks the game.",
-		#"image": load("res://icon.png"),
-		#"ability": {
-			#"target": "player_speed",
-			#"impact": 3
-		#}
-	#},
-	#{
-		#"powerup_name": "Sleepyhead",
-		#"powerup_type": "Limited use",
-		#"description": "Fixes the code in your dreams.",
-		#"image": load("res://icon.png"),
-		#"ability": {
-			#"target": "code",
-			#"impact": 0 # never sleep everyone
-		#}
-	#},
-	#{
-		#"powerup_name": "Not implemented",
-		#"powerup_type": "Start of round",
-		#"description": "Does literally nothing.",
-		#"image": load("res://icon.png"),
-		#"ability": {
-			#"target": "nothing",
-			#"impact": 0 # idk not passive
-		#}
-	#},
-	#{
-		#"powerup_name": "Test",
-		#"powerup_type": "Passive",
-		#"description": "Turns enemies into babies.",
-		#"image": load("res://icon.png"),
-		#"ability": {
-			#"target": "enemy_size",
-			#"impact": 0.2
-		#}
-	#}
-#]
+
 var _current_menu_instance: Control = null
 
 func _ready():

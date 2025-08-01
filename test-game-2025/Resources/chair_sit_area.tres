@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://cdwl83s81bxm0"]
+
+[ext_resource type="Texture2D" uid="uid://dknkwmktn1peu" path="res://Assets/Salmon roe gunkan-export.png" id="1_hg1a7"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_x8fpr"]
+
+[resource]
+script = ExtResource("2_x8fpr")
+powerup_name = "Wide chair"
+powerup_type = 0
+description = "Chair sitting hitbox is larger"
+image = ExtResource("1_hg1a7")
+target = "chair_sit_range"
+impact = 1.5
+uses = 0
+active_ability = ""
+duration = 0
+uses_left = 0
