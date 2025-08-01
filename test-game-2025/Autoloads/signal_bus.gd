@@ -14,3 +14,4 @@ signal start
 
 signal powerup_selected(powerup)
 signal bar_powerup_added()
+signal powerup_pickup()

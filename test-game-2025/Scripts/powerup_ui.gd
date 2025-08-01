@@ -5,6 +5,7 @@ extends VBoxContainer
 func _ready():
 	print("Powerup bar ready.") 
 	_update_powerup_bar()
+	SignalBus.bar_powerup_added.connect(_update_powerup_bar)
 
 func _update_powerup_bar():
 	for child in get_children():

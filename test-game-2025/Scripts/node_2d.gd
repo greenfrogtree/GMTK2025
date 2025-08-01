@@ -37,6 +37,8 @@ func _process(_delta: float) -> void:
 
 #region Music start and stop functions
 func music_stop():
+	if randf() < 0.5:
+		SignalBus.powerup_pickup.emit()
 	SignalBus.emit_signal("music_stopped")
 
 func music_start():
@@ -50,8 +52,9 @@ func music_start():
 		Global.round_powerups_active.erase(powerup)
 	# The rest of your code to remove the node
 		var node_removed = get_tree().root.get_node(NodePath(powerup))
-		get_tree().root.remove_child(node_removed)
-		node_removed.queue_free()
+		if node_removed:
+			get_tree().root.remove_child(node_removed)
+			node_removed.queue_free()
 
 	SignalBus.emit_signal("music_started")
 

@@ -4,7 +4,9 @@ extends Node2D
 
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 	if "speed" in body:
+		print(body.speed)
 		body.speed *= slow_speed_mult
+		print(body.speed)
 	elif body.get_parent() is PathFollow2D:
 		var occupant = body.get_parent()
 		occupant.speed *= slow_speed_mult

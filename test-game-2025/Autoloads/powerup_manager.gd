@@ -14,8 +14,11 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 
 var _current_menu_instance: Control = null
 
+var pickups = {}
+
 func _ready():
 	SignalBus.player_won.connect(_on_player_won)
+	SignalBus.powerup_pickup.connect(create_pickup)
 	randomize() # Initialize random number generator for powerup selection
 	print("PowerupManager ready. Defined %d powerups." % _all_powerups.size())
 
@@ -41,7 +44,7 @@ func _display_powerup_menu(powerups: Array):
 		
 		_current_menu_instance = three_button_menu_scene.instantiate()
 		get_tree().get_root().add_child(_current_menu_instance)
-		_current_menu_instance.global_position = Vector2(-240, -140)
+		_current_menu_instance.global_position = Vector2(-240, -135)
 		_current_menu_instance.set_variables(powerups)
 		_current_menu_instance.show()
 	else:
@@ -68,11 +71,45 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 		
 	SignalBus.start.emit()
 
-func non_passive_add(powerup):
+func non_passive_add(powerup, uses = 0):
+	if uses == 1 and powerup.target == "player": get_tree().root.get_node(NodePath("Node2D")).get_node(NodePath("CharacterBody2D3")).dash_charges += 1
+	if uses == 0: uses = powerup.uses
 	if powerup in Global.player_powerups:
-		powerup.uses_left += powerup.uses
+		powerup.uses_left += uses
 	else:
-		powerup.uses_left = powerup.uses
+		powerup.uses_left = uses
 		Global.player_powerups.append(powerup)
 	if not powerup.target: SignalBus.bar_powerup_added.emit()
 	print("Added non-passive ability to Global.player_powerups.")
+
+func create_pickup():
+	print("create pickup")
+	var powerup = _all_powerups.pick_random()
+	while powerup.powerup_type == powerup.PowerUpType.PASSIVE:
+		powerup = _all_powerups.pick_random()
+	var pickup = TextureRect.new()
+	pickup.texture = powerup.image
+	var pickup_collider_area = Area2D.new()
+	var pickup_collider_shape = CollisionShape2D.new()
+	pickup_collider_shape.shape = CircleShape2D.new()
+	pickup_collider_shape.shape.radius = 64.0
+	
+	pickup_collider_area.add_child(pickup_collider_shape)
+	pickup.add_child(pickup_collider_area)
+	pickup.scale = Vector2(0.5, 0.5)
+	pickup.z_index = 2
+	get_tree().root.add_child(pickup)
+	pickup.position = Vector2(randi_range(-240, 200), randi_range(-135, 100))
+	Global.round_powerups_active[pickup.name] = 2
+	pickups[pickup.name] = powerup
+	pickup_collider_area.body_entered.connect(claim_powerup.bind(powerup))
+
+func claim_powerup(body:CharacterBody2D, powerup:Resource):
+	print("claimed")
+	var pickup_remove = get_tree().root.get_node(NodePath(pickups.find_key(powerup)))
+	if body.is_in_group("player") and pickup_remove:
+		non_passive_add(powerup, 1)
+	if pickup_remove:
+		pickups.erase(pickups.find_key(powerup))
+		get_tree().root.remove_child(pickup_remove)
+		pickup_remove.queue_free()
