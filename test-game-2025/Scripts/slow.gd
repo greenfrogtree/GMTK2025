@@ -4,20 +4,25 @@ extends Node2D
 var body_saved_speed: int = 50
 
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
-	if body.has_method("slow"):
+	if "speed" in body:
 		body_saved_speed = body.speed
 		body.speed -= slow_speed
-		print(body.speed)
-	if body.get_parent().has_method("slow"):
-		body_saved_speed = body.get_parent().speed
-		body.get_parent().speed -= slow_speed
-		body.get_parent().chair_rush_speed -= slow_speed
-		print(body.get_parent().speed)
+	else:
+		var occupant = body.get_parent()
+		if occupant.State.CIRCLE:
+			body_saved_speed = occupant.speed
+			occupant.speed -= slow_speed
+		elif occupant.State.CHAIR:
+			body_saved_speed = occupant.chair_rush_speed
+			occupant.chair_rush_speed -= slow_speed
+
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
-	if body.has_method("slow"):
-		body.speed += slow_speed
-	if body.get_parent().has_method("slow"):
-		body.get_parent().speed += slow_speed
-		body.get_parent().chair_rush_speed += slow_speed
+	if "speed" in body: body.speed = body_saved_speed
+	else: 
+		var occupant = body.get_parent()
+		if occupant.State.CIRCLE:
+			occupant.speed = body_saved_speed
+		elif occupant.State.CHAIR:
+			occupant.chair_rush_speed = body_saved_speed
