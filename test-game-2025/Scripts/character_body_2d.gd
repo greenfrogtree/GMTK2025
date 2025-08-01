@@ -5,6 +5,7 @@ var friction := 150 #the lower the number the more the ground feels like ice
 var accel = 600
 var input_dir := Vector2.ZERO
 
+@export var seated_particles : PackedScene
 @export var hit_box: CollisionShape2D
 @export var dash_effect:= 2.0
 @export var dash_length := 0.1
@@ -67,7 +68,6 @@ func _process(delta)-> void:
 			#why is there two times this line of code?
 			hit_box.disabled = false
 		State.SEATED:
-			print("player seated")
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
 

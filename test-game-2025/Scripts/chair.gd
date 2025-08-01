@@ -36,7 +36,6 @@ func eject()->void:
 	#moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
 	#await get_tree().create_timer(tween_duration).timeout
 	occupant.cur_state = occupant.State.CIRCLE
-	print(occupant, occupant.cur_state)
 
 	set_taken(false)
 	occupant = null
@@ -50,6 +49,7 @@ func _on_music_start():
 func _on_music_stopped():
 	set_taken(false)
 	sit_detector.get_child(0).disabled = false
+
 func _on_chairs_swapped():
 	if occupant == null:
 		return
@@ -59,10 +59,11 @@ func _on_chairs_swapped():
 		occupant_type = OccupantType.ENEMY
 	else:
 		occupant_type = OccupantType.PLAYER
+	
+	occupant.hit_box.disabled = false
+	
 	if moveTween and moveTween.is_valid():
 		moveTween.kill()
-	#moveTween = create_tween()
-	occupant.hit_box.disabled = false
 	moveTween = create_tween()
 	if occupant_type == OccupantType.PLAYER:
 		moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
@@ -94,12 +95,18 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		if moveTween and moveTween.is_valid():
 			moveTween.kill()
 		moveTween = create_tween()
+		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
 		#for smooth movement
 		#hit_box.set_deferred("disabled",true)
 		occupant.hit_box.set_deferred("disabled",true)
 		occupant.cur_state = occupant.State.SEATED
 		set_taken(true)
-		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
+		if occupant.is_in_group("player"):
+			var stars_particle = occupant.seated_particles.instantiate()
+			await get_tree().create_timer(0.1).timeout
+			stars_particle.one_shot = true
+			occupant.add_child(stars_particle)
+			stars_particle.finished.connect(func star_particles(): stars_particle.queue_free())
 func remove():
 	visible = false
 	hit_box.disabled = true

@@ -4,12 +4,12 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 
 
 @export var _all_powerups: Array[powerupres] =[
-	preload("uid://cjnw8fwkmymsl"),
-	preload("uid://nn620afebpcg"),
-	preload("uid://dfu4g8ldrdlrb"),
-	preload("uid://df8mlk2ukfl47"),
-	preload("uid://b1015ukwf0oou"),
-	preload("uid://cdwl83s81bxm0")
+	preload("uid://cjnw8fwkmymsl"),#passive_speed.tres
+	preload("uid://nn620afebpcg"),#cat.tres
+	preload("uid://dfu4g8ldrdlrb"),#dash.tres
+	preload("uid://df8mlk2ukfl47"),#plate.tres
+	preload("uid://b1015ukwf0oou"),#freeze.tres
+	preload("uid://cdwl83s81bxm0") #chair_sit_area.tres
 ]
 
 var _current_menu_instance: Control = null
