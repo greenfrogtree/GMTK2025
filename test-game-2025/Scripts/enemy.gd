@@ -12,7 +12,6 @@ enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
 
-
 # Variables fdor chair seeking
 
 
@@ -22,22 +21,49 @@ var moveTween: Tween
 
 var is_dead := false #the space to emit the animation's signal is repeating every frame ToT
 
+
+#variables for animation/sprite
+var squashing:= false
+@export var sprite: Sprite2D
+@export var squash_frequency: float
+@export var possible_sprites: Array[Texture2D]
+
+
 func _ready() -> void:
+	var rng = RandomNumberGenerator.new()
+	sprite.texture = possible_sprites[rng.randi_range(0,possible_sprites.size()-1)]
 	enemy_character_body.scale *= Global.passive_mults["enemy_size"]
 	SignalBus.music_stopped.connect(music_stopped)
 	SignalBus.music_started.connect(music_started)
 	SignalBus.get_eaten.connect(freeze)
+func _process(delta:float) -> void:
+	pass
 func _physics_process(delta: float) -> void:
 	match cur_state:
 		State.CIRCLE:
 			_handle_circling(delta)
+			if !squashing:
+				stretch_and_squash()
+			
 		State.CHAIR:
 			_handle_chair_seeking(delta)
+			if !squashing:
+				stretch_and_squash()
+			
 		State.SEATED:
 			enemy_character_body.velocity = Vector2.ZERO
 			enemy_character_body.move_and_slide() 
 			hit_box.disabled = true
-
+			
+			#region animation
+			var squash_tween= create_tween()
+			squash_tween.tween_property(sprite,"scale", Vector2(1.0,1.0), squash_frequency/4)
+			await get_tree().create_timer(squash_frequency/4).timeout
+			squash_tween.kill()
+			#endregion
+	enemy_character_body.rotation = 0
+	sprite.global_rotation = 0
+		
 func freeze(body):
 	if body != self:
 		cur_state = State.SEATED
@@ -53,7 +79,7 @@ func _handle_circling(delta: float):
 	progress = fmod(progress, get_parent().curve.get_baked_length())
 
 	enemy_character_body.global_position = global_position
-
+	sprite.global_rotation = 0
 func _handle_chair_seeking(_delta: float):
 	hit_box.disabled = false
 
@@ -122,3 +148,21 @@ func music_started():
 	is_targeting_chair = false
 	nearest_chair_target = null
 	#print("Music started, Enemy %s switching to CIRCLE state." % name)
+
+##---Animations
+func stretch_and_squash():
+	
+	squashing = true
+	var squash_tween = create_tween()
+	var jump_tween= create_tween()
+	jump_tween.tween_property(sprite, "position", Vector2(0,0),squash_frequency)
+	squash_tween.tween_property(sprite,"scale", Vector2(0.9,1.15), squash_frequency)
+	await get_tree().create_timer(squash_frequency).timeout
+	squash_tween = create_tween()
+	jump_tween= create_tween()
+	jump_tween.tween_property(sprite, "position", Vector2(0,0),squash_frequency)
+	squash_tween.tween_property(sprite,"scale", Vector2(1.2,0.9), squash_frequency)
+	await get_tree().create_timer(squash_frequency).timeout
+	squash_tween.kill()
+	squashing = false
+	
