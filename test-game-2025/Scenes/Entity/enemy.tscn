@@ -12,13 +12,13 @@
 [ext_resource type="Texture2D" uid="uid://c0mikpaggfbic" path="res://Assets/Narezushi-export.png" id="10_lrgl7"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gsi3c"]
-load_path = "res://.godot/imported/Beef nigiri.png-31d7ba1f94be947e8d939a7a4a955a76.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iifgy"]
 radius = 43.192
 
 [node name="Enemy" type="PathFollow2D" node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_4gyqm")
+chair_rush_speed = 50.0
 sprite = NodePath("CharacterBody2D/Sprite2D")
 squash_frequency = 0.2
 possible_sprites = Array[Texture2D]([ExtResource("2_083xf"), ExtResource("3_td8e2"), ExtResource("4_tjvji"), ExtResource("5_b1f0i"), ExtResource("6_p74e1"), ExtResource("7_lr2hk"), ExtResource("8_ibj7m"), ExtResource("9_3g43h"), ExtResource("10_lrgl7")])

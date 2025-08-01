@@ -13,5 +13,5 @@ target = ""
 impact = 0.0
 uses = 5
 active_ability = "cat_pic"
-duration = 3
+duration = 0
 metadata/_custom_type_script = "uid://bfhlu3fib582e"
