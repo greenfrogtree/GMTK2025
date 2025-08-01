@@ -1,16 +1,16 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://df8mlk2ukfl47"]
 
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_4qbx8"]
-[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="1_tnqs7"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_4qbx8"]
 
 [resource]
-script = ExtResource("1_tnqs7")
-powerup_name = "Test"
-powerup_type = 0
-description = "Turns enemies into babies"
+script = ExtResource("2_4qbx8")
+powerup_name = "peepee poopoo"
+powerup_type = 1
+description = "I like dudes"
 image = ExtResource("1_4qbx8")
-target = "enemy_size"
-impact = 0.2
-uses = 0
-active_ability = ""
+target = "no idea"
+impact = 2.5
+uses = 1
+active_ability = "pees "
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

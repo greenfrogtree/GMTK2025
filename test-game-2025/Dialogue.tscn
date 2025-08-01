@@ -14,6 +14,7 @@ offset_right = 0.0799866
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qtnsr")
+dialogues = ["skip this dialogue", "hey guys whats up", "dnfeowjnfeoindnvlkcxnvowrnfioenfeoifnoif"]
 
 [node name="TextureRect" type="TextureRect" parent="."]
 texture_filter = 1

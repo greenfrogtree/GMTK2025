@@ -1,5 +1,5 @@
 extends Control
-var dialogues: Array = ["test", "test2", 'dnfeowjnfeoindnvlkcxnvowrnfioenfeoifnoif']
+@export var dialogues: Array = ["test", "test2", 'dnfeowjnfeoindnvlkcxnvowrnfioenfeoifnoif']
 var cur_dialogue: String
 var dialogue_counter: int = 0
 @onready var text = $RichTextLabel.text

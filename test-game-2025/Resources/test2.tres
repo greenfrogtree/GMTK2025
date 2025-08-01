@@ -5,12 +5,12 @@
 
 [resource]
 script = ExtResource("1_7wstl")
-powerup_name = "Sleep"
-powerup_type = 2
-description = "fixes code in your dreams"
+powerup_name = "test"
+powerup_type = 1
+description = "dude"
 image = ExtResource("1_0x2sg")
-target = ""
-impact = 0.0
-uses = 3
-active_ability = ""
+target = "idk"
+impact = 1.5
+uses = 1
+active_ability = "does something"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

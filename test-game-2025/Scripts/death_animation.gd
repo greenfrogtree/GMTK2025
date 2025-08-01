@@ -5,6 +5,9 @@ var target : Node2D
 var target_pos : Vector2
 var start_position : Vector2
 var holding := false
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@export var textures: Array[Texture2D]
+
 func _ready():
 	#await get_tree().create_timer(0.01).timeout 
 	death_animation_1(target)
@@ -14,9 +17,11 @@ func _process(delta: float) -> void:
 	if holding:
 		if target:
 			if "enemy_character_body" in target:
+				sprite_2d.set_texture(textures[1])
 				target.enemy_character_body.global_position = %Marker2D.global_position
 			else:
-				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta*50)
+				sprite_2d.set_texture(textures[0]) #open hand
+				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta)
 		
 			global_position = lerp(global_position, start_position, delta*5)
 			
