@@ -11,7 +11,8 @@ textures = Array[Texture2D]([ExtResource("2_ngsh7"), ExtResource("3_ygfai")])
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(35, -38)
+position = Vector2(50, -61)
+scale = Vector2(2, 2)
 texture = ExtResource("2_ngsh7")
 
 [node name="Marker2D" type="Marker2D" parent="."]

@@ -56,7 +56,7 @@ func _process(delta)-> void:
 			#except when dashing, so we don't limit speed
 			elif !dashing:
 				velocity += (input_dir*accel*delta)
-				velocity = velocity.limit_length(55)
+				velocity = velocity.limit_length(55*Global.passive_mults["player_speed"])
 			
 			if Input.is_action_pressed("dash") and !dashing and dash_charges > 0:
 				dashing= true

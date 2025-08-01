@@ -23,7 +23,7 @@ func _process(delta: float) -> void:
 				sprite_2d.set_texture(textures[0]) #open hand
 				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta)
 		
-			global_position = lerp(global_position, start_position, delta*5)
+			global_position = lerp(global_position, start_position, delta*2)
 			
 			await get_tree().create_timer(1).timeout
 			target.queue_free()
