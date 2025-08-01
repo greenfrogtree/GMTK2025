@@ -9,9 +9,13 @@ signal get_eaten(target)
 signal player_won
 signal chair_destroyed(chair)
 
+
 signal fail
 signal start
 
 signal powerup_selected(powerup)
 signal bar_powerup_added()
 signal powerup_pickup()
+
+#punch
+signal enable_punching()

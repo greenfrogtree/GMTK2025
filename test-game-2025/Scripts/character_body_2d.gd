@@ -16,12 +16,13 @@ var cur_state: State
 var dash_timer
 var dashing := false
 var dash_direction: Vector2
-var dash_charges = 1
+var dash_charges = 0
+var punch_charge = 0
 var squashing = false
 var punchTween: Tween
-@onready var hitbox: CollisionShape2D = $punch_hitbox/hitbox
+var moveTween: Tween
 
-
+@onready var hitbox: CollisionShape2D = $hitbox_area/hitbox
 @onready var sprite:= $Sprite2D
 func _ready()->void:
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
@@ -30,13 +31,14 @@ func _ready()->void:
 	for upgrade in Global.player_powerups:
 		if upgrade.powerup_name == "Dash":
 			dash_charges += upgrade.uses_left
+		if upgrade.powerup_name == "Fistcuffs":
+			punch_charge += upgrade.uses_left
 	stretch_and_squash()
 
 func _process(delta)-> void:
 	match cur_state:
 		State.CIRCLE:
 			hit_box.disabled = false
-			
 			if dashing:
 				velocity = dash_direction * speed * dash_effect
 				dash_timer -= delta
@@ -68,12 +70,18 @@ func _process(delta)-> void:
 				dash_direction = velocity.normalized()
 				dash_charges-=1
 			
-			if Input.is_action_just_pressed("click"):
-				hitbox.disabled = false
-		#	else:
-		#		hitbox.disabled = true
-			
-			
+			if Input.is_action_just_pressed("click") and punch_charge > 0:
+				punch_charge -= 1
+				punchTween = create_tween()
+				moveTween = create_tween()
+				var last_saved_pos = self.position
+				moveTween.parallel().tween_property(self, "position.x", position.x + 600, 0.25)
+				punchTween.parallel().tween_property(hitbox, "disabled", false, 0.55)
+				moveTween.tween_property(self, "position", last_saved_pos, 0.25)
+				
+			else:
+				hitbox.disabled = true
+
 			#why is there two times this line of code?
 			hit_box.disabled = false
 		State.SEATED:
@@ -119,6 +127,8 @@ func stretch_and_squash():
 	
 
 
-func _on_punch_hitbox_body_entered(body: Node2D) -> void:
+
+
+func _on_hitbox_area_body_entered(body: Node2D) -> void:
 	if body.get_parent().has_method("enemy_knockback"):
-		body.get_parent().enemy_knockback(Vector2.RIGHT.rotated(self.rotation) * 1000)
+		body.get_parent().enemy_knockback(Vector2.RIGHT.rotated(self.rotation) * 500)
