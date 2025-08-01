@@ -16,12 +16,12 @@ func _ready():
 func _process(delta: float) -> void:
 	if holding:
 		if target:
-			if "enemy_character_body" in target:
+			if "enemy_character_body" in target: #if character is an enemy
 				sprite_2d.set_texture(textures[1])
 				target.enemy_character_body.global_position = %Marker2D.global_position
-			else:
-				sprite_2d.set_texture(textures[0]) #open hand
-				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta)
+			else: #if character is the player
+				sprite_2d.set_texture(textures[1]) #open hand
+				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta*10)
 		
 			global_position = lerp(global_position, start_position, delta*2)
 			

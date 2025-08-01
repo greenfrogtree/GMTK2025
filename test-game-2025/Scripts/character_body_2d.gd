@@ -67,6 +67,7 @@ func _process(delta)-> void:
 			#why is there two times this line of code?
 			hit_box.disabled = false
 		State.SEATED:
+			print("player seated")
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
 
