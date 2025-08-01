@@ -3,16 +3,16 @@ extends TextureButton
 @onready var description: RichTextLabel = $Description
 @onready var item_name: RichTextLabel = $ItemName
 
-var _powerup_info: Dictionary
+var _powerup_info: Resource
 
 func _ready():
 	self.pressed.connect(_on_button_pressed)
 
-func set_details(info: Dictionary):
+func set_details(info: Resource):
 	_powerup_info = info
 	#image.texture = _powerup_info.image
-	description.text = _powerup_info["description"]
-	item_name.text = _powerup_info["powerup_name"]
+	description.text = _powerup_info.description
+	item_name.text = _powerup_info.powerup_name
 
 func _on_button_pressed():
 	SignalBus.powerup_selected.emit(_powerup_info)

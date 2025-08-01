@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bwdan3e4i85q7"]
+[gd_scene load_steps=4 format=3 uid="uid://dec5thotsr3pk"]
 
 [ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_gntrk"]
