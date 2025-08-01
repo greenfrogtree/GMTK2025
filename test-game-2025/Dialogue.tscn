@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_4xg4g"]
 
 [node name="Dialogue" type="Control"]
+process_mode = 3
+z_index = 5
 layout_mode = 3
 anchor_top = 0.326
 anchor_right = 0.754

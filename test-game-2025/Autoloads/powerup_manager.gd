@@ -69,7 +69,7 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	elif ability_type == chosen_powerup_dict.PowerUpType.ROUND_START:
 		non_passive_add(chosen_powerup_dict)
 		
-	SignalBus.start.emit()
+	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
 	if uses == 1 and powerup.target == "player": get_tree().root.get_node(NodePath("Node2D")).get_node(NodePath("CharacterBody2D3")).dash_charges += 1
