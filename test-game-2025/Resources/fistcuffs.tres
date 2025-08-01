@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=2 format=3 uid="uid://083iylcw3n81"]
+
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="1_aia1k"]
+
+[resource]
+script = ExtResource("1_aia1k")
+powerup_name = "Fistcuffs"
+powerup_type = 0
+description = "punch other sushis!"
+target = ""
+impact = 0.0
+uses = 0
+active_ability = ""
+duration = 0
+metadata/_custom_type_script = "uid://bfhlu3fib582e"

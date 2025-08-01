@@ -84,6 +84,7 @@ func spawn_animation(target):
 ##Makes the game over screen appear
 func spawn_fail_screen():
 	var fail_screen = fail_screen_packed.instantiate()
+	print("gg")
 	$Camera2D.add_child(fail_screen)
 
 func player_won():

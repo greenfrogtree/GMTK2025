@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://cjnw8fwkmymsl"]
 
-[ext_resource type="Texture2D" uid="uid://d2abdeeeyhoxt" path="res://Assets/Salmon nigiri.png" id="1_0yed6"]
+[ext_resource type="Texture2D" uid="uid://574so7l8h01m" path="res://Assets/wasabi.png" id="1_qu64w"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_0yed6"]
 
 [resource]
@@ -8,11 +8,10 @@ script = ExtResource("2_0yed6")
 powerup_name = "More scared"
 powerup_type = 0
 description = "So scared, the player gets 20% speed boost permanently"
-image = ExtResource("1_0yed6")
+image = ExtResource("1_qu64w")
 target = "player_speed"
 impact = 1.2
 uses = 0
 active_ability = ""
 duration = 0
-uses_left = 0
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

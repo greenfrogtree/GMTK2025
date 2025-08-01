@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://nn620afebpcg"]
 
-[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Chief.png" id="1_d1ffu"]
+[ext_resource type="Texture2D" uid="uid://b1boq1bemaxc8" path="res://Assets/teriyaki power up.png" id="1_d1ffu"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_plfwh"]
 
 [resource]
