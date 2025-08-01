@@ -16,6 +16,7 @@ func _update_powerup_bar():
 
 	#placing back containers for all of the powerups
 	for powerup in Global.player_powerups:
+		
 		if powerup.ui_button == 0: #does the ui need to be on the side
 			if not powerup.target: #if the powerup isn't applied directly to a target
 				var vertical_box = vertical_box_packed.instantiate()
@@ -50,6 +51,7 @@ func _on_powerup_clicked(powerup: Resource):
 	powerup_img.size = Vector2(64, 64)
 	
 	var instance_powerup = powerups_packed[powerup.active_ability].instantiate()
+	powerup_img.add_child(instance_powerup)
 	
 		# here is where you add collision stuff and whatever
 		# to get the abilities working n all

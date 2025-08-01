@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=4 format=3 uid="uid://nn620afebpcg"]
 
-[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Characters/Chief.png" id="1_8t3u2"]
-[ext_resource type="Texture2D" uid="uid://c0m4hyy276ra3" path="res://Assets/Props/teriyaka sauce splotch.png" id="2_3gu2u"]
+[ext_resource type="Texture2D" uid="uid://bywjwcink144i" path="res://Assets/Props/teriyaki power up.png" id="1_8t3u2"]
+[ext_resource type="Texture2D" uid="uid://c0m4hyy276ra3" path="res://Assets/Props/teriyaki sauce splotch.png" id="2_3gu2u"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="3_un2g2"]
 
 [resource]

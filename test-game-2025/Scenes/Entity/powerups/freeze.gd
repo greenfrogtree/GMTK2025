@@ -1,9 +1,13 @@
 extends Node2D
 
 @export var slow_speed_mult: float = 0.1
+@export var texture : Texture2D
 
+func _ready() -> void:
+	$Sprite2D.texture = texture
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if "speed" in body:
+		print(body.speed)
 		body.speed *= slow_speed_mult
 	elif body.get_parent() is PathFollow2D:
 		var occupant = body.get_parent()
