@@ -42,7 +42,7 @@ func music_start():
 	for powerup in Global.round_powerups_active:
 		if Global.round_powerups_active[powerup] <= 1:
 			Global.round_powerups_active.erase(powerup)
-			var node_removed = get_tree().root.get_node(powerup)
+			var node_removed = get_tree().root.get_node(NodePath(powerup))
 			get_tree().root.remove_child(node_removed)
 			node_removed.queue_free()
 		else:

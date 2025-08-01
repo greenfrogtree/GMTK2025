@@ -18,7 +18,7 @@ func _update_powerup_bar():
 			powerup_button.pressed.connect(_on_powerup_clicked.bind(powerup))
 			
 			uses_label.text = str(powerup.uses)
-			# You will not understand how hard I tried to make the scale automatic
+			# You will not understand how asssshard I tried to make the scale automatic
 			# I just hgave up in the endsa
 			uses_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			powerup_container.add_child(powerup_button)
