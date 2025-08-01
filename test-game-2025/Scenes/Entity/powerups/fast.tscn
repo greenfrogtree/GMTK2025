@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbuxme13i7461"]
+
+[ext_resource type="Script" uid="uid://b6o8wyiys56b5" path="res://Scenes/Entity/powerups/fast.gd" id="1_0stc6"]
+[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_7jm7p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0stc6"]
+radius = 32.0
+
+[node name="Fast" type="Node2D"]
+position = Vector2(32, 32)
+script = ExtResource("1_0stc6")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = 1
+shape = SubResource("CircleShape2D_0stc6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+z_index = -2
+texture = ExtResource("2_7jm7p")
+
+[node name="Timer" type="Timer" parent="."]

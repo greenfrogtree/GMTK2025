@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://dfu4g8ldrdlrb"]
 
-[ext_resource type="Texture2D" uid="uid://b8r1yjxfyhlmf" path="res://Assets/Hand.png" id="1_e8jku"]
-[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="1_m41s6"]
+[ext_resource type="Texture2D" uid="uid://b8r1yjxfyhlmf" path="res://Assets/Hand.png" id="1_1g0bu"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_ktkms"]
 
 [resource]
-script = ExtResource("1_m41s6")
+script = ExtResource("2_ktkms")
 powerup_name = "Dash"
 powerup_type = 2
 description = "+3 Dash Charge \\n Press [Space] to dash \\n Charges replenish at the start of a new game"
-image = ExtResource("1_e8jku")
+ui_button = 1
+card_preview = ExtResource("1_1g0bu")
+image = ExtResource("1_1g0bu")
 target = "player"
 impact = 0.0
 uses = 3

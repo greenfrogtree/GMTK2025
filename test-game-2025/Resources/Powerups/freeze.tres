@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://b1015ukwf0oou"]
+
+[ext_resource type="Texture2D" uid="uid://yvdqiuy5trll" path="res://Assets/Hand_Closed.png" id="1_f880o"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_bhtkj"]
+
+[resource]
+script = ExtResource("2_bhtkj")
+powerup_name = "Freeze zone"
+powerup_type = 2
+description = "Freezes entities. Lasts 3 seconds."
+ui_button = 0
+card_preview = ExtResource("1_f880o")
+image = ExtResource("1_f880o")
+target = ""
+impact = 0.0
+uses = 2
+active_ability = "freeze"
+duration = 3
