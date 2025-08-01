@@ -10,7 +10,9 @@
 [ext_resource type="Script" path="res://Scenes/Entity/camera.gd" id="8_l0a53"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_pd0so"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_fkcq7"]
-[ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/Backgrounds/CBSR_HR.png" id="13_04y1o"]
+[ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="11_w86s2"]
+[ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/powerups/slow.tscn" id="12_f62ti"]
+[ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/CBSR_HR.png" id="13_04y1o"]
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
