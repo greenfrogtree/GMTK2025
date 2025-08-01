@@ -23,6 +23,7 @@ _data = {
 point_count = 14
 
 [node name="Node2D" type="Node2D"]
+process_mode = 1
 script = ExtResource("1_ca3il")
 death_animation_packed = ExtResource("2_x3bmf")
 fail_screen_packed = ExtResource("3_sm8sn")

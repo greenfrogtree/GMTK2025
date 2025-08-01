@@ -1,10 +1,10 @@
 extends Control
-
+@export var root_node: Node2D
 
 
 func _on_play_button_down() -> void:
-	SignalBus.start.emit()
-
+	#SignalBus.start.emit()
+	get_tree().change_scene_to_file("res://level_handler.tscn")
 func _on_settings_button_down() -> void:
 	print("settings")
 
