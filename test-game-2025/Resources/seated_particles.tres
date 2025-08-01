@@ -1,0 +1,24 @@
+[gd_resource type="ParticleProcessMaterial" load_steps=3 format=3 uid="uid://cws6mw45bl5p0"]
+
+[sub_resource type="Gradient" id="Gradient_n4a6p"]
+offsets = PackedFloat32Array(0.496875, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ymro8"]
+gradient = SubResource("Gradient_n4a6p")
+
+[resource]
+lifetime_randomness = 0.06
+particle_flag_disable_z = true
+angle_min = -348.8
+angle_max = 345.0
+direction = Vector3(0, -1, 0)
+spread = 25.851
+initial_velocity_min = 125.0
+initial_velocity_max = 174.48
+angular_velocity_min = -630.0
+angular_velocity_max = 566.25
+radial_velocity_min = -2.23517e-05
+radial_velocity_max = -2.23517e-05
+gravity = Vector3(0, 200, 0)
+color_ramp = SubResource("GradientTexture1D_ymro8")

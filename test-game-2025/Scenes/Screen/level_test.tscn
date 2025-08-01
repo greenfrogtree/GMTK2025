@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=14 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
@@ -12,13 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/slow.tscn" id="10_sm8sn"]
 [ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/CBSR_HR.png" id="11_kal3t"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/powerup_ui.tscn" id="12_kbanu"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3bmf"]
-bg_color = Color(0.847059, 0.847059, 0.847059, 0.643137)
-corner_radius_top_left = 500
-corner_radius_top_right = 500
-corner_radius_bottom_right = 500
-corner_radius_bottom_left = 500
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -45,23 +38,7 @@ script = ExtResource("4_kal3t")
 position = Vector2(0, -150)
 
 [node name="Area2D" parent="." instance=ExtResource("7_x3bmf")]
-
-[node name="shape" type="Panel" parent="Area2D"]
-visible = false
-custom_minimum_size = Vector2(280, 280)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.0
-offset_top = -140.0
-offset_right = 140.0
-offset_bottom = 140.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_x3bmf")
+monitoring = false
 
 [node name="EnemyPath" type="Path2D" parent="."]
 curve = SubResource("Curve2D_u7krg")
@@ -114,7 +91,10 @@ rotation = 0.383284
 speed = 20.0
 
 [node name="converyor_belt" parent="." instance=ExtResource("9_x3bmf")]
-position = Vector2(38, 97)
+position = Vector2(116, 119)
+
+[node name="CollisionShape2D" parent="converyor_belt/Area2D" index="0"]
+position = Vector2(48, 0)
 
 [node name="slow" parent="." instance=ExtResource("10_sm8sn")]
 position = Vector2(0.999996, 106)
@@ -129,3 +109,4 @@ texture = ExtResource("11_kal3t")
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 
 [editable path="Camera2D"]
+[editable path="converyor_belt"]
