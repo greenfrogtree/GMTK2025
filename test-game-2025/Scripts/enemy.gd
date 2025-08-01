@@ -21,6 +21,7 @@ var moveTween: Tween
 
 var is_dead := false #the space to emit the animation's signal is repeating every frame ToT
 
+var knockback: Vector2 #for knockback
 
 #variables for animation/sprite
 var squashing:= false
@@ -43,17 +44,16 @@ func _ready() -> void:
 func _process(_delta:float) -> void:
 	pass
 func _physics_process(delta: float) -> void:
+	
 	match cur_state:
 		State.CIRCLE:
 			_handle_circling(delta)
 			if !squashing:
 				stretch_and_squash()
-			
 		State.CHAIR:
 			_handle_chair_seeking(delta)
 			if !squashing:
 				stretch_and_squash()
-			
 		State.SEATED:
 			enemy_character_body.velocity = Vector2.ZERO
 			enemy_character_body.move_and_slide() 
@@ -78,43 +78,39 @@ func _handle_circling(delta: float):
 	hit_box.disabled = false 
 	is_targeting_chair = false
 	nearest_chair_target = null
-
 	progress += speed * delta
 	progress = fmod(progress, get_parent().curve.get_baked_length())
-
 	enemy_character_body.global_position = global_position
 	sprite.global_rotation = 0
+
+
 func _handle_chair_seeking(_delta: float):
 	hit_box.disabled = false
 
 	if nearest_chair_target == null or nearest_chair_target.taken:
 		_find_nearest_available_chair()
-
 	if nearest_chair_target != null:
 		var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
-		enemy_character_body.velocity = direction_to_chair * chair_rush_speed
+		enemy_character_body.velocity = direction_to_chair * chair_rush_speed + knockback
 		enemy_character_body.move_and_slide()
-
 		if enemy_character_body.velocity.length_squared() > 0:
 			enemy_character_body.rotation = enemy_character_body.velocity.angle()
-
 	else:
 		#start death animation
 		if is_dead == false:
 			is_dead = true
 			SignalBus.get_eaten.emit(self)
 
+
 func _find_nearest_available_chair():
 	var cur_nearest_chair: Chair = null
 	var cur_nearest_length: float = INF
-
 	for chair in Global.chairs:
 		if is_instance_valid(chair) and not chair.taken and not _is_chair_being_targeted_by_another_enemy(chair):
 			var dist = (chair.global_position - enemy_character_body.global_position).length()
 			if dist < cur_nearest_length:
 				cur_nearest_chair = chair
 				cur_nearest_length = dist
-	
 	if cur_nearest_chair != null:
 		nearest_chair_target = cur_nearest_chair
 		is_targeting_chair = true
@@ -169,4 +165,12 @@ func stretch_and_squash():
 	await get_tree().create_timer(squash_frequency).timeout
 	squash_tween.kill()
 	squashing = false
-	
+
+#region Knockback
+##--Knockback
+func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
+#	if moveTween.is_running() and moveTween.is_valid(): moveTween.kill()
+	moveTween = create_tween()
+	knockback = knockback_strength
+	moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
+#endregion

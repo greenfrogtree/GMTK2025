@@ -9,7 +9,8 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://dfu4g8ldrdlrb"),#dash.tres
 	preload("uid://df8mlk2ukfl47"),#plate.tres
 	preload("uid://b1015ukwf0oou"),#freeze.tres
-	preload("uid://cdwl83s81bxm0") #chair_sit_area.tres
+	preload("uid://cdwl83s81bxm0"), #chair_sit_area.tres
+	preload("uid://083iylcw3n81") #fistcuffs
 ]
 
 var _current_menu_instance: Control = null

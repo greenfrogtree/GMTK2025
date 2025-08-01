@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1_aia1k")
 powerup_name = "Fistcuffs"
-powerup_type = 0
+powerup_type = 2
 description = "punch other sushis!"
-target = ""
+target = "player"
 impact = 0.0
 uses = 0
 active_ability = ""

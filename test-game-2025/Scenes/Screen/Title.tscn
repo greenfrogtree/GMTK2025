@@ -84,7 +84,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.37942, 0.431506, 0.440088, 1)
 
-[connection signal="button_down" from="VBoxContainer/play" to="." method="_on_button_button_down"]
 [connection signal="button_down" from="VBoxContainer/play" to="." method="_on_play_button_down"]
+[connection signal="button_down" from="VBoxContainer/play" to="." method="_on_button_button_down"]
 [connection signal="button_down" from="VBoxContainer/settings" to="." method="_on_settings_button_down"]
 [connection signal="button_down" from="VBoxContainer/quit" to="." method="_on_quit_button_down"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bq65n2852vl0v"]
+[gd_scene load_steps=14 format=3 uid="uid://bq65n2852vl0v"]
 
 [ext_resource type="Script" uid="uid://cxgibia045302" path="res://Scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Beef nigiri-export.png" id="2_083xf"]
@@ -16,6 +16,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_iifgy"]
 radius = 43.192
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_083xf"]
+radius = 6.0
+
 [node name="Enemy" type="PathFollow2D" node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_4gyqm")
 chair_rush_speed = 50.0
@@ -31,3 +34,9 @@ texture = SubResource("CompressedTexture2D_gsi3c")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 scale = Vector2(0.264599, 0.264599)
 shape = SubResource("CircleShape2D_iifgy")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D"]
+shape = SubResource("CircleShape2D_083xf")
+debug_color = Color(0.971733, 0.103187, 0.340732, 0.42)

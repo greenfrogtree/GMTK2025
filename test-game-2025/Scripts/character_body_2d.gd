@@ -17,6 +17,8 @@ var dashing := false
 var dash_direction: Vector2
 var dash_charges = 1
 var squashing = false
+var punchTween: Tween
+@onready var hitbox: CollisionShape2D = $punch_hitbox/hitbox
 
 
 @onready var sprite:= $Sprite2D
@@ -65,6 +67,12 @@ func _process(delta)-> void:
 				dash_direction = velocity.normalized()
 				dash_charges-=1
 			
+			if Input.is_action_just_pressed("click"):
+				hitbox.disabled = false
+		#	else:
+		#		hitbox.disabled = true
+			
+			
 			#why is there two times this line of code?
 			hit_box.disabled = false
 		State.SEATED:
@@ -108,3 +116,8 @@ func stretch_and_squash():
 	squashing = false
 		
 	
+
+
+func _on_punch_hitbox_body_entered(body: Node2D) -> void:
+	if body.get_parent().has_method("enemy_knockback"):
+		body.get_parent().enemy_knockback(Vector2.RIGHT.rotated(self.rotation) * 1000)
