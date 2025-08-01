@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=15 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="4_ca3il"]
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="4_kal3t"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="6_3wdqi"]
+[ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="7_3wdqi"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
 [ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="9_x3bmf"]
@@ -26,13 +27,25 @@ fail_screen_packed = ExtResource("3_sm8sn")
 chairs_radius = 75
 chairs_num = 8
 
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("12_kbanu")]
+offset_left = 176.0
+offset_top = -135.0
+offset_right = -240.0
+offset_bottom = -135.0
+
 [node name="CharacterBody2D3" parent="." instance=ExtResource("4_ca3il")]
 position = Vector2(88, -39)
 
 [node name="ChairManager" type="Node" parent="."]
 script = ExtResource("4_kal3t")
 
-[node name="Camera2D" parent="." instance=ExtResource("6_3wdqi")]
+[node name="Camera2D" parent="." node_paths=PackedStringArray("bg", "player") instance=ExtResource("6_3wdqi")]
+position_smoothing_enabled = true
+script = ExtResource("7_3wdqi")
+bg = NodePath("../CbsrHr")
+player = NodePath("../CharacterBody2D3")
 
 [node name="PathFollow2D" parent="Camera2D/Right" index="0"]
 position = Vector2(0, -150)
@@ -103,8 +116,6 @@ scale = Vector2(0.1, 0.1)
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
 texture = ExtResource("11_kal3t")
-
-[node name="Powerup_UI2" parent="." instance=ExtResource("12_kbanu")]
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 

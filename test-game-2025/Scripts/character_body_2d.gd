@@ -11,6 +11,7 @@ var input_dir := Vector2.ZERO
 @export var dash_length := 0.1
 enum State{CIRCLE, SEATED}
 @export var squash_frequency:= 0.2
+@export var pixel_perfect_viewport_center: Node2D
 var cur_state: State
 var dash_timer
 var dashing := false
