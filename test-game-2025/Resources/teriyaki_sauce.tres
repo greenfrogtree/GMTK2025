@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_plfwh")
-powerup_name = "Cat pic"
+powerup_name = "Teriyaki sauce"
 powerup_type = 1
 description = "Slows down entities. Lasts 3 rounds"
 image = ExtResource("1_d1ffu")

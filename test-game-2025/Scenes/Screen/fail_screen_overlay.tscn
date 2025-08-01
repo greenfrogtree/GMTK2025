@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bo8i0et0jexpq"]
+[gd_scene load_steps=7 format=3 uid="uid://bo8i0et0jexpq"]
 
 [ext_resource type="Script" uid="uid://c8n4cjw80ohhd" path="res://Scenes/Screen/fail_screen_overlay.gd" id="1_ulw77"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_h3jvc"]
+[ext_resource type="FontFile" uid="uid://cck1erqrymj7g" path="res://m5x7.ttf" id="3_cp8mg"]
 
 [sub_resource type="Gradient" id="Gradient_irxf3"]
 colors = PackedColorArray(0.462745, 0.145098, 0.160784, 0.690196, 0.462745, 0.145098, 0.160784, 0.14902)
@@ -52,10 +54,13 @@ offset_right = 137.5
 offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 50
+theme_override_fonts/normal_font = ExtResource("2_h3jvc")
+theme_override_font_sizes/normal_font_size = 64
 text = "Game Over"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayAgainButton" type="Button" parent="."]
 z_index = 5
@@ -65,12 +70,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -49.0
-offset_top = 31.0
-offset_right = 49.0
-offset_bottom = 66.0
+offset_left = -65.0
+offset_top = 27.0
+offset_right = 65.0
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_cp8mg")
+theme_override_font_sizes/font_size = 32
 text = "Play again"
 
 [connection signal="child_entered_tree" from="." to="." method="_on_child_entered_tree"]
