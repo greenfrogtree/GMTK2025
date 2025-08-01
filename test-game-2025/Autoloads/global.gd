@@ -1,11 +1,14 @@
 extends Node
 
 var chairs = []
+
 var player_powerups = []
 var passive_mults = {
 	"player_speed": 1,
 	"enemy_size": 1,
 }
+var round_powerups_active = {}
+
 var level = "res://Scenes/Screen/level_test.tscn" #I guess I'll put this here for now
 
 func _ready() -> void:

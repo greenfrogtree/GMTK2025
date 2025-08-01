@@ -37,14 +37,18 @@ func _process(_delta: float) -> void:
 #region Music start and stop functions
 func music_stop():
 	SignalBus.emit_signal("music_stopped")
-	# This loop directly interacts with Global.chairs and chair.gd's 'taken' property
-	# This is allowed by the constraint.
-	#hey so uuuuh I changed it since it kept crashing stuff when reloading the tree
-	#Now chairs are reacting when they receive that signal - Astrolo
+
 func music_start():
+	for powerup in Global.round_powerups_active:
+		if Global.round_powerups_active[powerup] <= 1:
+			Global.round_powerups_active.erase(powerup)
+			var node_removed = get_tree().root.get_node(powerup)
+			get_tree().root.remove_child(node_removed)
+			node_removed.queue_free()
+		else:
+			Global.round_powerups_active[powerup] -= 1
 	SignalBus.emit_signal("music_started")
-	# This loop directly interacts with Global.chairs and chair.gd's 'eject' method
-	# This is allowed by the constraint.
+
 func chairs_swap():
 	SignalBus.emit_signal("chairs_swapped")
 	if Global.chairs.size()>=1:
