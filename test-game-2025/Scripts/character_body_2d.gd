@@ -17,17 +17,24 @@ var dash_timer
 var dashing := false
 var dash_direction: Vector2
 var dash_charges = 0
+var punch_charge = 0
 var squashing = false
+var punchTween: Tween
+var moveTween: Tween
+var punch_queued = false
 
-
+@onready var hitbox: CollisionShape2D = $hitbox_area/hitbox
 @onready var sprite:= $Sprite2D
 func _ready()->void:
+	print(self.get_path())
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
 
 	for upgrade in Global.player_powerups:
 		if upgrade.powerup_name == "Dash":
 			dash_charges += upgrade.uses_left
+		if upgrade.powerup_name == "Fistcuffs":
+			punch_charge += upgrade.uses_left
 	stretch_and_squash()
 
 func _process(delta)-> void:
@@ -67,8 +74,16 @@ func _process(delta)-> void:
 				dash_direction = velocity.normalized()
 				dash_charges-=1
 			
-			#why is there two times this line of code?
-			hit_box.disabled = false
+			if Input.is_action_just_pressed("click") and punch_charge > 0 and not punch_queued:
+				punch_queued = true
+				punch_charge -= 1
+				punchTween = create_tween()
+				moveTween = create_tween()
+				var last_saved_pos = self.position
+				moveTween.parallel().tween_property(self, "position.x", position.x + 600, 0.25)
+				punchTween.parallel().tween_property(hitbox, "disabled", false, 0.55)
+				moveTween.tween_property(self, "position", last_saved_pos, 0.25)
+
 		State.SEATED:
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
@@ -108,3 +123,11 @@ func stretch_and_squash():
 	await get_tree().create_timer(squash_frequency).timeout
 	squash_tween.kill()
 	squashing = false
+
+func _on_hitbox_area_body_entered(body: Node2D) -> void:
+	if body.get_parent() is PathFollow2D and punch_queued:
+		punch_queued = false
+		body.get_parent().enemy_knockback((body.global_position - global_position)* 30)
+
+func _on_hitbox_area_body_exited(body: Node2D) -> void:
+	_on_hitbox_area_body_entered(body)

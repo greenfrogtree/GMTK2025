@@ -9,8 +9,9 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://dfu4g8ldrdlrb"),#dash.tres
 	preload("uid://df8mlk2ukfl47"),#plate.tres
 	preload("uid://b1015ukwf0oou"),#freeze.tres
-	preload("uid://cdwl83s81bxm0"), #chair_sit_area.tres
-	preload("uid://nvcdn43g5hhu") #enemy_slowdown.tres
+	preload("uid://cdwl83s81bxm0"), #chair_sit_areas.tres
+	preload("uid://nvcdn43g5hhu"), #enemy_slowdown.tres
+	preload("uid://bea5qeg61q3c8") #punch.tres
 ]
 
 var _current_menu_instance: Control = null
@@ -64,22 +65,22 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	if ability_type == chosen_powerup_dict.PowerUpType.PASSIVE:
 		var target = chosen_powerup_dict.target
 		Global.passive_mults[target] *= chosen_powerup_dict.impact
-	elif ability_type == chosen_powerup_dict.PowerUpType.LIMITED_USE:
+	elif ability_type == chosen_powerup_dict.PowerUpType.ACTION:
 		non_passive_add(chosen_powerup_dict)
-	elif ability_type == chosen_powerup_dict.PowerUpType.ROUND_START:
+	elif ability_type == chosen_powerup_dict.PowerUpType.SPAWN:
 		non_passive_add(chosen_powerup_dict)
 		
 	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
-	if uses == 1 and powerup.target == "player": get_tree().root.get_node(NodePath("Node2D")).get_node(NodePath("CharacterBody2D3")).dash_charges += 1
+	if uses == 1 and powerup.target == "player": get_tree().root.get_node("/root/LevelHandler/Node2D/CharacterBody2D3").dash_charges += 1
 	if uses == 0: uses = powerup.uses
 	if powerup in Global.player_powerups:
 		powerup.uses_left += uses
 	else:
 		powerup.uses_left = uses
 		Global.player_powerups.append(powerup)
-	if not powerup.target: SignalBus.bar_powerup_added.emit()
+	if powerup.powerup_type == powerup.PowerUpType.SPAWN: SignalBus.bar_powerup_added.emit()
 	print("Added non-passive ability to Global.player_powerups.")
 
 func create_pickup():
@@ -106,7 +107,7 @@ func create_pickup():
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
 	print("claimed")
 	var pickup_remove
-	if NodePath(pickups.find_key(powerup)):
+	if pickups.find_key(powerup):
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 1)

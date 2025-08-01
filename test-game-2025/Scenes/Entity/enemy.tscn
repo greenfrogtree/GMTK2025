@@ -11,10 +11,11 @@
 [ext_resource type="Texture2D" uid="uid://ywu3qrfppne" path="res://Assets/Inari-export.png" id="9_3g43h"]
 [ext_resource type="Texture2D" uid="uid://c0mikpaggfbic" path="res://Assets/Narezushi-export.png" id="10_lrgl7"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gsi3c"]
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_iifgy"]
 radius = 43.192
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_083xf"]
+radius = 16.006
 
 [node name="Enemy" type="PathFollow2D" node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_4gyqm")
@@ -26,8 +27,13 @@ possible_sprites = Array[Texture2D]([ExtResource("2_083xf"), ExtResource("3_td8e
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
-texture = SubResource("CompressedTexture2D_gsi3c")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
 scale = Vector2(0.264599, 0.264599)
 shape = SubResource("CircleShape2D_iifgy")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D"]
+scale = Vector2(1.21932, 1.08801)
+shape = SubResource("CircleShape2D_083xf")

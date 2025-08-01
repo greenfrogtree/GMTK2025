@@ -21,6 +21,7 @@ var moveTween: Tween
 
 var is_dead := false #the space to emit the animation's signal is repeating every frame ToT
 
+var knockback: Vector2 #for knockback
 
 #variables for animation/sprite
 var squashing:= false
@@ -93,7 +94,7 @@ func _handle_chair_seeking(_delta: float):
 
 	if nearest_chair_target != null:
 		var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
-		enemy_character_body.velocity = direction_to_chair * chair_rush_speed
+		enemy_character_body.velocity = direction_to_chair * chair_rush_speed + knockback
 		enemy_character_body.move_and_slide()
 
 		if enemy_character_body.velocity.length_squared() > 0:
@@ -171,3 +172,11 @@ func stretch_and_squash():
 	squash_tween.kill()
 	squashing = false
 	
+#region Knockback
+##--Knockback
+func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
+#	if moveTween.is_running() and moveTween.is_valid(): moveTween.kill()
+	moveTween = create_tween()
+	knockback = knockback_strength
+	moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
+#endregion

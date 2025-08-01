@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_ktkms")
 powerup_name = "Dash"
-powerup_type = 2
+powerup_type = 1
 description = "+3 Dash Charge \\n Press [Space] to dash \\n Charges replenish at the start of a new game"
 ui_button = 1
 card_preview = ExtResource("1_1g0bu")
