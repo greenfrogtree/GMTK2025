@@ -70,7 +70,7 @@ curve = SubResource("Curve2D_u7krg")
 position = Vector2(-115.804, 59.2206)
 rotation = -2.19283
 progress = 534.018
-speed = 50.0
+speed = 20.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(-81.8462, 100.587)

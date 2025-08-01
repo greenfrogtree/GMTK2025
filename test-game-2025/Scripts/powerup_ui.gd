@@ -1,5 +1,7 @@
 extends VBoxContainer
 
+@onready var slow_scene = preload("res://Scenes/Entity/slow.tscn")
+
 func _ready():
 	print("Powerup bar ready.") 
 	_update_powerup_bar()
@@ -48,6 +50,13 @@ func _on_powerup_clicked(powerup: Resource):
 		"godot_icon":
 			print("godot icon")
 		"cat_pic":
+			var slow_area = slow_scene.instantiate()
+			slow_area.get_node("Area2D/CollisionShape2D").shape = CircleShape2D.new()
+			slow_area.get_node("Area2D/CollisionShape2D").shape.radius = 32
+			slow_area.get_node("Sprite2D").visible = false
+			powerup_img.z_index = -1
+			powerup_img.add_child(slow_area)
+			slow_area.position = Vector2(32, 32)
 			print("cat pic")
 		# here is where you add collision stuff and whatever
 		# to get the abilities working n all

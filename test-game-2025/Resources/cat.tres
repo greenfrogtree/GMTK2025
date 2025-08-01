@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://nn620afebpcg"]
 
-[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Chief.png" id="1_0x2sg"]
-[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="1_7wstl"]
+[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Chief.png" id="1_d1ffu"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_plfwh"]
 
 [resource]
-script = ExtResource("1_7wstl")
+script = ExtResource("2_plfwh")
 powerup_name = "Cat pic"
 powerup_type = 1
 description = "evil sushi cat"
-image = ExtResource("1_0x2sg")
+image = ExtResource("1_d1ffu")
 target = ""
 impact = 0.0
-uses = 5
+uses = 2
 active_ability = "cat_pic"
 duration = 3
+uses_left = 0
 metadata/_custom_type_script = "uid://bfhlu3fib582e"
