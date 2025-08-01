@@ -17,7 +17,7 @@ func _ready()->void:
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	for upgrade in Global.player_powerups:
 		if upgrade.powerup_name == "Dash":
-			dash_charges += upgrade.uses
+			dash_charges += upgrade.uses_left
 	stretch_and_squash()
 func _process(_delta)-> void:
 	match cur_state:

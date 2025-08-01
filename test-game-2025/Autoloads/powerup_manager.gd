@@ -101,12 +101,17 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 		var target = chosen_powerup_dict.target
 		Global.passive_mults[target] *= chosen_powerup_dict.impact
 	elif ability_type == chosen_powerup_dict.PowerUpType.LIMITED_USE:
-		Global.player_powerups.append(chosen_powerup_dict)
-		if not chosen_powerup_dict.target: SignalBus.bar_powerup_added.emit()
-		print("Added non-passive ability to Global.player_powerups.")
+		non_passive_add(chosen_powerup_dict)
 	elif ability_type == chosen_powerup_dict.PowerUpType.ROUND_START:
-		Global.player_powerups.append(chosen_powerup_dict)
-		if not chosen_powerup_dict.target: SignalBus.bar_powerup_added.emit()
-		print("Added non-passive ability to Global.player_powerups.")
-	
+		non_passive_add(chosen_powerup_dict)
+		
 	SignalBus.start.emit()
+
+func non_passive_add(powerup):
+	if powerup in Global.player_powerups:
+		powerup.uses_left += powerup.uses
+	else:
+		powerup.uses_left = powerup.uses
+		Global.player_powerups.append(powerup)
+	if not powerup.target: SignalBus.bar_powerup_added.emit()
+	print("Added non-passive ability to Global.player_powerups.")

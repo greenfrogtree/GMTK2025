@@ -17,7 +17,7 @@ func _update_powerup_bar():
 			powerup_button.texture_normal = powerup.image
 			powerup_button.pressed.connect(_on_powerup_clicked.bind(powerup))
 			
-			uses_label.text = str(powerup.uses)
+			uses_label.text = str(powerup.uses_left)
 			# You will not understand how hard I tried to make the scale automatic
 			# I just hgave up in the endsa
 			uses_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -28,8 +28,8 @@ func _update_powerup_bar():
 func _on_powerup_clicked(powerup: Resource):
 	print("Clicked on powerup: ", powerup.powerup_name)
 	# assuming all powerups here will be mouse directed
-	powerup.uses -= 1
-	if powerup.uses <= 0:
+	powerup.uses_left -= 1
+	if powerup.uses_left <= 0:
 		Global.player_powerups.erase(powerup)
 	_update_powerup_bar()
 	
