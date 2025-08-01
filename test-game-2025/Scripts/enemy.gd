@@ -36,6 +36,10 @@ func _ready() -> void:
 	SignalBus.music_stopped.connect(music_stopped)
 	SignalBus.music_started.connect(music_started)
 	SignalBus.get_eaten.connect(freeze)
+	squashing = true
+	await get_tree().create_timer(rng.randf_range(0.0,0.2))
+	squashing = false
+
 func _process(delta:float) -> void:
 	pass
 func _physics_process(delta: float) -> void:
