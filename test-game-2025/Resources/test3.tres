@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://df8mlk2ukfl47"]
 
-[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_4qbx8"]
+[ext_resource type="Texture2D" uid="uid://dsw73u1f7pe1" path="res://Assets/UpscaledPlate.png" id="1_4qbx8"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_4qbx8"]
 
 [resource]
 script = ExtResource("2_4qbx8")
-powerup_name = "Goodoot"
+powerup_name = "Speed plate"
 powerup_type = 2
-description = "Godot face on yo screen"
+description = "Zoom zone"
 image = ExtResource("1_4qbx8")
 target = ""
 impact = 2.5
-uses = 3
+uses = 5
 active_ability = "godot_icon"
-duration = 5
+duration = 10
+uses_left = 0
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

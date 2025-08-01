@@ -48,13 +48,21 @@ func _on_powerup_clicked(powerup: Resource):
 	
 	match powerup.active_ability:
 		"godot_icon":
+			var fast_area = slow_scene.instantiate()
+			fast_area.slow_speed_mult = 3
+			fast_area.get_node("Area2D/CollisionShape2D").shape = CircleShape2D.new()
+			fast_area.get_node("Area2D/CollisionShape2D").shape.radius = 32
+			fast_area.get_node("Sprite2D").visible = false
+			powerup_img.z_index = -2
+			powerup_img.add_child(fast_area)
+			fast_area.position = Vector2(32, 32)
 			print("godot icon")
 		"cat_pic":
 			var slow_area = slow_scene.instantiate()
 			slow_area.get_node("Area2D/CollisionShape2D").shape = CircleShape2D.new()
 			slow_area.get_node("Area2D/CollisionShape2D").shape.radius = 32
 			slow_area.get_node("Sprite2D").visible = false
-			powerup_img.z_index = -1
+			powerup_img.z_index = -2
 			powerup_img.add_child(slow_area)
 			slow_area.position = Vector2(32, 32)
 			print("cat pic")
