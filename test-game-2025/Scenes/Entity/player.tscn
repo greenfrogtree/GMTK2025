@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://csroxgw38mmeu" path="res://Scenes/star_particles.tscn" id="2_2tr3c"]
 [ext_resource type="Texture2D" uid="uid://d2abdeeeyhoxt" path="res://Assets/Salmon nigiri.png" id="2_cvnsp"]
+[ext_resource type="Shader" uid="uid://bh5ohug3ql2q5" path="res://Resources/outline.gdshader" id="3_hw5wg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2roui"]
+shader = ExtResource("3_hw5wg")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
 radius = 34.223
@@ -20,6 +29,7 @@ dash_length = 0.2
 pixel_perfect_viewport_center = NodePath("SubViewport/Center")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_2roui")
 texture = ExtResource("2_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

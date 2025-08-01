@@ -9,6 +9,8 @@ enum PowerUpType {PASSIVE, ROUND_START, LIMITED_USE}
 @export var powerup_name: String
 @export var powerup_type: PowerUpType
 @export var description: String
+@export_enum("Sidebar","Corner","Invisible") var ui_button
+@export var card_preview : Texture2D
 @export var image: Texture2D
 @export var target: String = ""
 @export var impact: float = 0.0

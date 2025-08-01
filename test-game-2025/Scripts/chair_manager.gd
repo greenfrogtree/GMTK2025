@@ -17,7 +17,6 @@ func update_chair_count(node: Node):
 func chairs_left():
 	if chairs_dictionary.size() == 0:
 		SignalBus.all_chairs_taken.emit()
-		print("all chairs taken")
 
 func remove_chair(chair:Chair):
 	if chair in chairs_dictionary:

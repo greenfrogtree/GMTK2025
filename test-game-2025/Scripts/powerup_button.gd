@@ -10,7 +10,7 @@ func _ready():
 
 func set_details(info: Resource):
 	_powerup_info = info
-	image.texture = _powerup_info.image
+	image.texture = _powerup_info.card_preview
 	description.text = _powerup_info.description
 	item_name.text = _powerup_info.powerup_name
 

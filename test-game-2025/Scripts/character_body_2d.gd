@@ -61,6 +61,7 @@ func _process(delta)-> void:
 				velocity = velocity.limit_length(speed*Global.passive_mults["player_speed"])
 			
 			if Input.is_action_pressed("dash") and !dashing and dash_charges > 0:
+				SignalBus.player_dash.emit()
 				dashing= true
 				dash_timer = dash_length
 				dash_direction = velocity.normalized()
@@ -107,5 +108,3 @@ func stretch_and_squash():
 	await get_tree().create_timer(squash_frequency).timeout
 	squash_tween.kill()
 	squashing = false
-		
-	
