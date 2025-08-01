@@ -1,11 +1,13 @@
 [gd_scene load_steps=3 format=3 uid="uid://csroxgw38mmeu"]
 
-[ext_resource type="Texture2D" uid="uid://dxy0xb62tnt5y" path="res://Assets/Star.png" id="1_inkt5"]
+[ext_resource type="Texture2D" uid="uid://bhwi2566boat2" path="res://Assets/star.png" id="1_inkt5"]
 
 [sub_resource type="Gradient" id="Gradient_bsi35"]
+offsets = PackedFloat32Array(0.760331, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
-[node name="GPUParticles2D" type="CPUParticles2D"]
+[node name="GPUParticles2D" type="CPUParticles2D" groups=["pp"]]
+texture_filter = 1
 texture = ExtResource("1_inkt5")
 explosiveness = 0.9
 lifetime_randomness = 0.04

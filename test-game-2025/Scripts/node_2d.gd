@@ -10,8 +10,9 @@ var music_on = true
 var chair = preload("res://Scenes/Chair.tscn")
 var theta = 0
 var chair_tween: Tween
-
+@onready var ui_layer= $UILayer
 func _ready() -> void:
+	Global.cur_level_reference= self
 	SignalBus.get_eaten.connect(spawn_animation)
 	SignalBus.fail.connect(spawn_fail_screen)
 	SignalBus.player_won.connect(player_won)
@@ -19,6 +20,7 @@ func _ready() -> void:
 		var new_chair = chair.instantiate()
 		new_chair.global_position = Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
 		new_chair.rotation = theta+PI/2
+		new_chair.sprite.global_rotation = 0
 		theta += TAU/chairs_num
 		add_child(new_chair)
 		await get_tree().create_timer(0.01).timeout
@@ -51,9 +53,9 @@ func music_start():
 	for powerup in powerups_to_remove:
 		Global.round_powerups_active.erase(powerup)
 	# The rest of your code to remove the node
-		var node_removed = get_tree().root.get_node(NodePath(powerup))
+		var node_removed = Global.cur_level_reference.get_node(NodePath(powerup))
 		if node_removed:
-			get_tree().root.remove_child(node_removed)
+			Global.cur_level_reference.remove_child(node_removed)
 			node_removed.queue_free()
 
 	SignalBus.emit_signal("music_started")
@@ -72,6 +74,7 @@ func chairs_swap():
 			chair_tween = create_tween()
 			chair_tween.tween_property(chairs, "global_position", Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
 			chairs.rotation = theta+PI/2
+			chairs.sprite.global_rotation = 0
 			theta+=TAU/chairs_num
 
 ##spawn in death for enemies and player animations
@@ -84,8 +87,7 @@ func spawn_animation(target):
 ##Makes the game over screen appear
 func spawn_fail_screen():
 	var fail_screen = fail_screen_packed.instantiate()
-	print("gg")
-	$Camera2D.add_child(fail_screen)
+	ui_layer.add_child(fail_screen)
 
 func player_won():
 	for chairs in Global.chairs:

@@ -7,16 +7,17 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_0e48y"]
 radius = 34.223
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_2tr3c"]
-radius = 20.0998
+[sub_resource type="ViewportTexture" id="ViewportTexture_2tr3c"]
+viewport_path = NodePath("SubViewport")
 
-[node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("hit_box") groups=["player", "sitter"]]
+[node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("hit_box", "pixel_perfect_viewport_center") groups=["player", "sitter"]]
 position = Vector2(1, 0)
 script = ExtResource("1_kyqiw")
 seated_particles = ExtResource("2_2tr3c")
 hit_box = NodePath("CollisionShape2D")
 dash_effect = 4.0
 dash_length = 0.2
+pixel_perfect_viewport_center = NodePath("SubViewport/Center")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_cvnsp")
@@ -25,11 +26,24 @@ texture = ExtResource("2_cvnsp")
 scale = Vector2(0.264599, 0.264599)
 shape = SubResource("CircleShape2D_0e48y")
 
-[node name="punch_hitbox" type="Area2D" parent="."]
+[node name="TextureRect" type="TextureRect" parent="."]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_2tr3c")
 
-[node name="hitbox" type="CollisionShape2D" parent="punch_hitbox"]
-position = Vector2(0, -2)
-shape = SubResource("CircleShape2D_2tr3c")
-debug_color = Color(1, 0.00804412, 0.0451935, 0.42)
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+size = Vector2i(128, 128)
 
-[connection signal="body_entered" from="punch_hitbox" to="." method="_on_punch_hitbox_body_entered"]
+[node name="Center" type="Node2D" parent="SubViewport"]
+position = Vector2(64, 64)

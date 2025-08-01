@@ -4,6 +4,7 @@ class_name Chair extends Node2D
 @export var ejection_point:Node2D
 @export var sitting_point: Node2D
 @export var tween_duration: float
+@export var sprite: Sprite2D
 var taken = false
 var occupant
 var old_occupant
@@ -105,7 +106,7 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 			var stars_particle = occupant.seated_particles.instantiate()
 			await get_tree().create_timer(0.1).timeout
 			stars_particle.one_shot = true
-			occupant.add_child(stars_particle)
+			occupant.pixel_perfect_viewport_center.add_child(stars_particle)
 			stars_particle.finished.connect(func star_particles(): stars_particle.queue_free())
 func remove():
 	visible = false
