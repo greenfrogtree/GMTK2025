@@ -1,9 +1,16 @@
-[gd_resource type="Resource" script_class="powerupres" load_steps=2 format=3 uid="uid://cjnw8fwkmymsl"]
+[gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://cjnw8fwkmymsl"]
 
-[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Scripts/powerup_res.gd" id="1_umafu"]
+[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_0yed6"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="2_x2hs3"]
 
 [resource]
-script = ExtResource("1_umafu")
-powerup_name = ""
-description = ""
+script = ExtResource("2_x2hs3")
+powerup_name = "Speed"
+powerup_type = 0
+description = "Speed so fast it breaks the game."
+image = ExtResource("1_0yed6")
+target = "player_speed"
+impact = 3.0
+uses = 0
+active_ability = ""
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

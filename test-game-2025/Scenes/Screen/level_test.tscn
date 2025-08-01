@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="4_kal3t"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_kbanu"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="6_3wdqi"]
-[ext_resource type="PackedScene" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
+[ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3bmf"]
@@ -18,9 +18,9 @@ corner_radius_bottom_left = 500
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 3, -96, 0, 0, 0, 0, 55, -83, 0, 0, 0, 0, 92, -50, 0, 0, 0, 0, 109, 0, 0, 0, 0, 0, 88, 59, 0, 0, 0, 0, 61, 90, 0, 0, 0, 0, 1, 107, 0, 0, 0, 0, -69, 85, 0, 0, 0, 0, -98, 52, 0, 0, 0, 0, -109, -3, 0, 0, 0, 0, -91, -58, 0, 0, 0, 0, -48, -87, 0, 0, 0, 0, 2, -96)
+"points": PackedVector2Array(0, 0, 0, 0, 8, -128, 0, 0, 0, 0, 70, -103, 0, 0, 0, 0, 108, -60, 0, 0, 0, 0, 134, 2, 0, 0, 0, 0, 89, 84, 0, 0, 0, 0, 65, 112, 0, 0, 0, 0, 0, 135, 0, 0, 0, 0, -88, 98, 0, 0, 0, 0, -126, 45, 0, 0, 0, 0, -129, -9, 0, 0, 0, 0, -115, -66, 0, 0, 0, 0, -94, -92, 0, 0, 0, 0, -50, -127, 0, 0, 0, 0, 8, -129)
 }
-point_count = 13
+point_count = 14
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_ca3il")
@@ -62,43 +62,59 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_x3bmf")
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(-97.0651, -39.4677)
-rotation = -1.25451
+position = Vector2(-115.804, 59.2206)
+rotation = -2.19283
 progress = 534.018
+speed = 50.0
+chair_rush_speed = 50.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(-105.878, 12.6085)
-rotation = -1.76819
+position = Vector2(-81.8462, 100.587)
+rotation = -2.74358
 progress = 479.7
+speed = 20.0
+chair_rush_speed = 50.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(-90.749, 60.2511)
-rotation = -2.29177
+position = Vector2(-34.6064, 120.45)
+rotation = -2.74358
 progress = 428.379
+speed = 20.0
+chair_rush_speed = 50.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(-53.2138, 89.9614)
-rotation = -2.83708
+position = Vector2(11.3532, 130.983)
+rotation = 2.8015
 progress = 378.904
+speed = 20.0
+chair_rush_speed = 50.0
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(20.2843, 101.536)
-rotation = 2.8655
+position = Vector2(77.9161, 96.9312)
+rotation = 2.27942
 progress = 302.039
+speed = 20.0
+chair_rush_speed = 50.0
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(81.3598, 66.6239)
-rotation = 2.28734
+position = Vector2(116.065, 34.6807)
+rotation = 2.0727
 progress = 228.75
+speed = 20.0
+chair_rush_speed = 50.0
 
 [node name="Enemy7" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(60.5995, -78.0058)
-rotation = 0.728317
+position = Vector2(64.7366, -105.122)
+rotation = 0.383284
 progress = 61.1229
+speed = 20.0
+chair_rush_speed = 50.0
 
 [node name="Enemy8" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(3, -96)
-rotation = 0.244979
+position = Vector2(8, -128)
+rotation = 0.383284
+speed = 20.0
+chair_rush_speed = 50.0
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://nn620afebpcg"]
+
+[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_0x2sg"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="1_7wstl"]
+
+[resource]
+script = ExtResource("1_7wstl")
+powerup_name = "Sleep"
+powerup_type = 2
+description = "fixes code in your dreams"
+image = ExtResource("1_0x2sg")
+target = ""
+impact = 0.0
+uses = 3
+active_ability = ""
+metadata/_custom_type_script = "uid://bfhlu3fib582e"
