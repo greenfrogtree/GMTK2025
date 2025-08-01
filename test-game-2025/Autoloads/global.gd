@@ -5,7 +5,7 @@ var chairs = []
 var player_powerups = []
 var passive_mults = {
 	"player_speed": 1,
-	"enemy_size": 1,
+	"enemy_speed": 1,
 	"chair_sit_range": 1
 }
 var round_powerups_active = {}

@@ -101,7 +101,7 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		occupant.hit_box.set_deferred("disabled",true)
 		occupant.cur_state = occupant.State.SEATED
 		set_taken(true)
-		if occupant.is_in_group("player"):
+		if occupant.is_in_group("player") and occupant:
 			var stars_particle = occupant.seated_particles.instantiate()
 			await get_tree().create_timer(0.1).timeout
 			stars_particle.one_shot = true
