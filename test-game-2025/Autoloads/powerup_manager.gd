@@ -73,6 +73,7 @@ func _on_player_won():
 	_display_powerup_menu(chosen_powerups)
 
 func _display_powerup_menu(powerups: Array):
+	print("displaying menu")
 	if three_button_menu_scene:
 		if is_instance_valid(_current_menu_instance):
 			_current_menu_instance.queue_free()

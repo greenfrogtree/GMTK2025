@@ -14,6 +14,7 @@ var chair_tween: Tween
 func _ready() -> void:
 	SignalBus.get_eaten.connect(spawn_animation)
 	SignalBus.fail.connect(spawn_fail_screen)
+	SignalBus.player_won.connect(player_won)
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()
 		new_chair.global_position = Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
@@ -39,14 +40,19 @@ func music_stop():
 	SignalBus.emit_signal("music_stopped")
 
 func music_start():
+	var powerups_to_remove = []
 	for powerup in Global.round_powerups_active:
 		if Global.round_powerups_active[powerup] <= 1:
-			Global.round_powerups_active.erase(powerup)
-			var node_removed = get_tree().root.get_node(powerup)
-			get_tree().root.remove_child(node_removed)
-			node_removed.queue_free()
+			powerups_to_remove.append(powerup)
 		else:
 			Global.round_powerups_active[powerup] -= 1
+	for powerup in powerups_to_remove:
+		Global.round_powerups_active.erase(powerup)
+	# The rest of your code to remove the node
+		var node_removed = get_tree().root.get_node(NodePath(powerup))
+		get_tree().root.remove_child(node_removed)
+		node_removed.queue_free()
+
 	SignalBus.emit_signal("music_started")
 
 func chairs_swap():
@@ -76,3 +82,9 @@ func spawn_animation(target):
 func spawn_fail_screen():
 	var fail_screen = fail_screen_packed.instantiate()
 	$Camera2D.add_child(fail_screen)
+
+func player_won():
+	for chair in Global.chairs:
+		chair.queue_free()
+	Global.chairs=[]
+	chairs_num = 0
