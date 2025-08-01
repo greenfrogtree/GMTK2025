@@ -24,7 +24,6 @@ func _ready():
 	print("PowerupManager ready. Defined %d powerups." % _all_powerups.size())
 
 func _on_player_won():
-	print("triggererdaa")
 	if _all_powerups.size() < 3:
 		return
 
@@ -84,12 +83,11 @@ func non_passive_add(powerup, uses = 0):
 	print("Added non-passive ability to Global.player_powerups.")
 
 func create_pickup():
-	print("create pickup")
 	var powerup = _all_powerups.pick_random()
 	while powerup.powerup_type == powerup.PowerUpType.PASSIVE:
 		powerup = _all_powerups.pick_random()
 	var pickup = TextureRect.new()
-	pickup.texture = powerup.image
+	pickup.texture = powerup.card_preview
 	var pickup_collider_area = Area2D.new()
 	var pickup_collider_shape = CollisionShape2D.new()
 	pickup_collider_shape.shape = CircleShape2D.new()

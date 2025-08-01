@@ -16,7 +16,7 @@ var cur_state: State
 var dash_timer
 var dashing := false
 var dash_direction: Vector2
-var dash_charges = 1
+var dash_charges = 0
 var squashing = false
 
 

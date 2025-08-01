@@ -112,10 +112,6 @@ position = Vector2(116, 119)
 [node name="CollisionShape2D" parent="converyor_belt/Area2D" index="0"]
 position = Vector2(48, 0)
 
-[node name="slow" parent="." instance=ExtResource("10_sm8sn")]
-position = Vector2(0.999996, 106)
-scale = Vector2(0.1, 0.1)
-
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
 texture = ExtResource("11_kal3t")
