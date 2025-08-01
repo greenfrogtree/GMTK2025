@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://brrqrba8w71he"]
+[gd_scene load_steps=4 format=3 uid="uid://bl0375y88ftlw"]
 
 [ext_resource type="Script" uid="uid://cxgibia045302" path="res://Scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_qi2p4"]
@@ -6,8 +6,10 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_iifgy"]
 radius = 43.192
 
-[node name="PathFollow2D" type="PathFollow2D"]
+[node name="PathFollow2D" type="PathFollow2D" node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_4gyqm")
+sprite = NodePath("CharacterBody2D/Sprite2D")
+squash_frequency = 0.1
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["enemy", "sitter"]]
 modulate = Color(0, 1, 1, 1)

@@ -4,17 +4,21 @@ extends CharacterBody2D
 @export var dash_effect:= 2.0
 @export var dash_length := 1.0
 enum State{CIRCLE, SEATED}
+@export var squash_frequency:= 0.2
 var cur_state: State
 var dash_timer
 var dashing := false
 var dash_direction: Vector2
 var dash_charges = 0
+var squashing = false
+@onready var sprite:= $Sprite2D
 func _ready()->void:
 	speed *= Global.passive_mults["player_speed"]
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	for upgrade in Global.player_powerups:
 		if upgrade.powerup_name == "Dash":
 			dash_charges += upgrade.uses
+	stretch_and_squash()
 func _process(_delta)-> void:
 	match cur_state:
 		State.CIRCLE:
@@ -43,6 +47,13 @@ func _process(_delta)-> void:
 		State.SEATED:
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
+	if velocity.length() >0 and !squashing:
+		stretch_and_squash()
+	elif velocity.length()<=0:
+		var squash_tween= create_tween()
+		squash_tween.tween_property(sprite,"scale", Vector2(1.0,1.0), squash_frequency/4)
+		await get_tree().create_timer(squash_frequency/4).timeout
+		squash_tween.kill()
 	move_and_slide()
 
 func am_i_going_to_die():
@@ -54,3 +65,19 @@ func am_i_going_to_die():
 		SignalBus.fail.emit()
 	#if the player is dying from going out of the Area,
 	#the animation and fail.emit() is done by the Area
+func stretch_and_squash():
+	squashing = true
+	var squash_tween = create_tween()
+	var jump_tween= create_tween()
+	jump_tween.tween_property(sprite, "position", Vector2(0,0),squash_frequency)
+	squash_tween.tween_property(sprite,"scale", Vector2(0.9,1.2), squash_frequency)
+	await get_tree().create_timer(squash_frequency).timeout
+	squash_tween = create_tween()
+	jump_tween= create_tween()
+	jump_tween.tween_property(sprite, "position", Vector2(0,0),squash_frequency)
+	squash_tween.tween_property(sprite,"scale", Vector2(1.2,0.9), squash_frequency)
+	await get_tree().create_timer(squash_frequency).timeout
+	squash_tween.kill()
+	squashing = false
+		
+	
