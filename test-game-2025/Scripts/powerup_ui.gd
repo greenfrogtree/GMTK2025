@@ -10,22 +10,28 @@ func _update_powerup_bar():
 	
 	for powerup in Global.player_powerups:
 		if not powerup.target:
+			var powerup_container = VBoxContainer.new()
 			var powerup_button = TextureButton.new()
+			var uses_label = Label.new()
+			
 			powerup_button.texture_normal = powerup.image
-
 			powerup_button.pressed.connect(_on_powerup_clicked.bind(powerup))
+			
+			uses_label.text = str(powerup.uses)
 			# You will not understand how hard I tried to make the scale automatic
 			# I just hgave up in the endsa
-			add_child(powerup_button)
+			uses_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			powerup_container.add_child(powerup_button)
+			powerup_container.add_child(uses_label)
+			add_child(powerup_container)
 
 func _on_powerup_clicked(powerup: Resource):
 	print("Clicked on powerup: ", powerup.powerup_name)
 	# assuming all powerups here will be mouse directed
 	powerup.uses -= 1
-	print(powerup.uses)
 	if powerup.uses <= 0:
 		Global.player_powerups.erase(powerup)
-		_update_powerup_bar()
+	_update_powerup_bar()
 	
 	var mouse_clicked = false
 	var click_position = Vector2.ZERO
