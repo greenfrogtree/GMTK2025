@@ -71,6 +71,7 @@ func _on_chairs_swapped():
 		occupant.progress = occupant.get_parent().curve.get_closest_offset(get_parent().to_local(occupant.enemy_character_body.global_position))
 		moveTween.tween_property(body, "global_position", occupant.global_position,tween_duration)
 	await get_tree().create_timer(tween_duration).timeout
+
 func _on_sit_range_body_entered(body: Node2D) -> void:
 	if body.is_in_group("sitter"):
 		old_occupant = occupant
