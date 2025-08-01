@@ -30,9 +30,10 @@ var squashing:= false
 
 
 func _ready() -> void:
+	speed *= Global.passive_mults["enemy_speed"]
 	var rng = RandomNumberGenerator.new()
 	sprite.texture = possible_sprites[rng.randi_range(0,possible_sprites.size()-1)]
-	enemy_character_body.scale *= Global.passive_mults["enemy_size"]
+	#enemy_character_body.scale *= Global.passive_mults["enemy_size"]
 	SignalBus.music_stopped.connect(music_stopped)
 	SignalBus.music_started.connect(music_started)
 	SignalBus.get_eaten.connect(freeze)
