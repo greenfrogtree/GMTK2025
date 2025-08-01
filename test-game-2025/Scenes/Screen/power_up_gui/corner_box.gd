@@ -5,6 +5,7 @@ extends Control
 func _ready() -> void:
 	SignalBus.player_dash.connect(countdown)
 	if powerup:
+		print(get_parent().name)
 		$TextureRect.texture = powerup.card_preview
 		$Label.text = str(powerup.uses_left)
 	else:

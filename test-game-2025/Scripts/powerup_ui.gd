@@ -18,7 +18,6 @@ func _update_powerup_bar():
 	for powerup in Global.player_powerups:
 		if powerup.ui_button == 0: #does the ui need to be on the side
 			if not powerup.target: #if the powerup isn't applied directly to a target
-			
 				var vertical_box = vertical_box_packed.instantiate()
 				vertical_box.powerup = powerup
 				$VBoxContainer.add_child(vertical_box)

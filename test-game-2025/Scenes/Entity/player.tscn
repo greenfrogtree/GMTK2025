@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://cw21uedrasx74"]
+[gd_scene load_steps=8 format=3 uid="uid://cw21uedrasx74"]
 
 [ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://csroxgw38mmeu" path="res://Scenes/star_particles.tscn" id="2_2tr3c"]
