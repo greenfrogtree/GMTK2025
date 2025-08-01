@@ -1,52 +1,75 @@
 extends CharacterBody2D
-@export var speed = 50
+
+var speed = 50 #dashing and powerups I guess?
+var friction := 150 #the lower the number the more the ground feels like ice
+var accel = 600
+var input_dir := Vector2.ZERO
+
 @export var hit_box: CollisionShape2D
 @export var dash_effect:= 2.0
-@export var dash_length := 1.0
+@export var dash_length := 0.1
 enum State{CIRCLE, SEATED}
 @export var squash_frequency:= 0.2
 var cur_state: State
 var dash_timer
 var dashing := false
 var dash_direction: Vector2
-var dash_charges = 0
+var dash_charges = 1
 var squashing = false
+
+
 @onready var sprite:= $Sprite2D
 func _ready()->void:
-	speed *= Global.passive_mults["player_speed"]
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
+	speed *= Global.passive_mults["player_speed"]
+
 	for upgrade in Global.player_powerups:
 		if upgrade.powerup_name == "Dash":
 			dash_charges += upgrade.uses_left
 	stretch_and_squash()
-func _process(_delta)-> void:
+
+func _process(delta)-> void:
 	match cur_state:
 		State.CIRCLE:
 			hit_box.disabled = false
-			velocity = Vector2.ZERO
+			
 			if dashing:
-				velocity = dash_direction *speed*dash_effect
-				dash_timer-=_delta
+				velocity = dash_direction * speed * dash_effect
+				dash_timer -= delta
 				if dash_timer <= 0:
 					dashing = false
-			if Input.is_action_pressed("right"):
-				velocity += Vector2.RIGHT * speed
-			if Input.is_action_pressed("left"):
-				velocity += Vector2.LEFT * speed
-			if Input.is_action_pressed("up"):
-				velocity += Vector2.UP * speed
-			if Input.is_action_pressed("down"):
-				velocity += Vector2.DOWN * speed
+			
+			#Player movement
+			input_dir = get_movement_input()
+			#flipping the picture depending on the direction
+			if input_dir.x > 0:
+				$Sprite2D.flip_h = true
+			elif input_dir.x < 0:
+				$Sprite2D.flip_h = false
+			#if the player stopped pressing a key, add friction to the velocity
+			if input_dir == Vector2.ZERO:
+				if velocity.length() > (friction * delta):
+					velocity -= velocity.normalized() * (delta * friction)
+				else:
+					velocity = Vector2.ZERO
+			#if they are pressing a accelerate with a max velocity
+			#except when dashing, so we don't limit speed
+			elif !dashing:
+				velocity += (input_dir*accel*delta)
+				velocity = velocity.limit_length(55)
+			
 			if Input.is_action_pressed("dash") and !dashing and dash_charges > 0:
 				dashing= true
 				dash_timer = dash_length
 				dash_direction = velocity.normalized()
 				dash_charges-=1
-
+			
+			#why is there two times this line of code?
 			hit_box.disabled = false
 		State.SEATED:
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
+
 	if velocity.length() >0 and !squashing:
 		stretch_and_squash()
 	elif velocity.length()<=0:
@@ -56,10 +79,13 @@ func _process(_delta)-> void:
 		squash_tween.kill()
 	move_and_slide()
 
+func get_movement_input():
+	input_dir.x = int(Input.is_action_pressed("right")) - int(Input.is_action_pressed("left"))
+	input_dir.y = int(Input.is_action_pressed("down")) - int(Input.is_action_pressed("up"))
+	return input_dir.normalized()
+
 func am_i_going_to_die():
-	print("CUR STATE",cur_state)
 	if cur_state == State.CIRCLE:
-		print("am I going to die?")
 		SignalBus.get_eaten.emit(self)
 		await get_tree().create_timer(2).timeout
 		SignalBus.fail.emit()

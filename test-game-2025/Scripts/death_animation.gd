@@ -63,6 +63,8 @@ func flip_hand(value : bool):
 	if value == true:
 		$Sprite2D.flip_h = true
 		$Sprite2D.position.x = -abs($Sprite2D.position.x)
+		%Marker2D.position.x = -abs(%Marker2D.position.x)
 	else:
 		$Sprite2D.flip_h = false
 		$Sprite2D.position.x = abs($Sprite2D.position.x)
+		%Marker2D.position.x = abs(%Marker2D.position.x)
