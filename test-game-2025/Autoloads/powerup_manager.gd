@@ -6,7 +6,7 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 @export var _all_powerups: Array[powerupres] =[
 	preload("uid://cjnw8fwkmymsl"),
 	preload("uid://nn620afebpcg"),
-	preload("uid://df8mlk2ukfl47")
+	preload("uid://dfu4g8ldrdlrb")
 ]
 #var _all_powerups: Array = [
 	#{

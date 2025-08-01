@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://dec5thotsr3pk"]
+[gd_scene load_steps=4 format=3 uid="uid://cw21uedrasx74"]
 
 [ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_kyqiw"]
 [ext_resource type="Texture2D" uid="uid://d2abdeeeyhoxt" path="res://Assets/Salmon nigiri.png" id="2_cvnsp"]
@@ -9,6 +9,8 @@ radius = 67.3647
 [node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("hit_box") groups=["player", "sitter"]]
 script = ExtResource("1_kyqiw")
 hit_box = NodePath("CollisionShape2D")
+dash_effect = 4.0
+dash_length = 0.2
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_cvnsp")
