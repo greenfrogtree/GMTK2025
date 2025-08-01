@@ -80,12 +80,12 @@ func _on_powerup_clicked(powerup: Resource):
 		# here is where you add collision stuff and whatever
 		# to get the abilities working n all
 	
-	get_tree().root.add_child(powerup_img)
+	Global.cur_level_reference.add_child(powerup_img)
 	powerup_img.global_position = click_position
 	
 	if powerup.PowerUpType.LIMITED_USE == powerup.powerup_type:
 		await get_tree().create_timer(powerup.duration).timeout
-		get_tree().root.remove_child(powerup_img)
+		Global.cur_level_reference.remove_child(powerup_img)
 		powerup_img.queue_free()
 	elif powerup.PowerUpType.ROUND_START == powerup.powerup_type:
 		Global.round_powerups_active[powerup_img.name] = powerup.duration

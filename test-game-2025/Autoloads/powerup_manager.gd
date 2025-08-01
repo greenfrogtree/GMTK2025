@@ -43,7 +43,7 @@ func _display_powerup_menu(powerups: Array):
 			_current_menu_instance.queue_free()
 		
 		_current_menu_instance = three_button_menu_scene.instantiate()
-		get_tree().get_root().add_child(_current_menu_instance)
+		get_tree().get_root().ui_layer.add_child(_current_menu_instance)
 		_current_menu_instance.global_position = Vector2(-240, -135)
 		_current_menu_instance.set_variables(powerups)
 		_current_menu_instance.show()
@@ -98,7 +98,7 @@ func create_pickup():
 	pickup.add_child(pickup_collider_area)
 	pickup.scale = Vector2(0.5, 0.5)
 	pickup.z_index = 2
-	get_tree().root.add_child(pickup)
+	Global.cur_level_reference.add_child(pickup)
 	pickup.position = Vector2(randi_range(-240, 200), randi_range(-135, 100))
 	Global.round_powerups_active[pickup.name] = 2
 	pickups[pickup.name] = powerup
@@ -106,10 +106,10 @@ func create_pickup():
 
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
 	print("claimed")
-	var pickup_remove = get_tree().root.get_node(NodePath(pickups.find_key(powerup)))
+	var pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 1)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
-		get_tree().root.remove_child(pickup_remove)
+		Global.cur_level_reference.remove_child(pickup_remove)
 		pickup_remove.queue_free()

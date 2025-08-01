@@ -12,6 +12,8 @@ var round_powerups_active = {}
 
 var level = "res://Scenes/Screen/level_test.tscn" #I guess I'll put this here for now
 
+var cur_level_reference
+
 func _ready() -> void:
 	SignalBus.start.connect(_on_start)
 
