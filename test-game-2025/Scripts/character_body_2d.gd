@@ -1,5 +1,5 @@
 extends CharacterBody2D
-var speed = 100
+@export var speed = 50
 @export var hit_box: CollisionShape2D
 enum State{CIRCLE, SEATED}
 var cur_state: State
@@ -8,7 +8,6 @@ func _ready()->void:
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	
 func _process(_delta)-> void:
-	pass
 	match cur_state:
 		State.CIRCLE:
 			hit_box.disabled = false

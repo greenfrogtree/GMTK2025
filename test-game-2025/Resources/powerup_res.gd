@@ -16,10 +16,3 @@ enum PowerUpType {PASSIVE, ROUND_START, LIMITED_USE}
 @export var active_ability: String
 
 #endregion
-
-
-
-#region idk
-
-
-#endregion

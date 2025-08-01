@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://p0kjy4hr5gd2"]
 
-[ext_resource type="Script" uid="uid://wx00dov6aj7f" path="res://Scripts/powerup_ui.gd" id="1_x5o0x"]
+[ext_resource type="Script" path="res://Scripts/powerup_ui.gd" id="1_x5o0x"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_m6o0i"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/powerup_res.gd" id="3_w15vw"]
 
