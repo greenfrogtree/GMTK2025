@@ -8,7 +8,6 @@ func _ready()->void:
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	
 func _process(_delta)-> void:
-	pass
 	match cur_state:
 		State.CIRCLE:
 			hit_box.disabled = false
