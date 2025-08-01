@@ -1,0 +1,101 @@
+[gd_scene load_steps=15 format=3 uid="uid://dpix3gfxy6jfu"]
+
+[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_u2v26"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_r0v11"]
+[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_7nsm7"]
+[ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/powerup_ui.tscn" id="4_ifrg0"]
+[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_l2l8h"]
+[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="6_i3f6t"]
+[ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="7_dq1io"]
+[ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="8_l0a53"]
+[ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_pd0so"]
+[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_fkcq7"]
+[ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="11_w86s2"]
+[ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/slow.tscn" id="12_f62ti"]
+[ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/CBSR_HR.png" id="13_04y1o"]
+
+[sub_resource type="Curve2D" id="Curve2D_u7krg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 8, -128, 0, 0, 0, 0, 70, -103, 0, 0, 0, 0, 108, -60, 0, 0, 0, 0, 134, 2, 0, 0, 0, 0, 89, 84, 0, 0, 0, 0, 65, 112, 0, 0, 0, 0, 0, 135, 0, 0, 0, 0, -88, 98, 0, 0, 0, 0, -126, 45, 0, 0, 0, 0, -129, -9, 0, 0, 0, 0, -115, -66, 0, 0, 0, 0, -94, -92, 0, 0, 0, 0, -50, -127, 0, 0, 0, 0, 8, -129)
+}
+point_count = 14
+
+[node name="Node2D" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_u2v26")
+death_animation_packed = ExtResource("2_r0v11")
+fail_screen_packed = ExtResource("3_7nsm7")
+chairs_radius = 75
+chairs_num = 4
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("4_ifrg0")]
+offset_left = 176.0
+offset_top = -135.0
+offset_right = -240.0
+offset_bottom = -135.0
+
+[node name="CharacterBody2D3" parent="." instance=ExtResource("5_l2l8h")]
+position = Vector2(88, -39)
+
+[node name="ChairManager" type="Node" parent="."]
+script = ExtResource("6_i3f6t")
+
+[node name="Camera2D" parent="." node_paths=PackedStringArray("bg", "player") instance=ExtResource("7_dq1io")]
+position_smoothing_enabled = true
+script = ExtResource("8_l0a53")
+bg = NodePath("../CbsrHr")
+player = NodePath("../CharacterBody2D3")
+
+[node name="PathFollow2D" parent="Camera2D/Right" index="0"]
+position = Vector2(0, -150)
+
+[node name="Area2D" parent="." instance=ExtResource("9_pd0so")]
+monitoring = false
+
+[node name="EnemyPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_u7krg")
+
+[node name="Enemy1" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
+position = Vector2(-115.804, 59.2206)
+rotation = -2.19283
+progress = 534.018
+speed = 20.0
+
+[node name="Enemy2" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
+position = Vector2(-81.8462, 100.587)
+rotation = -2.74358
+progress = 479.7
+speed = 20.0
+
+[node name="Enemy3" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
+position = Vector2(-34.6064, 120.45)
+rotation = -2.74358
+progress = 428.379
+speed = 20.0
+
+[node name="Enemy4" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
+position = Vector2(11.3532, 130.983)
+rotation = 2.8015
+progress = 378.904
+speed = 20.0
+
+[node name="converyor_belt" parent="." instance=ExtResource("11_w86s2")]
+position = Vector2(116, 119)
+
+[node name="CollisionShape2D" parent="converyor_belt/Area2D" index="0"]
+position = Vector2(48, 0)
+
+[node name="slow" parent="." instance=ExtResource("12_f62ti")]
+position = Vector2(0.999996, 106)
+scale = Vector2(0.1, 0.1)
+
+[node name="CbsrHr" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("13_04y1o")
+
+[connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
+
+[editable path="Camera2D"]
+[editable path="converyor_belt"]

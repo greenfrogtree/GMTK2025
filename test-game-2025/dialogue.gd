@@ -4,6 +4,7 @@ var cur_dialogue: String
 var dialogue_counter: int = 0
 @onready var text = $RichTextLabel.text
 @onready var cooldown_timer: Timer = $Timer
+signal dialogue_over
 func set_dialogue(dialogue: Array):
 	dialogues = dialogue
 func _ready() ->void:
@@ -14,19 +15,23 @@ func _process(delta: float) -> void:
 		if dialogues.get(dialogue_counter) != null:
 			cur_dialogue = dialogues.get(dialogue_counter)
 		else:
+			emit_signal("dialogue_over")
 			queue_free()
 		print(cur_dialogue)
 		dialogue_counter += 1
-		
 			
 		$RichTextLabel.text = ""
-		type_dialogue(cur_dialogue, 50)
+		type_dialogue(cur_dialogue, 50, dialogue_counter)
 
-func type_dialogue(message: String,speed: float):
+
+
+
+func type_dialogue(message: String,speed: float, dialogue_num):
 	for char in message:
-		$RichTextLabel.text+= char
-		await get_tree().create_timer(1.0/speed).timeout
-		print(char)
+		if dialogue_counter== dialogue_num:
+			$RichTextLabel.text+= char
+			await get_tree().create_timer(1.0/speed).timeout
+			print(char)
 		
 		
 		

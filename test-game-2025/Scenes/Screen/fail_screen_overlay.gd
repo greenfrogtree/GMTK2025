@@ -10,7 +10,7 @@ func fade_in(node : Control):
 
 
 func _on_play_again_button_pressed() -> void:
-	SignalBus.start.emit()
+	SignalBus.player_lost.emit()
 
 
 func _on_child_entered_tree(node: Node) -> void:
