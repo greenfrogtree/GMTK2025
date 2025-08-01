@@ -23,3 +23,6 @@ z_as_relative = false
 texture = ExtResource("2_7jm7p")
 
 [node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

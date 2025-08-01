@@ -9,7 +9,7 @@ func set_dialogue(dialogue: Array):
 	dialogues = dialogue
 func _ready() ->void:
 	pass
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("advance_dialogue"):
 		
 		if dialogues.get(dialogue_counter) != null:
@@ -27,11 +27,11 @@ func _process(delta: float) -> void:
 
 
 func type_dialogue(message: String,speed: float, dialogue_num):
-	for char in message:
+	for chara in message:
 		if dialogue_counter== dialogue_num:
-			$RichTextLabel.text+= char
+			$RichTextLabel.text+= chara
 			await get_tree().create_timer(1.0/speed).timeout
-			print(char)
+			print(chara)
 		
 		
 		

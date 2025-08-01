@@ -30,10 +30,6 @@ chairs_num = 4
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="Powerup_UI2" parent="UILayer" instance=ExtResource("4_ifrg0")]
-offset_left = 176.0
-offset_top = -135.0
-offset_right = -240.0
-offset_bottom = -135.0
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("5_l2l8h")]
 position = Vector2(88, -39)
