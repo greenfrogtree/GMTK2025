@@ -1,0 +1,19 @@
+extends Node2D
+
+var placed := false
+
+func _ready() -> void:
+	drop()
+	SignalBus.music_started.connect(drop)
+	SignalBus.music_stopped.connect(lift)
+	SignalBus.all_chairs_taken.connect(drop)
+
+func drop():
+	if placed == false:
+		$AnimationPlayer.play("drop")
+		placed = true
+
+func lift():
+	if placed == true:
+		$AnimationPlayer.play("lift")
+		placed = false

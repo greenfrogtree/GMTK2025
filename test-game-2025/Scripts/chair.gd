@@ -37,7 +37,6 @@ func eject()->void:
 	#moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
 	#await get_tree().create_timer(tween_duration).timeout
 	occupant.cur_state = occupant.State.CIRCLE
-
 	set_taken(false)
 	occupant = null
 	hit_box.disabled = false
@@ -96,7 +95,6 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		moveTween = create_tween()
 		moveTween.tween_property(body, "global_position", sitting_point.global_position,tween_duration)
 		#for smooth movement
-		#hit_box.set_deferred("disabled",true)
 		occupant.hit_box.set_deferred("disabled",true)
 		occupant.cur_state = occupant.State.SEATED
 		set_taken(true)

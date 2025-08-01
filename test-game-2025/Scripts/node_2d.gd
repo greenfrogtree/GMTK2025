@@ -19,7 +19,7 @@ func _ready() -> void:
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()
 		new_chair.global_position = Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
-		new_chair.rotation = theta+PI/2
+		#new_chair.rotation = theta+PI/2
 		new_chair.sprite.global_rotation = 0
 		theta += TAU/chairs_num
 		add_child(new_chair)
@@ -73,7 +73,7 @@ func chairs_swap():
 		if chairs != null:
 			chair_tween = create_tween()
 			chair_tween.tween_property(chairs, "global_position", Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
-			chairs.rotation = theta+PI/2
+			#chairs.rotation = theta+PI/2
 			chairs.sprite.global_rotation = 0
 			theta+=TAU/chairs_num
 
