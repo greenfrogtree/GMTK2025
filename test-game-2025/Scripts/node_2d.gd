@@ -5,7 +5,10 @@ extends Node2D
 @export var fail_screen_packed : PackedScene
 @export var chairs_radius: int
 @export var chairs_num: int
+@export var chairs_center: Vector2
 @export var player: CharacterBody2D
+@export var starting_player_location: Vector2
+@export var inner_wall: StaticBody2D
 var music_on = true
 var chair = preload("res://Scenes/Chair.tscn")
 var theta = 0
@@ -18,7 +21,7 @@ func _ready() -> void:
 	SignalBus.player_won.connect(player_won)
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()
-		new_chair.global_position = Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
+		new_chair.global_position = chairs_center +Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
 		#new_chair.rotation = theta+PI/2
 		new_chair.sprite.global_rotation = 0
 		theta += TAU/chairs_num
@@ -42,6 +45,9 @@ func music_stop():
 	if randf() < 0.5:
 		SignalBus.powerup_pickup.emit()
 	SignalBus.emit_signal("music_stopped")
+	inner_wall.get_child(0).disabled = true
+	inner_wall.visible = false
+	
 
 func music_start():
 	var powerups_to_remove = []
@@ -57,6 +63,8 @@ func music_start():
 		if node_removed:
 			Global.cur_level_reference.remove_child(node_removed)
 			node_removed.queue_free()
+	inner_wall.get_child(0).disabled = false
+	inner_wall.visible = true
 
 	SignalBus.emit_signal("music_started")
 
@@ -72,7 +80,7 @@ func chairs_swap():
 	for chairs in Global.chairs:
 		if chairs != null:
 			chair_tween = create_tween()
-			chair_tween.tween_property(chairs, "global_position", Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
+			chair_tween.tween_property(chairs, "global_position", chairs_center+Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
 			#chairs.rotation = theta+PI/2
 			chairs.sprite.global_rotation = 0
 			theta+=TAU/chairs_num

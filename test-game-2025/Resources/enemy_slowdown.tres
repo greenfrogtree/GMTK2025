@@ -8,6 +8,7 @@ script = ExtResource("2_n3g1e")
 powerup_name = "Hard Table"
 powerup_type = 0
 description = "Slows down enemies."
+ui_button = null
 image = ExtResource("1_8038j")
 target = "enemy_speed"
 impact = 0.9

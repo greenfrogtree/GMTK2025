@@ -5,6 +5,7 @@ var friction := 300 #the lower the number the more the ground feels like ice
 var accel = 600
 var input_dir := Vector2.ZERO
 
+@export var enemy_followw:= true
 @export var seated_particles : PackedScene
 @export var hit_box: CollisionShape2D
 @export var dash_effect:= 2.0
