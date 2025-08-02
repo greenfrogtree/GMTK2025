@@ -11,14 +11,13 @@ func _ready() ->void:
 	pass
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("advance_dialogue"):
-		
 		if dialogues.get(dialogue_counter) != null:
 			cur_dialogue = dialogues.get(dialogue_counter)
 		else:
 			emit_signal("dialogue_over")
 			queue_free()
 		dialogue_counter += 1
-			
+		
 		$RichTextLabel.text = ""
 		type_dialogue(cur_dialogue, 50, dialogue_counter)
 
