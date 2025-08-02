@@ -16,5 +16,5 @@ uses = 3
 active_ability = ""
 duration = 0
 duration_type = null
-funny = "HOT HOT HOT"
+funny = ""
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

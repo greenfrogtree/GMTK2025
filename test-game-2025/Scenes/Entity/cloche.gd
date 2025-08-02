@@ -11,11 +11,13 @@ func _ready() -> void:
 	SignalBus.all_chairs_taken.connect(drop)
 
 func drop():
+	global_rotation_degrees = 0
 	if placed == false:
 		$AnimationPlayer.play("drop")
 		placed = true
 
 func lift():
+	global_rotation_degrees = 0
 	if placed == true:
 		$AnimationPlayer.play("lift")
 		placed = false

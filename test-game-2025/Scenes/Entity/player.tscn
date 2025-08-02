@@ -24,7 +24,6 @@ radius = 22.561
 
 [node name="CharacterBody2D" type="CharacterBody2D" node_paths=PackedStringArray("hit_box", "pixel_perfect_viewport_center") groups=["player", "sitter"]]
 y_sort_enabled = true
-position = Vector2(1, 0)
 script = ExtResource("1_kyqiw")
 seated_particles = ExtResource("2_2tr3c")
 hit_box = NodePath("CollisionShape2D")

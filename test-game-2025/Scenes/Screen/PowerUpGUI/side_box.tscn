@@ -1,0 +1,210 @@
+[gd_scene load_steps=9 format=3 uid="uid://choovqpppnnn8"]
+
+[ext_resource type="Script" uid="uid://bsc2rciv77lom" path="res://Scenes/Screen/PowerUpGUI/side_box.gd" id="1_rhoxr"]
+[ext_resource type="Shader" uid="uid://bh5ohug3ql2q5" path="res://Resources/outline.gdshader" id="2_e8dej"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_mngm2"]
+[ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="3_e8dej"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oehap"]
+shader = ExtResource("2_e8dej")
+shader_parameter/color = Color(1, 1, 0.403922, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 1
+shader_parameter/inside = false
+shader_parameter/add_margins = false
+
+[sub_resource type="Animation" id="Animation_tuer4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FreeMovementTextureButton/CenterTexture/TextureButton:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_oehap")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FreeMovementTextureButton/CenterTexture:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FreeMovementTextureButton/CenterTexture:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(60, 25)]
+}
+
+[sub_resource type="Animation" id="Animation_e8dej"]
+resource_name = "appear_right"
+length = 1.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FreeMovementTextureButton/CenterTexture/TextureButton:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.7, 0.9, 1.1, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [null, null, SubResource("ShaderMaterial_oehap"), null, SubResource("ShaderMaterial_oehap"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FreeMovementTextureButton/CenterTexture:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.3, 0.8),
+"transitions": PackedFloat32Array(0.267943, 0.353553, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FreeMovementTextureButton/CenterTexture:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(155, 25), Vector2(60, 25)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("FreeMovementUsesLabel/CenterUsesLabel:scale")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.1, 0.3, 0.8),
+"transitions": PackedFloat32Array(0.267943, 0.353553, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("FreeMovementUsesLabel/CenterUsesLabel:position")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.31),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(159, 0), Vector2(64, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tuer4"]
+_data = {
+&"RESET": SubResource("Animation_tuer4"),
+&"appear_right": SubResource("Animation_e8dej")
+}
+
+[node name="PowerupContainer" type="VBoxContainer" node_paths=PackedStringArray("powerup_button", "uses_label")]
+offset_right = 53.0
+offset_bottom = 69.0
+script = ExtResource("1_rhoxr")
+powerup_button = NodePath("FreeMovementTextureButton/CenterTexture/TextureButton")
+uses_label = NodePath("FreeMovementUsesLabel/CenterUsesLabel/UsesLabel")
+
+[node name="FreeMovementTextureButton" type="Control" parent="."]
+custom_minimum_size = Vector2(20, 40)
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="CenterTexture" type="Control" parent="FreeMovementTextureButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 33.5
+offset_top = 5.0
+offset_right = 33.5
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureButton" type="TextureButton" parent="FreeMovementTextureButton/CenterTexture"]
+material = SubResource("ShaderMaterial_oehap")
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_e8dej")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="FreeMovementUsesLabel" type="Control" parent="."]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+
+[node name="CenterUsesLabel" type="Control" parent="FreeMovementUsesLabel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UsesLabel" type="Label" parent="FreeMovementUsesLabel/CenterUsesLabel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.5
+offset_top = -9.0
+offset_right = 7.5
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_mngm2")
+theme_override_font_sizes/font_size = 16
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_tuer4")
+}
+
+[connection signal="mouse_entered" from="FreeMovementTextureButton/CenterTexture/TextureButton" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="mouse_exited" from="FreeMovementTextureButton/CenterTexture/TextureButton" to="." method="_on_texture_button_mouse_exited"]

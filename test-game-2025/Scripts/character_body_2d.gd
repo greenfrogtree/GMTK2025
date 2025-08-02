@@ -38,6 +38,7 @@ func _process(delta)-> void:
 			
 			if dashing:
 				velocity = dash_direction * speed * dash_effect
+				print("velocity dash", dash_direction, speed, dash_effect)
 				dash_timer -= delta
 				if dash_timer <= 0:
 					dashing = false

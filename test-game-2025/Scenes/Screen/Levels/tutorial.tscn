@@ -1,23 +1,22 @@
-[gd_scene load_steps=16 format=3 uid="uid://dymi8lcmqqba2"]
+[gd_scene load_steps=15 format=3 uid="uid://bqkcpf0k5hsqa"]
 
-[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_w4q1f"]
-[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_jj652"]
-[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_us0k3"]
-[ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/power_up_gui/powerup_ui.tscn" id="4_r40lr"]
-[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_we2v3"]
-[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="6_sgoyx"]
-[ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="7_dnvo6"]
-[ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="8_n0vhn"]
-[ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_mfne0"]
-[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_hd4g0"]
-[ext_resource type="Texture2D" uid="uid://bx8cavn62ry3u" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="11_pvacl"]
-[ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="12_jj652"]
+[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_8ded7"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_aa5r7"]
+[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_7eke4"]
+[ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="4_o0iwp"]
+[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_37q4h"]
+[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="6_trjs0"]
+[ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="7_er6i3"]
+[ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="8_tqf0l"]
+[ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_tdlrk"]
+[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_n5707"]
+[ext_resource type="Texture2D" uid="uid://bx8cavn62ry3u" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="11_7h1xl"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
-agent_radius = 20.0
+agent_radius = 5.0
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -26,16 +25,16 @@ _data = {
 point_count = 23
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
-radius = 162.0
+radius = 165.0
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "inner_wall", "timer")]
 process_mode = 1
 y_sort_enabled = true
-script = ExtResource("1_w4q1f")
-death_animation_packed = ExtResource("2_jj652")
-fail_screen_packed = ExtResource("3_us0k3")
+script = ExtResource("1_8ded7")
+death_animation_packed = ExtResource("2_aa5r7")
+fail_screen_packed = ExtResource("3_7eke4")
 chairs_radius = 50
-chairs_num = 5
+chairs_num = 4
 chairs_to_wall = 100
 chairs_center = Vector2(0, 14)
 player = NodePath("CharacterBody2D3")
@@ -46,32 +45,26 @@ timer = NodePath("Timer")
 navigation_polygon = SubResource("NavigationPolygon_34kux")
 navigation_layers = 3
 
-[node name="wall" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(25, -102)
-
-[node name="wall3" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(1, 104)
-
 [node name="UILayer" type="CanvasLayer" parent="."]
 
-[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("4_r40lr")]
+[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("4_o0iwp")]
 
-[node name="CharacterBody2D3" parent="." instance=ExtResource("5_we2v3")]
+[node name="CharacterBody2D3" parent="." instance=ExtResource("5_37q4h")]
 position = Vector2(160, -85)
 
 [node name="ChairManager" type="Node" parent="."]
-script = ExtResource("6_sgoyx")
+script = ExtResource("6_trjs0")
 
-[node name="Camera2D" parent="." node_paths=PackedStringArray("bg", "player") instance=ExtResource("7_dnvo6")]
+[node name="Camera2D" parent="." node_paths=PackedStringArray("bg", "player") instance=ExtResource("7_er6i3")]
 position_smoothing_enabled = true
-script = ExtResource("8_n0vhn")
+script = ExtResource("8_tqf0l")
 bg = NodePath("../CbsrHr")
 player = NodePath("../CharacterBody2D3")
 
 [node name="PathFollow2D" parent="Camera2D/Right" index="0"]
 position = Vector2(0, -150)
 
-[node name="Area2D" parent="." instance=ExtResource("9_mfne0")]
+[node name="Area2D" parent="." instance=ExtResource("9_tdlrk")]
 visible = false
 position = Vector2(1, 50)
 monitoring = false
@@ -80,43 +73,36 @@ monitoring = false
 position = Vector2(1, 46)
 curve = SubResource("Curve2D_u7krg")
 
-[node name="Enemy1" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+[node name="Enemy1" parent="EnemyPath" instance=ExtResource("10_n5707")]
 position = Vector2(-127.066, 97.0729)
 progress = 728.27
 rotates = false
 speed = 60.0
 chair_rush_speed = 30.0
 
-[node name="Enemy2" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+[node name="Enemy2" parent="EnemyPath" instance=ExtResource("10_n5707")]
 position = Vector2(98.5459, 122.765)
 progress = 479.7
 rotates = false
 speed = 60.0
 chair_rush_speed = 30.0
 
-[node name="Enemy3" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+[node name="Enemy3" parent="EnemyPath" instance=ExtResource("10_n5707")]
 position = Vector2(-2, -215)
 rotates = false
 speed = 60.0
 chair_rush_speed = 30.0
 
-[node name="Enemy4" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+[node name="Enemy4" parent="EnemyPath" instance=ExtResource("10_n5707")]
 position = Vector2(177.396, -86.8671)
 progress = 236.72
 rotates = false
 speed = 60.0
 chair_rush_speed = 30.0
 
-[node name="Enemy5" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
-position = Vector2(-181.976, -64.0984)
-progress = 902.975
-rotates = false
-speed = 60.0
-chair_rush_speed = 30.0
-
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
-texture = ExtResource("11_pvacl")
+texture = ExtResource("11_7h1xl")
 
 [node name="WallInner" type="StaticBody2D" parent="."]
 z_index = -1

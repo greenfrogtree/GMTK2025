@@ -134,7 +134,6 @@ _data = {
 }
 
 [node name="Cloche" type="Node2D"]
-visible = false
 y_sort_enabled = true
 script = ExtResource("1_24yor")
 

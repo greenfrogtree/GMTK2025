@@ -10,7 +10,7 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://df8mlk2ukfl47"),#plate.tres
 	preload("uid://b1015ukwf0oou"),#freeze.tres
 	preload("uid://cdwl83s81bxm0"), #chair_sit_areas.tres
-	preload("uid://nvcdn43g5hhu"), #enemy_slowdown.tres
+	preload("uid://bvp4xb2g2dbuu"), #enemy_slowdown.tres
 	preload("uid://bea5qeg61q3c8"), #punch.tres
 	preload("uid://g2d1dduv8hjs"), #fling.tres
 	preload("uid://d1xg3ay5fa2wf") #pick_up.tres
