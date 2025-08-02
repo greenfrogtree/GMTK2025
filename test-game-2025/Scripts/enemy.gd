@@ -93,9 +93,9 @@ func _handle_chair_seeking(_delta: float):
 		_find_nearest_available_chair()
 	if nearest_chair_target != null:
 	#	var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
-		var direction_to_chair = (navigation_agent_2d.get_next_path_position() - enemy_character_body.global_position).normalized()
+		var direction_to_chair = (navigation_agent_2d.get_next_path_position().normalized() - enemy_character_body.global_position).normalized()
 		enemy_character_body.velocity = direction_to_chair * chair_rush_speed + knockback
-	#	print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
+		#print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
 		enemy_character_body.move_and_slide()
 		
 		if enemy_character_body.velocity.length_squared() > 0:

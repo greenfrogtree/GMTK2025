@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://dw4tmk2a0fm8f"]
 
 [ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://Scripts/chair.gd" id="1_kh1t1"]
-[ext_resource type="Texture2D" uid="uid://dsw73u1f7pe1" path="res://Assets/Props/UpscaledPlate.png" id="2_8mf1i"]
 [ext_resource type="PackedScene" uid="uid://b16ff2uy8pli2" path="res://Scenes/Entity/cloche.tscn" id="2_gbj34"]
+[ext_resource type="Texture2D" uid="uid://c7m0vis7fwvl8" path="res://Assets/Props/Plate_green_48.png" id="3_gbj34"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8mf1i"]
 
@@ -27,7 +27,7 @@ z_index = 1
 z_as_relative = true
 
 [node name="Icon" type="Sprite2D" parent="."]
-texture = ExtResource("2_8mf1i")
+texture = ExtResource("3_gbj34")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 

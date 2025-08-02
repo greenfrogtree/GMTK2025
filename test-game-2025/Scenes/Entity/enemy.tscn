@@ -25,6 +25,7 @@ squash_frequency = 0.2
 possible_sprites = Array[Texture2D]([ExtResource("2_083xf"), ExtResource("3_td8e2"), ExtResource("4_tjvji"), ExtResource("5_b1f0i"), ExtResource("6_p74e1"), ExtResource("7_lr2hk"), ExtResource("8_ibj7m"), ExtResource("9_3g43h"), ExtResource("10_lrgl7")])
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+radius = 30.0
 debug_enabled = true
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]

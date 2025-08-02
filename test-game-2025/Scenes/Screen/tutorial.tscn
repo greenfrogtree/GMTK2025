@@ -25,7 +25,7 @@ _data = {
 point_count = 23
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
-radius = 162.0
+radius = 165.0
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "inner_wall", "timer")]
 process_mode = 1
@@ -77,20 +77,28 @@ curve = SubResource("Curve2D_u7krg")
 position = Vector2(-127.066, 97.0729)
 progress = 728.27
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
 position = Vector2(98.5459, 122.765)
 progress = 479.7
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
 position = Vector2(-2, -215)
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
 position = Vector2(177.396, -86.8671)
 progress = 236.72
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
