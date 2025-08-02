@@ -131,7 +131,7 @@ func am_i_going_to_die():
 	if cur_state == State.CIRCLE:
 		SignalBus.get_eaten.emit(self)
 		hit_box.disabled = true
-		await get_tree().create_timer(2).timeout
+		await get_tree().create_timer(1).timeout
 		SignalBus.fail.emit()
 		hit_box.disabled = false
 	#if the player is dying from going out of the Area,
