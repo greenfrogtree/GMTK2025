@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dbab4ks6ftxox"]
+[gd_scene load_steps=25 format=3 uid="uid://dbab4ks6ftxox"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_vgbv7"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_2jhen"]
@@ -11,7 +11,16 @@
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="9_1mvrf"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="10_xyc0b"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="11_m0ipc"]
-[ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="12_wtkki"]
+[ext_resource type="Texture2D" uid="uid://bs57dsokqvnai" path="res://Assets/Backgrounds/Izakaya-export.png" id="12_vimhw"]
+[ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="13_xfk1p"]
+[ext_resource type="Texture2D" uid="uid://cy5l32qcb2h51" path="res://Assets/Sushi/ika sushi character-export.png" id="14_714is"]
+[ext_resource type="Texture2D" uid="uid://cbu5sw6u8tfa3" path="res://Assets/Sushi/californina sushi roll character-export.png" id="15_cy1cb"]
+[ext_resource type="Texture2D" uid="uid://dknkwmktn1peu" path="res://Assets/Sushi/Salmon roe gunkan-export.png" id="16_epv2b"]
+[ext_resource type="Texture2D" uid="uid://cpnfruwcptr65" path="res://Assets/Sushi/Shrimp-export.png" id="17_5rlhq"]
+[ext_resource type="Texture2D" uid="uid://btbp7nkp2gk73" path="res://Assets/Sushi/Tamago-export.png" id="18_5rlhq"]
+[ext_resource type="Texture2D" uid="uid://6cnwlscyqt87" path="res://Assets/Sushi/Temaki-export.png" id="19_w7lbq"]
+[ext_resource type="Texture2D" uid="uid://c0mikpaggfbic" path="res://Assets/Sushi/Narezushi-export.png" id="20_qv1tj"]
+[ext_resource type="Texture2D" uid="uid://ywu3qrfppne" path="res://Assets/Sushi/Inari-export.png" id="21_amtil"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -21,7 +30,7 @@ agent_radius = 20.0
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -77, 135, 0, 0, 0, 0, -107, 113, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
+"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -77, 135, 0, 0, 0, 0, -107, 113, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -180, 0, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
 }
 point_count = 23
 
@@ -37,12 +46,13 @@ fail_screen_packed = ExtResource("3_ntnmb")
 chairs_radius = 50
 chairs_num = 6
 chairs_to_wall = 100
-chairs_center = Vector2(0, 14)
+chairs_center = Vector2(17, 10)
 player = NodePath("CharacterBody2D3")
 inner_wall = NodePath("WallInner")
 timer = NodePath("Timer")
 
 [node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
+position = Vector2(23, 0)
 navigation_polygon = SubResource("NavigationPolygon_34kux")
 navigation_layers = 3
 
@@ -92,7 +102,7 @@ position = Vector2(1, 50)
 monitoring = false
 
 [node name="EnemyPath" type="Path2D" parent="."]
-position = Vector2(1, 46)
+position = Vector2(24, 43)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("11_m0ipc")]
@@ -110,7 +120,7 @@ speed = 115.0
 chair_rush_speed = 57.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_m0ipc")]
-position = Vector2(-143.061, -136.109)
+position = Vector2(-143.407, -135.673)
 progress = 981.763
 rotates = false
 speed = 115.0
@@ -139,23 +149,75 @@ chair_rush_speed = 57.0
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
-texture = ExtResource("12_wtkki")
+texture = ExtResource("12_vimhw")
 
 [node name="WallInner" type="StaticBody2D" parent="."]
 z_index = -1
-position = Vector2(0, 14)
+position = Vector2(17, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallInner"]
 position = Vector2(6, 0)
 shape = SubResource("CircleShape2D_34kux")
 
 [node name="WallOuter" type="StaticBody2D" parent="."]
-position = Vector2(0, 60)
+position = Vector2(17, 56)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WallOuter"]
 polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114, 207, -12, 179, 59, 147, 99, 91, 137, 34, 153, -41, 149, -91, 131, -135, 98, -160, 70, -195, -4, -195, -81, -166, -159, -113, -210, -60, -241, -2, -251, -23, -304, -246, -173, -232, 110, -105, 203, 142, 209, 312, -114, 14, -294)
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="."]
+position = Vector2(284, -131)
+texture = ExtResource("13_xfk1p")
+
+[node name="IkaSushiCharacter-export" type="Sprite2D" parent="."]
+position = Vector2(315, -91)
+texture = ExtResource("14_714is")
+
+[node name="CaliforninaSushiRollCharacter-export" type="Sprite2D" parent="."]
+position = Vector2(260, -98)
+texture = ExtResource("15_cy1cb")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="."]
+position = Vector2(291, 50)
+texture = ExtResource("13_xfk1p")
+
+[node name="CaliforninaSushiRollCharacter-export2" type="Sprite2D" parent="."]
+position = Vector2(284, 113)
+texture = ExtResource("15_cy1cb")
+
+[node name="SalmonRoeGunkan-export" type="Sprite2D" parent="."]
+position = Vector2(261, 97)
+texture = ExtResource("16_epv2b")
+
+[node name="Shrimp-export" type="Sprite2D" parent="."]
+position = Vector2(297, 81)
+texture = ExtResource("17_5rlhq")
+
+[node name="Tamago-export" type="Sprite2D" parent="."]
+position = Vector2(-231, 78)
+texture = ExtResource("18_5rlhq")
+
+[node name="Temaki-export" type="Sprite2D" parent="."]
+position = Vector2(-266, 98)
+texture = ExtResource("19_w7lbq")
+
+[node name="Temaki-export2" type="Sprite2D" parent="."]
+position = Vector2(-264, 62)
+texture = ExtResource("19_w7lbq")
+
+[node name="Narezushi-export" type="Sprite2D" parent="."]
+position = Vector2(-237, -95)
+texture = ExtResource("20_qv1tj")
+
+[node name="Inari-export" type="Sprite2D" parent="."]
+position = Vector2(-283, -114)
+texture = ExtResource("21_amtil")
+
+[node name="SalmonRoeGunkan-export2" type="Sprite2D" parent="."]
+position = Vector2(-240, -136)
+texture = ExtResource("16_epv2b")
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_mfne0"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_hd4g0"]
 [ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="12_jj652"]
+[ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="13_gbm5o"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -25,9 +26,6 @@ _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 125, -175, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -76, 131, 0, 0, 0, 0, -104, 114, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
 }
 point_count = 23
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kro7f"]
-load_path = "res://.godot/imported/CBSR_HR-export-export.png-dc8549d32685f5194f59a0c1eef16a13.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
 radius = 162.0
@@ -48,6 +46,7 @@ timer = NodePath("Timer")
 music = ExtResource("4_gbm5o")
 
 [node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
+visible = false
 navigation_polygon = SubResource("NavigationPolygon_34kux")
 navigation_layers = 3
 
@@ -122,7 +121,7 @@ debug = true
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
-texture = SubResource("CompressedTexture2D_kro7f")
+texture = ExtResource("13_gbm5o")
 
 [node name="WallInner" type="StaticBody2D" parent="."]
 z_index = -1
