@@ -12,6 +12,7 @@ func _ready() -> void:
 		print("didn't get powerup")
 
 func countdown():
+	print("countdown")
 	powerup.uses_left -= 1
 	if powerup.uses_left <= 0:
 		Global.player_powerups.erase(powerup)

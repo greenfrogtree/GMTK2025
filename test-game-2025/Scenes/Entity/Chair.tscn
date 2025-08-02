@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://Scripts/chair.gd" id="1_kh1t1"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_np02i"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8mf1i"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_v1qkf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gbj34"]
 size = Vector2(32.5, 32.5)
@@ -25,7 +25,7 @@ texture = ExtResource("2_np02i")
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-shape = SubResource("RectangleShape2D_8mf1i")
+shape = SubResource("CircleShape2D_v1qkf")
 
 [node name="SitRange" type="Area2D" parent="."]
 

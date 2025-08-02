@@ -1,0 +1,142 @@
+[gd_scene load_steps=16 format=3 uid="uid://dymi8lcmqqba2"]
+
+[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_w4q1f"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_jj652"]
+[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_us0k3"]
+[ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="4_r40lr"]
+[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_we2v3"]
+[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="6_sgoyx"]
+[ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="7_dnvo6"]
+[ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="8_n0vhn"]
+[ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_mfne0"]
+[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_hd4g0"]
+[ext_resource type="Texture2D" uid="uid://bx8cavn62ry3u" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="11_pvacl"]
+[ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="12_jj652"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
+vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
+cell_size = 5.0
+agent_radius = 20.0
+
+[sub_resource type="Curve2D" id="Curve2D_u7krg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -83, 136, 0, 0, 0, 0, -112, 120, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
+}
+point_count = 23
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
+radius = 162.0
+
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "inner_wall", "timer")]
+process_mode = 1
+y_sort_enabled = true
+script = ExtResource("1_w4q1f")
+death_animation_packed = ExtResource("2_jj652")
+fail_screen_packed = ExtResource("3_us0k3")
+chairs_radius = 50
+chairs_num = 5
+chairs_to_wall = 100
+chairs_center = Vector2(0, 14)
+player = NodePath("CharacterBody2D3")
+inner_wall = NodePath("WallInner")
+timer = NodePath("Timer")
+
+[node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_34kux")
+navigation_layers = 3
+
+[node name="wall" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
+position = Vector2(25, -102)
+
+[node name="wall3" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
+position = Vector2(1, 104)
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("4_r40lr")]
+
+[node name="CharacterBody2D3" parent="." instance=ExtResource("5_we2v3")]
+position = Vector2(160, -85)
+
+[node name="ChairManager" type="Node" parent="."]
+script = ExtResource("6_sgoyx")
+
+[node name="Camera2D" parent="." node_paths=PackedStringArray("bg", "player") instance=ExtResource("7_dnvo6")]
+position_smoothing_enabled = true
+script = ExtResource("8_n0vhn")
+bg = NodePath("../CbsrHr")
+player = NodePath("../CharacterBody2D3")
+
+[node name="PathFollow2D" parent="Camera2D/Right" index="0"]
+position = Vector2(0, -150)
+
+[node name="Area2D" parent="." instance=ExtResource("9_mfne0")]
+visible = false
+position = Vector2(1, 50)
+monitoring = false
+
+[node name="EnemyPath" type="Path2D" parent="."]
+position = Vector2(1, 46)
+curve = SubResource("Curve2D_u7krg")
+
+[node name="Enemy1" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+position = Vector2(-127.066, 97.0729)
+progress = 728.27
+rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
+
+[node name="Enemy2" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+position = Vector2(98.5459, 122.765)
+progress = 479.7
+rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
+
+[node name="Enemy3" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+position = Vector2(-2, -215)
+rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
+
+[node name="Enemy4" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+position = Vector2(177.396, -86.8671)
+progress = 236.72
+rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
+
+[node name="Enemy5" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
+position = Vector2(-181.976, -64.0984)
+progress = 902.975
+rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
+debug = true
+
+[node name="CbsrHr" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("11_pvacl")
+
+[node name="WallInner" type="StaticBody2D" parent="."]
+z_index = -1
+position = Vector2(0, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallInner"]
+position = Vector2(6, 0)
+shape = SubResource("CircleShape2D_34kux")
+
+[node name="WallOuter" type="StaticBody2D" parent="."]
+position = Vector2(0, 60)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WallOuter"]
+polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114, 207, -12, 179, 59, 147, 99, 91, 137, 34, 153, -41, 149, -91, 131, -135, 98, -160, 70, -195, -4, -195, -81, -166, -159, -113, -210, -60, -241, -2, -251, -23, -304, -246, -173, -232, 110, -105, 203, 142, 209, 312, -114, 14, -294)
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="Camera2D"]

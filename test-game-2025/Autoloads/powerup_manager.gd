@@ -1,7 +1,7 @@
 extends Node
 
 var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_button_menu.tscn")
-
+var particles_pickup_packed: PackedScene = preload("uid://gqt436jh8m8l")
 
 @export var _all_powerups: Array[powerupres] =[
 	preload("uid://cjnw8fwkmymsl"),#passive_speed.tres
@@ -10,7 +10,7 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://df8mlk2ukfl47"),#plate.tres
 	preload("uid://b1015ukwf0oou"),#freeze.tres
 	preload("uid://cdwl83s81bxm0"), #chair_sit_areas.tres
-	preload("uid://nvcdn43g5hhu"), #enemy_slowdown.tres
+	preload("uid://bvp4xb2g2dbuu"), #enemy_slowdown.tres
 	preload("uid://bea5qeg61q3c8"), #punch.tres
 	preload("uid://g2d1dduv8hjs"), #fling.tres
 	preload("uid://d1xg3ay5fa2wf") #pick_up.tres
@@ -72,13 +72,10 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	elif ability_type == chosen_powerup_dict.PowerUpType.SPAWN:
 		non_passive_add(chosen_powerup_dict)
 		
+	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
-	if uses == 1 and powerup.powerup_type == powerup.PowerUpType.ACTION: 
-		var player = get_tree().root.get_node("/root/LevelHandler/Node2D/CharacterBody2D3")
-		if powerup.powerup_name == "Dash": player.dash_charges += 1
-		if powerup.powerup_name == "Fisticuffs": player.punch_charge += 1
 	if uses == 0: uses = powerup.uses
 	if powerup in Global.player_powerups:
 		powerup.uses_left += uses
@@ -120,7 +117,12 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 1)
+		var particles = particles_pickup_packed.instantiate()
+		await get_tree().create_timer(0.1).timeout
+		particles.one_shot = true
+		body.pixel_perfect_viewport_center.add_child(particles)
+		particles.finished.connect(func star_particles(): particles.queue_free())
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
-		Global.cur_level_reference.remove_child(pickup_remove)
+		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
 		pickup_remove.queue_free()

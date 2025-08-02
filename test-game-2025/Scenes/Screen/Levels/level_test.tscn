@@ -1,0 +1,47 @@
+[gd_scene load_steps=11 format=3 uid="uid://b2cpdbdyhjtim"]
+
+[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
+[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_sm8sn"]
+[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="4_ca3il"]
+[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="4_kal3t"]
+[ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="6_3wdqi"]
+[ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="7_3wdqi"]
+[ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
+[ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="12_kbanu"]
+
+[sub_resource type="Curve2D" id="Curve2D_u7krg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 8, -128, 0, 0, 0, 0, 70, -103, 0, 0, 0, 0, 108, -60, 0, 0, 0, 0, 134, 2, 0, 0, 0, 0, 89, 84, 0, 0, 0, 0, 65, 112, 0, 0, 0, 0, 0, 135, 0, 0, 0, 0, -88, 98, 0, 0, 0, 0, -126, 45, 0, 0, 0, 0, -129, -9, 0, 0, 0, 0, -115, -66, 0, 0, 0, 0, -94, -92, 0, 0, 0, 0, -50, -127, 0, 0, 0, 0, 8, -129)
+}
+point_count = 14
+
+[node name="Node2D" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_ca3il")
+death_animation_packed = ExtResource("2_x3bmf")
+fail_screen_packed = ExtResource("3_sm8sn")
+chairs_radius = 75
+chairs_num = 8
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("12_kbanu")]
+
+[node name="CharacterBody2D3" parent="." instance=ExtResource("4_ca3il")]
+y_sort_enabled = false
+position = Vector2(88, -39)
+
+[node name="ChairManager" type="Node" parent="."]
+script = ExtResource("4_kal3t")
+
+[node name="Camera2D" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_3wdqi")]
+position_smoothing_enabled = true
+script = ExtResource("7_3wdqi")
+player = NodePath("../CharacterBody2D3")
+
+[node name="Area2D" parent="." instance=ExtResource("7_x3bmf")]
+monitoring = false
+
+[node name="EnemyPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_u7krg")

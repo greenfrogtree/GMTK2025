@@ -16,5 +16,5 @@ uses = 0
 active_ability = ""
 duration = 0
 duration_type = null
-funny = "They won't notice if you don't get eaten"
+funny = ""
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

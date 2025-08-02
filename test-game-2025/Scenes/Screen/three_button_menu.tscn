@@ -3,14 +3,12 @@
 [ext_resource type="Script" uid="uid://5yol1jc3b2l1" path="res://Scripts/three_button_menu.gd" id="1_8mtn4"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_cxony"]
 [ext_resource type="Script" uid="uid://nrkvfqoujqjd" path="res://Scripts/powerup_button.gd" id="2_hcrnh"]
+[ext_resource type="Texture2D" uid="uid://dv42bw3ye7ah8" path="res://Assets/Card_red_text.png" id="2_xwl8j"]
 
 [sub_resource type="Gradient" id="Gradient_xwl8j"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_fm4ga"]
 gradient = SubResource("Gradient_xwl8j")
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_rb6ox"]
-size = Vector2(130, 200)
 
 [sub_resource type="Gradient" id="Gradient_fm4ga"]
 offsets = PackedFloat32Array(0, 0.00649351)
@@ -66,7 +64,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button1"]
-self_modulate = Color(0.694118, 0, 0.67451, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.031
@@ -79,7 +76,7 @@ offset_right = -3.133
 offset_bottom = -29.681
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = SubResource("PlaceholderTexture2D_rb6ox")
+texture_normal = ExtResource("2_xwl8j")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_hcrnh")
@@ -108,9 +105,9 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -9.128
-offset_top = 12.12
-offset_right = 5.904
+offset_left = 6.872
+offset_top = 8.12
+offset_right = 14.904
 offset_bottom = -9.2
 grow_horizontal = 2
 grow_vertical = 2
@@ -280,10 +277,10 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 7.0
-offset_top = -23.0
-offset_right = -7.0
-offset_bottom = -4.0
+offset_left = 13.0
+offset_top = -29.0
+offset_right = -1.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 5

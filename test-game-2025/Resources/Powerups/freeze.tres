@@ -15,5 +15,5 @@ impact = 0.0
 uses = 2
 active_ability = "freeze"
 duration = 3
-duration_type = 0
-funny = "Okay this is so boring"
+duration_type = null
+funny = ""

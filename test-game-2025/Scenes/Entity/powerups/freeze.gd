@@ -22,5 +22,5 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 		occupant.chair_rush_speed /= slow_speed_mult
 
 
-func _on_area_2d_area_entered(area: Area2D) -> void:
+func _on_area_2d_area_entered(_area: Area2D) -> void:
 	pass # Replace with function body.

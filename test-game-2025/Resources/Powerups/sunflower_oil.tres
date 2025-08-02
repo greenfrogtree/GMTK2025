@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=4 format=3 uid="uid://df8mlk2ukfl47"]
+
+[ext_resource type="Texture2D" uid="uid://cnqfuyaj8gykb" path="res://Assets/Props/sunflower oil power up.png" id="1_wu8d6"]
+[ext_resource type="Texture2D" uid="uid://crimbkqgscqgh" path="res://Assets/Props/Oil_puddle.png" id="2_1uer6"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_wu8d6"]
+
+[resource]
+script = ExtResource("2_wu8d6")
+powerup_name = "Sunflower oil"
+powerup_type = 2
+description = "Speed zone. Lasts 3 rounds."
+card_preview = ExtResource("1_wu8d6")
+image = ExtResource("2_1uer6")
+target = ""
+impact = 2.5
+uses = 3
+active_ability = "fast"
+duration = 3
+duration_type = null
+funny = ""
+metadata/_custom_type_script = "uid://bfhlu3fib582e"

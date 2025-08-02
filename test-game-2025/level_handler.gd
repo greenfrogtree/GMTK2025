@@ -2,22 +2,23 @@ extends Node2D
 @export var level_array: Dictionary[String, PackedScene]
 @export var dialogue_base: PackedScene
 var cur_level
-
+var cur_level_name
 func _ready() -> void:
 	sequence1()
-
+	SignalBus.player_lost.connect(restart_level)
 func switch_to_level(new_level) -> void:
 	if cur_level: cur_level.queue_free()
 	var level = new_level.instantiate()
 	cur_level = level
+	cur_level_name = level_array.find_key(new_level)
 	add_child(level)
 	
 func dialogue(list: Array[String]):
 	print("list")
-	var dialogue = dialogue_base.instantiate()
-	dialogue.set_dialogue(list)
-	cur_level.ui_layer.add_child(dialogue)
-	dialogue.dialogue_over.connect(dialogue_over)
+	var _dialogue = dialogue_base.instantiate()
+	_dialogue.set_dialogue(list)
+	cur_level.ui_layer.add_child(_dialogue)
+	_dialogue.dialogue_over.connect(dialogue_over)
 	get_tree().set_deferred("paused", true)
 	await dialogue_over()
 	
@@ -31,4 +32,7 @@ func sequence1():
 				"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle",
 				"If there are no chairs left and you're not in one, you're a goner"] )
 	await SignalBus.powerup_selected
+	switch_to_level(level_array['level1'])
 	
+func restart_level():
+	switch_to_level(level_array[cur_level_name])

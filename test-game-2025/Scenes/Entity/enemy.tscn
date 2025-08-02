@@ -17,17 +17,20 @@ radius = 43.192
 [sub_resource type="CircleShape2D" id="CircleShape2D_083xf"]
 radius = 16.006
 
-[node name="Enemy" type="PathFollow2D" node_paths=PackedStringArray("sprite")]
+[node name="Enemy" type="PathFollow2D" node_paths=PackedStringArray("navigation_agent_2d", "sprite")]
 script = ExtResource("1_4gyqm")
 chair_rush_speed = 50.0
+navigation_agent_2d = NodePath("CharacterBody2D/NavigationAgent2D")
 sprite = NodePath("CharacterBody2D/Sprite2D")
 squash_frequency = 0.2
 possible_sprites = Array[Texture2D]([ExtResource("2_083xf"), ExtResource("3_td8e2"), ExtResource("4_tjvji"), ExtResource("5_b1f0i"), ExtResource("6_p74e1"), ExtResource("7_lr2hk"), ExtResource("8_ibj7m"), ExtResource("9_3g43h"), ExtResource("10_lrgl7")])
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
-debug_enabled = true
-
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="CharacterBody2D"]
+path_desired_distance = 4.0
+radius = 30.0
+debug_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
 

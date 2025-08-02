@@ -17,7 +17,6 @@ func _process(_delta: float) -> void:
 		else:
 			emit_signal("dialogue_over")
 			queue_free()
-		print(cur_dialogue)
 		dialogue_counter += 1
 			
 		$RichTextLabel.text = ""
@@ -30,8 +29,4 @@ func type_dialogue(message: String,speed: float, dialogue_num):
 	for chara in message:
 		if dialogue_counter== dialogue_num:
 			$RichTextLabel.text+= chara
-			await get_tree().create_timer(1.0/speed).timeout
-			print(chara)
-		
-		
-		
+			await get_tree().create_timer(1.0/speed).timeout		
