@@ -5,6 +5,10 @@ extends TextureButton
 @onready var type_rect = $TextureRect
 @onready var type_label = $TextureRect/Label
 @onready var funny = $Label
+@onready var passive_texture = load("res://Assets/Card_red_text.png")
+@onready var action_texture = load("res://Assets/Card_green_text.png")
+@onready var spawn_texture = load("res://Assets/Card_blue_text.png")
+
 
 var _powerup_info: Resource
 
@@ -18,17 +22,11 @@ func set_details(info: Resource):
 	item_name.text = _powerup_info.powerup_name
 	match _powerup_info.powerup_type:
 		_powerup_info.PowerUpType.PASSIVE:
-			type_rect.self_modulate = Color(1.0, 0.78, 0.00)
-			type_label.self_modulate = Color(0.51, 0.44, 0.0)
-			type_label.text = "Passive"
+			texture_normal = passive_texture
 		_powerup_info.PowerUpType.ACTION:
-			type_rect.self_modulate = Color(0.39, 0.78, 1.0)
-			type_label.self_modulate = Color(0.09, 0.29, 0.58)
-			type_label.text = "Action"
+			texture_normal = action_texture
 		_powerup_info.PowerUpType.SPAWN:
-			type_rect.self_modulate = Color(0.21, 0.85, 0.2)
-			type_label.self_modulate = Color(0.0, 0.43, 0.0)
-			type_label.text = "Spawn"
+			texture_normal = spawn_texture
 	funny.text = '"' + _powerup_info.funny + '"'
 
 func _on_button_pressed():
