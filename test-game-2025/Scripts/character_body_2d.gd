@@ -78,6 +78,22 @@ func _process(delta)-> void:
 						powerup.uses_left -= 1
 				SignalBus.bar_powerup_added.emit()
 			
+			if Input.is_action_just_pressed("teleport"):
+				var powerup_ref
+				for powerup in Global.player_powerups:
+					if powerup.powerup_name == "Pick-up":
+						powerup_ref = powerup
+				if powerup_ref:
+					powerup_ref.uses_left -= 1
+					SignalBus.bar_powerup_added.emit()
+					if moveTween and moveTween.is_valid():
+						moveTween.kill()
+					moveTween = create_tween()
+					set_collision_layer_value(1, false)
+					moveTween.tween_property(self, "global_position", Global.cur_level_reference.get_global_mouse_position(), 2.5)
+					await moveTween.finished
+					set_collision_layer_value(1, true)
+			
 			if Input.is_action_just_pressed("click") and punch_charge > 0 and not punch_queued:
 				punch_queued = true
 				punch_charge -= 1

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://d1xg3ay5fa2wf"]
+
+[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Characters/Chief.png" id="1_4i3sj"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_m864h"]
+
+[resource]
+script = ExtResource("2_m864h")
+powerup_name = "Pick-up"
+powerup_type = 1
+description = "Chef picks you up and puts you down at mouse location. The pickup takes 2.5 seconds."
+card_preview = ExtResource("1_4i3sj")
+image = ExtResource("1_4i3sj")
+target = "teleport"
+impact = 0.0
+uses = 3
+active_ability = ""
+duration = 0
+duration_type = null

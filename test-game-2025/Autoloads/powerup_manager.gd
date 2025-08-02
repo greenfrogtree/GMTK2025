@@ -12,7 +12,8 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://cdwl83s81bxm0"), #chair_sit_areas.tres
 	preload("uid://nvcdn43g5hhu"), #enemy_slowdown.tres
 	preload("uid://bea5qeg61q3c8"), #punch.tres
-	preload("uid://g2d1dduv8hjs") #fling.tres
+	preload("uid://g2d1dduv8hjs"), #fling.tres
+	preload("uid://d1xg3ay5fa2wf") #pick_up.tres
 ]
 
 var _current_menu_instance: Control = null
@@ -89,7 +90,7 @@ func non_passive_add(powerup, uses = 0):
 
 func create_pickup():
 	var powerup = _all_powerups.pick_random()
-	while powerup.powerup_type == powerup.PowerUpType.PASSIVE or not powerup.powerup_name == "Flingin' Chopstick":
+	while powerup.powerup_type == powerup.PowerUpType.PASSIVE:
 		powerup = _all_powerups.pick_random()
 	print("gen")
 	var pickup = TextureRect.new()
