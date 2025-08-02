@@ -49,38 +49,8 @@ navigation_layers = 3
 [node name="wall" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
 position = Vector2(25, -102)
 
-[node name="wall2" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(117, 0)
-
 [node name="wall3" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
 position = Vector2(1, 104)
-
-[node name="wall4" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(-99, -13)
-
-[node name="wall5" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(55, -78)
-
-[node name="wall6" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(147, 24)
-
-[node name="wall7" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(31, 128)
-
-[node name="wall8" parent="Place your obstacles under here" instance=ExtResource("12_jj652")]
-position = Vector2(-69, 11)
-
-[node name="wall" parent="Place your obstacles under here/wall8" instance=ExtResource("12_jj652")]
-position = Vector2(63, -147)
-
-[node name="wall2" parent="Place your obstacles under here/wall8" instance=ExtResource("12_jj652")]
-position = Vector2(155, -45)
-
-[node name="wall3" parent="Place your obstacles under here/wall8" instance=ExtResource("12_jj652")]
-position = Vector2(39, 59)
-
-[node name="wall4" parent="Place your obstacles under here/wall8" instance=ExtResource("12_jj652")]
-position = Vector2(-61, -58)
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
@@ -114,25 +84,35 @@ curve = SubResource("Curve2D_u7krg")
 position = Vector2(-127.066, 97.0729)
 progress = 728.27
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
 position = Vector2(98.5459, 122.765)
 progress = 479.7
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
 position = Vector2(-2, -215)
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
 position = Vector2(177.396, -86.8671)
 progress = 236.72
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("10_hd4g0")]
 position = Vector2(-181.976, -64.0984)
 progress = 902.975
 rotates = false
+speed = 60.0
+chair_rush_speed = 30.0
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2

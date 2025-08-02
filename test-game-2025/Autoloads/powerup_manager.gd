@@ -75,10 +75,6 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
-	if uses == 1 and powerup.powerup_type == powerup.PowerUpType.ACTION: 
-		var player = get_tree().root.get_node("/root/LevelHandler/Node2D/CharacterBody2D3")
-		if powerup.powerup_name == "Dash": player.dash_charges += 1
-		if powerup.powerup_name == "Fisticuffs": player.punch_charge += 1
 	if uses == 0: uses = powerup.uses
 	if powerup in Global.player_powerups:
 		powerup.uses_left += uses

@@ -1,16 +1,32 @@
-[gd_scene load_steps=6 format=3 uid="uid://13xwqhx7bfdi"]
+[gd_scene load_steps=14 format=3 uid="uid://13xwqhx7bfdi"]
 
 [ext_resource type="Script" uid="uid://c7d1a0fadbiuh" path="res://level_handler.gd" id="1_lqfj4"]
 [ext_resource type="PackedScene" uid="uid://b2cpdbdyhjtim" path="res://Scenes/Screen/level_test.tscn" id="2_qhvoi"]
 [ext_resource type="PackedScene" uid="uid://bqkcpf0k5hsqa" path="res://Scenes/Screen/tutorial.tscn" id="3_lsvq1"]
 [ext_resource type="PackedScene" uid="uid://begd7uig3p4t5" path="res://Dialogue.tscn" id="4_7ajdv"]
 [ext_resource type="PackedScene" uid="uid://dymi8lcmqqba2" path="res://Scenes/Screen/level1.tscn" id="4_y70i4"]
+[ext_resource type="PackedScene" uid="uid://rxlk1h4x820c" path="res://Scenes/Screen/level2.tscn" id="5_1idsc"]
+[ext_resource type="PackedScene" uid="uid://d4acubdlqm3lc" path="res://Scenes/Screen/level3.tscn" id="6_o5y4b"]
+[ext_resource type="PackedScene" uid="uid://dbab4ks6ftxox" path="res://Scenes/Screen/level4.tscn" id="7_fdmij"]
+[ext_resource type="PackedScene" uid="uid://cm7inkkwnnx1d" path="res://Scenes/Screen/level5.tscn" id="8_13pij"]
+[ext_resource type="PackedScene" uid="uid://41m0tui8igmx" path="res://Scenes/Screen/level6.tscn" id="9_2krk2"]
+[ext_resource type="PackedScene" uid="uid://cfsue25yh01um" path="res://Scenes/Screen/level7.tscn" id="10_2krk2"]
+[ext_resource type="PackedScene" uid="uid://cdgqrkdnkk6wj" path="res://Scenes/Screen/level8.tscn" id="11_awq1m"]
+[ext_resource type="PackedScene" uid="uid://dqpwwljopyet4" path="res://Scenes/Screen/level9.tscn" id="12_w0lqu"]
 
 [node name="LevelHandler" type="Node2D"]
 process_mode = 1
 script = ExtResource("1_lqfj4")
 level_array = Dictionary[String, PackedScene]({
 "level1": ExtResource("4_y70i4"),
+"level2": ExtResource("5_1idsc"),
+"level3": ExtResource("6_o5y4b"),
+"level4": ExtResource("7_fdmij"),
+"level5": ExtResource("8_13pij"),
+"level6": ExtResource("9_2krk2"),
+"level7": ExtResource("10_2krk2"),
+"level8": ExtResource("11_awq1m"),
+"level9": ExtResource("12_w0lqu"),
 "test_level": ExtResource("2_qhvoi"),
 "tutorial": ExtResource("3_lsvq1")
 })
