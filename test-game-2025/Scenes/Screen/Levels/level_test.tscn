@@ -1,18 +1,13 @@
-[gd_scene load_steps=18 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=11 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_sm8sn"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="4_ca3il"]
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="4_kal3t"]
-[ext_resource type="PackedScene" uid="uid://cbuxme13i7461" path="res://Scenes/Entity/powerups/fast.tscn" id="5_6agaw"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="6_3wdqi"]
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="7_3wdqi"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
-[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
-[ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/powerups/slow.tscn" id="8_xquvr"]
-[ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="9_x3bmf"]
-[ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/Backgrounds/CBSR_HR.png" id="11_kal3t"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="12_kbanu"]
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
@@ -32,18 +27,6 @@ chairs_num = 8
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="Powerup_UI2" parent="UILayer" instance=ExtResource("12_kbanu")]
-powerups_packed = Dictionary[String, PackedScene]({
-"fast": ExtResource("5_6agaw"),
-"fling": ExtResource("6_35ajr"),
-"freeze": ExtResource("7_cqm3d"),
-"slow": ExtResource("8_xquvr")
-})
-
-[node name="VBoxContainer" parent="UILayer/Powerup_UI2" index="0"]
-offset_bottom = 0.0
-
-[node name="HBoxContainer" parent="UILayer/Powerup_UI2" index="1"]
-offset_right = -69.0
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("4_ca3il")]
 y_sort_enabled = false
@@ -52,80 +35,13 @@ position = Vector2(88, -39)
 [node name="ChairManager" type="Node" parent="."]
 script = ExtResource("4_kal3t")
 
-[node name="Camera2D" parent="." node_paths=PackedStringArray("bg", "player") instance=ExtResource("6_3wdqi")]
+[node name="Camera2D" parent="." node_paths=PackedStringArray("player") instance=ExtResource("6_3wdqi")]
 position_smoothing_enabled = true
 script = ExtResource("7_3wdqi")
-bg = NodePath("../CbsrHr")
 player = NodePath("../CharacterBody2D3")
-
-[node name="PathFollow2D" parent="Camera2D/Right" index="0"]
-position = Vector2(0, -150)
 
 [node name="Area2D" parent="." instance=ExtResource("7_x3bmf")]
 monitoring = false
 
 [node name="EnemyPath" type="Path2D" parent="."]
 curve = SubResource("Curve2D_u7krg")
-
-[node name="Enemy1" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(-115.804, 59.2206)
-rotation = -2.19283
-progress = 534.018
-speed = 20.0
-
-[node name="Enemy2" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(-81.8462, 100.587)
-rotation = -2.74358
-progress = 479.7
-speed = 20.0
-
-[node name="Enemy3" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(-34.6064, 120.45)
-rotation = -2.74358
-progress = 428.379
-speed = 20.0
-
-[node name="Enemy4" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(11.3532, 130.983)
-rotation = 2.8015
-progress = 378.904
-speed = 20.0
-
-[node name="Enemy5" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(77.9161, 96.9312)
-rotation = 2.27942
-progress = 302.039
-speed = 20.0
-
-[node name="Enemy6" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(116.065, 34.6807)
-rotation = 2.0727
-progress = 228.75
-speed = 20.0
-
-[node name="Enemy7" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(64.7366, -105.122)
-rotation = 0.383284
-progress = 61.1229
-speed = 20.0
-
-[node name="Enemy8" parent="EnemyPath" instance=ExtResource("8_hjdec")]
-position = Vector2(8, -128)
-rotation = 0.383284
-speed = 20.0
-
-[node name="converyor_belt" parent="." instance=ExtResource("9_x3bmf")]
-position = Vector2(116, 119)
-
-[node name="CollisionShape2D" parent="converyor_belt/Area2D" index="0"]
-position = Vector2(48, 0)
-
-[node name="CbsrHr" type="Sprite2D" parent="."]
-z_index = -2
-texture = ExtResource("11_kal3t")
-
-[connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
-
-[editable path="UILayer/Powerup_UI2"]
-[editable path="Camera2D"]
-[editable path="converyor_belt"]

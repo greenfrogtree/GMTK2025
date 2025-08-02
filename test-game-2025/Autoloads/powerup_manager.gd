@@ -1,7 +1,7 @@
 extends Node
 
 var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_button_menu.tscn")
-
+var particles_pickup_packed: PackedScene = preload("uid://gqt436jh8m8l")
 
 @export var _all_powerups: Array[powerupres] =[
 	preload("uid://cjnw8fwkmymsl"),#passive_speed.tres
@@ -117,6 +117,11 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 1)
+		var particles = particles_pickup_packed.instantiate()
+		await get_tree().create_timer(0.1).timeout
+		particles.one_shot = true
+		body.pixel_perfect_viewport_center.add_child(particles)
+		particles.finished.connect(func star_particles(): particles.queue_free())
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
 		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
