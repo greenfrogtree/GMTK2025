@@ -19,7 +19,7 @@ func _ready()->void:
 	SignalBus.music_started.connect(_on_music_start)
 	SignalBus.chairs_swapped.connect(_on_chairs_swapped)
 	Global.chairs.append(self)
-
+	ejection_point.position.y = -Global.cur_level_reference.chairs_to_wall
 
 func eject()->void:
 	sit_detector.get_child(0).disabled = true
@@ -66,11 +66,18 @@ func _on_chairs_swapped():
 		moveTween.kill()
 	moveTween = create_tween()
 	if occupant_type == OccupantType.PLAYER:
+		moveTween = create_tween()
+		print("tween the player")
+		print(body)
+		print(body.global_position)
+		print(ejection_point.global_position)
 		moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
 	else:
+		moveTween = create_tween()
 		occupant.progress = occupant.get_parent().curve.get_closest_offset(get_parent().to_local(occupant.enemy_character_body.global_position))
 		moveTween.tween_property(body, "global_position", occupant.global_position,tween_duration)
 	await get_tree().create_timer(tween_duration).timeout
+	print(body.global_position)
 
 func _on_sit_range_body_entered(body: Node2D) -> void:
 	if body.is_in_group("sitter"):
@@ -98,7 +105,7 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		occupant.hit_box.set_deferred("disabled",true)
 		occupant.cur_state = occupant.State.SEATED
 		set_taken(true)
-		if occupant.is_in_group("player") and occupant:
+		if occupant and occupant.is_in_group("player"):
 			var stars_particle = occupant.seated_particles.instantiate()
 			await get_tree().create_timer(0.1).timeout
 			stars_particle.one_shot = true

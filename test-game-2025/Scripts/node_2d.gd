@@ -5,7 +5,12 @@ extends Node2D
 @export var fail_screen_packed : PackedScene
 @export var chairs_radius: int
 @export var chairs_num: int
+@export var chairs_to_wall: int
+@export var chairs_center: Vector2
 @export var player: CharacterBody2D
+@export var starting_player_location: Vector2
+@export var inner_wall: StaticBody2D
+@export var timer: Timer
 var music_on = true
 var chair = preload("res://Scenes/Chair.tscn")
 var theta = 0
@@ -16,18 +21,21 @@ func _ready() -> void:
 	SignalBus.get_eaten.connect(spawn_animation)
 	SignalBus.fail.connect(spawn_fail_screen)
 	SignalBus.player_won.connect(player_won)
-<<<<<<< Updated upstream
-	$NavigationRegion2D.bake_navigation_polygon(true)
-=======
+
+
 
 	music_start()
 	$"Place your obstacles under here".bake_navigation_polygon(true)
 
->>>>>>> Stashed changes
+
+
+	music_start()
+	$NavigationRegion2D.bake_navigation_polygon(true)
+
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()
-		new_chair.global_position = Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
-		#new_chair.rotation = theta+PI/2
+		new_chair.global_position = chairs_center +Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
+		new_chair.rotation = theta+PI/2
 		new_chair.sprite.global_rotation = 0
 		theta += TAU/chairs_num
 		add_child(new_chair)
@@ -50,8 +58,20 @@ func music_stop():
 	if randf() < 0.5:
 		SignalBus.powerup_pickup.emit()
 	SignalBus.emit_signal("music_stopped")
+	inner_wall.get_child(0).disabled = true
+	inner_wall.visible = false
+	await SignalBus.all_chairs_taken
+	await get_tree().create_timer(2).timeout
+	chairs_swap()
+	await get_tree().create_timer(0.5).timeout
+	music_start()
+	music_on = true
+
+
 
 func music_start():
+	inner_wall.get_child(0).disabled = false
+	inner_wall.visible = true
 	var powerups_to_remove = []
 	for powerup in Global.round_powerups_active:
 		if Global.round_powerups_active[powerup] <= 1:
@@ -65,6 +85,10 @@ func music_start():
 		if node_removed:
 			Global.cur_level_reference.remove_child(node_removed)
 			node_removed.queue_free()
+	
+	timer.wait_time =randi_range(5,10)
+	timer.start()
+	
 
 	SignalBus.emit_signal("music_started")
 
@@ -80,8 +104,8 @@ func chairs_swap():
 	for chairs in Global.chairs:
 		if chairs != null:
 			chair_tween = create_tween()
-			chair_tween.tween_property(chairs, "global_position", Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
-			#chairs.rotation = theta+PI/2
+			chair_tween.tween_property(chairs, "global_position", chairs_center+Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius),0.1)
+			chairs.rotation = theta+PI/2
 			chairs.sprite.global_rotation = 0
 			theta+=TAU/chairs_num
 
@@ -102,3 +126,8 @@ func player_won():
 		chairs.queue_free()
 	Global.chairs=[]
 	chairs_num = 0
+
+
+func _on_timer_timeout() -> void:
+	music_stop()
+	pass # Replace with function body.
