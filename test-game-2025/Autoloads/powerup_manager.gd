@@ -10,7 +10,7 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://df8mlk2ukfl47"),#plate.tres
 	preload("uid://b1015ukwf0oou"),#freeze.tres
 	preload("uid://cdwl83s81bxm0"), #chair_sit_areas.tres
-	preload("uid://nvcdn43g5hhu"), #enemy_slowdown.tres
+	preload("uid://bvp4xb2g2dbuu"), #enemy_slowdown.tres
 	preload("uid://bea5qeg61q3c8"), #punch.tres
 	preload("uid://g2d1dduv8hjs"), #fling.tres
 	preload("uid://d1xg3ay5fa2wf") #pick_up.tres
@@ -72,6 +72,7 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	elif ability_type == chosen_powerup_dict.PowerUpType.SPAWN:
 		non_passive_add(chosen_powerup_dict)
 		
+	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
@@ -118,5 +119,5 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		non_passive_add(powerup, 1)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
-		Global.cur_level_reference.remove_child(pickup_remove)
+		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
 		pickup_remove.queue_free()

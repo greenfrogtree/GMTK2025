@@ -15,10 +15,10 @@ func switch_to_level(new_level) -> void:
 	
 func dialogue(list: Array[String]):
 	print("list")
-	var dialogue = dialogue_base.instantiate()
-	dialogue.set_dialogue(list)
-	cur_level.ui_layer.add_child(dialogue)
-	dialogue.dialogue_over.connect(dialogue_over)
+	var _dialogue = dialogue_base.instantiate()
+	_dialogue.set_dialogue(list)
+	cur_level.ui_layer.add_child(_dialogue)
+	_dialogue.dialogue_over.connect(dialogue_over)
 	get_tree().set_deferred("paused", true)
 	await dialogue_over()
 	

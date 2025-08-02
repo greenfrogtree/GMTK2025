@@ -38,6 +38,7 @@ func _process(delta)-> void:
 			
 			if dashing:
 				velocity = dash_direction * speed * dash_effect
+				print("velocity dash", dash_direction, speed, dash_effect)
 				dash_timer -= delta
 				if dash_timer <= 0:
 					dashing = false
@@ -62,9 +63,11 @@ func _process(delta)-> void:
 				velocity = velocity.limit_length(speed*Global.passive_mults["player_speed"])
 			
 			if Input.is_action_pressed("dash") and !dashing:
+				print("action pressed dash")
 				var powerup_ref
 				for powerup in Global.player_powerups:
-					if powerup.powerup_name == "Pick-up":
+					print("POWEREUP ",powerup.powerup_name )
+					if powerup.powerup_name == "Dash":
 						powerup_ref = powerup
 				if powerup_ref:
 					SignalBus.player_dash.emit()

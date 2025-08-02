@@ -26,9 +26,9 @@ func eject()->void:
 	hit_box.disabled = false
 	if occupant == null:
 		return
-	var body = occupant
+	var _body = occupant
 	if occupant.get_parent() != get_parent():
-		body = occupant.get_child(1)
+		_body = occupant.get_child(1)
 	if moveTween and moveTween.is_valid():
 		moveTween.kill()
 	occupant.hit_box.disabled = false
