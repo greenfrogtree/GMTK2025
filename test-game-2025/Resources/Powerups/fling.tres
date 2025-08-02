@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://g2d1dduv8hjs"]
+
+[ext_resource type="Texture2D" uid="uid://bhwi2566boat2" path="res://Assets/Props/Star.png" id="1_vulo5"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_ot1p1"]
+
+[resource]
+script = ExtResource("2_ot1p1")
+powerup_name = "Flingin' Chopstick"
+powerup_type = 2
+description = "Flings entities to a random point on their path."
+card_preview = ExtResource("1_vulo5")
+image = ExtResource("1_vulo5")
+target = ""
+impact = 0.0
+uses = 3
+active_ability = "fling"
+duration = 15
+duration_type = 0

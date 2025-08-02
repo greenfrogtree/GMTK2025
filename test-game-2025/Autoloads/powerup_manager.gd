@@ -11,7 +11,8 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://b1015ukwf0oou"),#freeze.tres
 	preload("uid://cdwl83s81bxm0"), #chair_sit_areas.tres
 	preload("uid://nvcdn43g5hhu"), #enemy_slowdown.tres
-	preload("uid://bea5qeg61q3c8") #punch.tres
+	preload("uid://bea5qeg61q3c8"), #punch.tres
+	preload("uid://g2d1dduv8hjs") #fling.tres
 ]
 
 var _current_menu_instance: Control = null
@@ -88,14 +89,17 @@ func non_passive_add(powerup, uses = 0):
 
 func create_pickup():
 	var powerup = _all_powerups.pick_random()
-	while powerup.powerup_type == powerup.PowerUpType.PASSIVE:
+	while powerup.powerup_type == powerup.PowerUpType.PASSIVE or not powerup.powerup_name == "Flingin' Chopstick":
 		powerup = _all_powerups.pick_random()
+	print("gen")
 	var pickup = TextureRect.new()
+	pickup.size = Vector2(64, 64)
 	pickup.texture = powerup.card_preview
 	var pickup_collider_area = Area2D.new()
 	var pickup_collider_shape = CollisionShape2D.new()
 	pickup_collider_shape.shape = CircleShape2D.new()
 	pickup_collider_shape.shape.radius = 32.0
+	pickup_collider_shape.position = Vector2(32.0, 32.0)
 	
 	pickup_collider_area.add_child(pickup_collider_shape)
 	pickup.add_child(pickup_collider_area)
