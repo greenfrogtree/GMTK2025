@@ -16,7 +16,3 @@ var cur_level_reference
 
 func _ready() -> void:
 	pass
-	#SignalBus.start.connect(_on_start)
-
-#func _on_start():
-	#get_tree().change_scene_to_file(level)

@@ -5,7 +5,7 @@ extends Node2D
 @export var fail_screen_packed : PackedScene
 @export var chairs_radius: int
 @export var chairs_num: int
-@export var chairs_to_wall: int
+@export var chairs_to_wall: int = 130
 @export var chairs_center: Vector2
 @export var player: CharacterBody2D
 @export var starting_player_location: Vector2
@@ -17,6 +17,8 @@ var theta = 0
 var chair_tween: Tween
 @onready var ui_layer= $UILayer
 func _ready() -> void:
+	timer.one_shot = false
+	chairs_to_wall = 130
 	Global.cur_level_reference= self
 	SignalBus.get_eaten.connect(spawn_animation)
 	SignalBus.fail.connect(spawn_fail_screen)
@@ -47,34 +49,40 @@ func _process(_delta: float) -> void:
 
 #region Music start and stop functions
 func music_stop():
-	SignalBus.emit_signal("music_stopped")
-	inner_wall.get_child(0).disabled = true
-	inner_wall.visible = false
-	await SignalBus.all_chairs_taken
-	await get_tree().create_timer(2).timeout
-	chairs_swap()
-	await get_tree().create_timer(0.5).timeout
-	music_start()
-	music_on = true
+	if music_on:
+		music_on = false
+		print("music stopped")
+		SignalBus.emit_signal("music_stopped")
+		inner_wall.get_child(0).disabled = true
+		inner_wall.visible = false
+		await SignalBus.all_chairs_taken
+		await get_tree().create_timer(2).timeout
+		chairs_swap()
+		await get_tree().create_timer(0.5).timeout
+		music_start()
 
 
 
 func music_start():
-	inner_wall.get_child(0).disabled = false
-	inner_wall.visible = true
-	var powerups_to_remove = []
-	for powerup in Global.round_powerups_active:
-		if Global.round_powerups_active[powerup] <= 1:
-			powerups_to_remove.append(powerup)
-		else:
-			Global.round_powerups_active[powerup] -= 1
-	for powerup in powerups_to_remove:
-		Global.round_powerups_active.erase(powerup)
-	# The rest of your code to remove the node
-		var node_removed = Global.cur_level_reference.get_node(NodePath(powerup))
-		if node_removed:
-			Global.cur_level_reference.remove_child(node_removed)
-			node_removed.queue_free()
+	if !music_on:
+		print("music started")
+		music_on = true
+		SignalBus.emit_signal('music_started')
+		inner_wall.get_child(0).disabled = false
+		inner_wall.visible = true
+		var powerups_to_remove = []
+		for powerup in Global.round_powerups_active:
+			if Global.round_powerups_active[powerup] <= 1:
+				powerups_to_remove.append(powerup)
+			else:
+				Global.round_powerups_active[powerup] -= 1
+		for powerup in powerups_to_remove:
+			Global.round_powerups_active.erase(powerup)
+		# The rest of your code to remove the node
+			var node_removed = Global.cur_level_reference.get_node(NodePath(powerup))
+			if node_removed:
+				Global.cur_level_reference.remove_child(node_removed)
+				node_removed.queue_free()
 	
 	if randf() < 0.5:
 		SignalBus.powerup_pickup.emit()
@@ -86,6 +94,7 @@ func music_start():
 	SignalBus.emit_signal("music_started")
 
 func chairs_swap():
+	print("chair kill" + str(chairs_num))
 	SignalBus.emit_signal("chairs_swapped")
 	if Global.chairs.size()>=1:
 		Global.chairs.pop_back().remove()	
@@ -111,6 +120,7 @@ func spawn_animation(target):
 
 ##Makes the game over screen appear
 func spawn_fail_screen():
+	print("fail screen spawned")
 	var fail_screen = fail_screen_packed.instantiate()
 	ui_layer.add_child(fail_screen)
 

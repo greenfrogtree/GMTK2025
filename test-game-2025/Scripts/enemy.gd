@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 					
 					print("Is finished:", navigation_agent_2d.is_navigation_finished())
 					print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
-				enemy_character_body.velocity = direction_to_chair * chair_rush_speed #+ knockback
+				enemy_character_body.velocity = direction_to_chair * chair_rush_speed + knockback
 				
 				enemy_character_body.move_and_slide()
 				
@@ -140,7 +140,7 @@ func _find_nearest_available_chair():
 		#navigation_agent_2d.target_position = nearest_chair_target.global_position
 		
 		make_path_to_chair()
-		print("resetting path")
+
 		is_targeting_chair = true
 	else:
 		nearest_chair_target = null

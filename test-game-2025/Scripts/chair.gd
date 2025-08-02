@@ -23,7 +23,7 @@ func _ready()->void:
 	
 func eject()->void:
 	sit_detector.get_child(0).disabled = true
-	hit_box.disabled = false
+	#hit_box.disabled = false
 	if occupant == null:
 		return
 	var _body = occupant
@@ -39,7 +39,7 @@ func eject()->void:
 	occupant.cur_state = occupant.State.CIRCLE
 	set_taken(false)
 	occupant = null
-	hit_box.disabled = false
+	#hit_box.disabled = false
 func set_taken(value : bool):
 	taken = value
 	SignalBus.chair_count_changed.emit(self)
@@ -78,9 +78,9 @@ func _on_chairs_swapped():
 		
 		moveTween.tween_property(body, "global_position", occupant.global_position,tween_duration)
 	await get_tree().create_timer(tween_duration).timeout
-	#print(body.global_position)
 
 func _on_sit_range_body_entered(body: Node2D) -> void:
+	sit_detector.get_child(0).disabled = true
 	if body.is_in_group("sitter"):
 		old_occupant = occupant
 		if body.get_parent() == get_parent():
@@ -90,7 +90,8 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 
 		else:
 			occupant = body.get_parent()
-
+		hit_box.disabled = true	
+		print(hit_box.disabled)
 		if occupant.cur_state == occupant.State.SEATED:
 			occupant = old_occupant
 			return
@@ -112,6 +113,7 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 			stars_particle.one_shot = true
 			occupant.pixel_perfect_viewport_center.add_child(stars_particle)
 			stars_particle.finished.connect(func star_particles(): stars_particle.queue_free())
+		print(taken, occupant)
 func remove():
 	visible = false
 	hit_box.disabled = true
