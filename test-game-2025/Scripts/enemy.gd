@@ -12,12 +12,12 @@ enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
 
-# Variables fdor chair seeking
-
-
+#region Variables for chair seeking
+@onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
 var nearest_chair_target: Chair = null # The actual Chair node instance
 var is_targeting_chair: bool = false # Flag to prevent multiple enemies from targeting the same chair
 var moveTween: Tween
+#endregion
 
 var is_dead := false #the space to emit the animation's signal is repeating every frame ToT
 
@@ -85,20 +85,20 @@ func _handle_circling(delta: float):
 
 	enemy_character_body.global_position = global_position
 	sprite.global_rotation = 0
+
 func _handle_chair_seeking(_delta: float):
 	hit_box.disabled = false
-
 	if nearest_chair_target == null or nearest_chair_target.taken:
 		_find_nearest_available_chair()
-
 	if nearest_chair_target != null:
-		var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
+	#	var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
+		var direction_to_chair = (navigation_agent_2d.get_next_path_position() - enemy_character_body.global_position).normalized()
 		enemy_character_body.velocity = direction_to_chair * chair_rush_speed
+	#	print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
 		enemy_character_body.move_and_slide()
-
+		
 		if enemy_character_body.velocity.length_squared() > 0:
 			enemy_character_body.rotation = enemy_character_body.velocity.angle()
-
 	else:
 		#start death animation
 		if is_dead == false:
@@ -108,16 +108,18 @@ func _handle_chair_seeking(_delta: float):
 func _find_nearest_available_chair():
 	var cur_nearest_chair: Chair = null
 	var cur_nearest_length: float = INF
-
 	for chair in Global.chairs:
 		if is_instance_valid(chair) and not chair.taken and not _is_chair_being_targeted_by_another_enemy(chair):
 			var dist = (chair.global_position - enemy_character_body.global_position).length()
 			if dist < cur_nearest_length:
 				cur_nearest_chair = chair
 				cur_nearest_length = dist
+				
 	
 	if cur_nearest_chair != null:
 		nearest_chair_target = cur_nearest_chair
+		navigation_agent_2d.target_position = nearest_chair_target.global_position
+		make_path_to_chair()
 		is_targeting_chair = true
 	else:
 		nearest_chair_target = null
@@ -148,7 +150,6 @@ func music_stopped():
 func music_started():
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
 	enemy_character_body.velocity = Vector2.ZERO
-
 	#cur_state = State.CIRCLE
 	is_targeting_chair = false
 	nearest_chair_target = null
@@ -171,3 +172,12 @@ func stretch_and_squash():
 	squash_tween.kill()
 	squashing = false
 	
+
+#region navagent things
+func _on_timer_timeout() -> void:
+	make_path_to_chair()
+
+func make_path_to_chair():
+	if nearest_chair_target:
+		navigation_agent_2d.target_position = nearest_chair_target.global_position
+#endregion
