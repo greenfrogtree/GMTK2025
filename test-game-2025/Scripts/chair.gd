@@ -81,6 +81,7 @@ func _on_chairs_swapped():
 	#print(body.global_position)
 
 func _on_sit_range_body_entered(body: Node2D) -> void:
+	sit_detector.get_child(0).disabled = true
 	if body.is_in_group("sitter"):
 		old_occupant = occupant
 		if body.get_parent() == get_parent():
