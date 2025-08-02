@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=14 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
@@ -11,16 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
 [ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="9_x3bmf"]
 [ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/Backgrounds/CBSR_HR.png" id="11_kal3t"]
-[ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="11_qkyae"]
-[ext_resource type="Texture2D" uid="uid://cbu5sw6u8tfa3" path="res://Assets/Sushi/californina sushi roll character-export.png" id="12_bvqmr"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/power_up_gui/powerup_ui.tscn" id="12_kbanu"]
-[ext_resource type="Texture2D" uid="uid://cy5l32qcb2h51" path="res://Assets/Sushi/ika sushi character-export.png" id="13_qy1wq"]
-[ext_resource type="Texture2D" uid="uid://dknkwmktn1peu" path="res://Assets/Sushi/Salmon roe gunkan-export.png" id="14_pno3s"]
-[ext_resource type="Texture2D" uid="uid://cpnfruwcptr65" path="res://Assets/Sushi/Shrimp-export.png" id="15_y8jsl"]
-[ext_resource type="Texture2D" uid="uid://btbp7nkp2gk73" path="res://Assets/Sushi/Tamago-export.png" id="16_pff1h"]
-[ext_resource type="Texture2D" uid="uid://6cnwlscyqt87" path="res://Assets/Sushi/Temaki-export.png" id="17_37f6q"]
-[ext_resource type="Texture2D" uid="uid://ywu3qrfppne" path="res://Assets/Sushi/Inari-export.png" id="18_wdby1"]
-[ext_resource type="Texture2D" uid="uid://c0mikpaggfbic" path="res://Assets/Sushi/Narezushi-export.png" id="19_gptux"]
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -67,55 +58,47 @@ position = Vector2(-115.804, 59.2206)
 rotation = -2.19283
 progress = 534.018
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(-81.8462, 100.587)
 rotation = -2.74358
 progress = 479.7
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(-34.6064, 120.45)
 rotation = -2.74358
 progress = 428.379
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(11.3532, 130.983)
 rotation = 2.8015
 progress = 378.904
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(77.9161, 96.9312)
 rotation = 2.27942
 progress = 302.039
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(116.065, 34.6807)
 rotation = 2.0727
 progress = 228.75
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="Enemy7" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(64.7366, -105.122)
 rotation = 0.383284
 progress = 61.1229
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="Enemy8" parent="EnemyPath" instance=ExtResource("8_hjdec")]
 position = Vector2(8, -128)
 rotation = 0.383284
 speed = 20.0
-possible_sprites = Array[Texture2D]([ExtResource("11_qkyae"), ExtResource("12_bvqmr"), ExtResource("13_qy1wq"), ExtResource("14_pno3s"), ExtResource("15_y8jsl"), ExtResource("16_pff1h"), ExtResource("17_37f6q"), ExtResource("18_wdby1"), ExtResource("19_gptux")])
 
 [node name="converyor_belt" parent="." instance=ExtResource("9_x3bmf")]
 position = Vector2(116, 119)

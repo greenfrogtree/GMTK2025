@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Global="*res://Autoloads/global.gd"
 SignalBus="*res://Autoloads/signal_bus.gd"
 PowerupManager="*res://Autoloads/powerup_manager.gd"
+AudioHandler="*res://audio_handler.gd"
 
 [display]
 

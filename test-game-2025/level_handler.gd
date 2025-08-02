@@ -30,4 +30,5 @@ func sequence1():
 				"You and all these other sushi are trapped in a twisted game of musical chairs, designed for the entertainment of this sushi bar",
 				"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle",
 				"If there are no chairs left and you're not in one, you're a goner"] )
+	await SignalBus.powerup_selected
 	
