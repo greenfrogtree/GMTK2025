@@ -111,6 +111,7 @@ func spawn_animation(target):
 
 ##Makes the game over screen appear
 func spawn_fail_screen():
+	print("fail screen spawned")
 	var fail_screen = fail_screen_packed.instantiate()
 	ui_layer.add_child(fail_screen)
 

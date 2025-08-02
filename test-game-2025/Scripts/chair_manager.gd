@@ -4,6 +4,7 @@ extends Node
 var chairs_dictionary = {}
 
 func _ready() -> void:
+	chairs_dictionary.clear()
 	SignalBus.chair_count_changed.connect(update_chair_count)
 	SignalBus.chair_destroyed.connect(remove_chair)
 
@@ -15,7 +16,9 @@ func update_chair_count(node: Node):
 			remove_chair(node)
 		chairs_left()
 func chairs_left():
+	print("chairs left ",chairs_dictionary.size())
 	if chairs_dictionary.size() == 0:
+		print("all chairs taken")
 		SignalBus.all_chairs_taken.emit()
 
 func remove_chair(chair:Chair):
