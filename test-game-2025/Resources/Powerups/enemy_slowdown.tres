@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_n3g1e")
-powerup_name = "Hard Table"
+powerup_name = "Rough Table"
 powerup_type = 0
 description = "Slows down enemies."
 card_preview = ExtResource("1_8038j")

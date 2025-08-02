@@ -54,5 +54,7 @@ func sequence1():
 	switch_to_level(level_array['level8'])
 	await SignalBus.powerup_selected
 	switch_to_level(level_array['level9'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['win_screen'])
 func restart_level():
 	switch_to_level(level_array[cur_level_name])

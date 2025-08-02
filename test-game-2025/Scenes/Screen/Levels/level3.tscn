@@ -22,7 +22,7 @@ agent_radius = 20.0
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -83, 136, 0, 0, 0, 0, -112, 120, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
+"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -66, 135, 0, 0, 0, 0, -101, 116, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
 }
 point_count = 23
 
@@ -88,7 +88,7 @@ position = Vector2(1, 46)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("11_qpexu")]
-position = Vector2(-127.066, 97.0729)
+position = Vector2(-128.294, 91.1141)
 progress = 728.27
 rotates = false
 
@@ -98,7 +98,7 @@ progress = 479.7
 rotates = false
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_qpexu")]
-position = Vector2(-177.868, -17.577)
+position = Vector2(-179.045, -22.6217)
 progress = 856.047
 rotates = false
 
@@ -113,7 +113,7 @@ progress = 322.095
 rotates = false
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("11_qpexu")]
-position = Vector2(-121.382, -160.368)
+position = Vector2(-117.7, -164.238)
 progress = 1018.18
 rotates = false
 

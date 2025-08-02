@@ -71,6 +71,9 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 		non_passive_add(chosen_powerup_dict)
 	elif ability_type == chosen_powerup_dict.PowerUpType.SPAWN:
 		non_passive_add(chosen_powerup_dict)
+	
+	for powerup in Global.round_powerups_active:
+		powerup.uses_from_round = powerup.uses_left
 		
 	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit

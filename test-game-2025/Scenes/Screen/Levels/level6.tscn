@@ -21,7 +21,7 @@ agent_radius = 20.0
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -83, 136, 0, 0, 0, 0, -112, 120, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
+"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -79, 132, 0, 0, 0, 0, -110, 112, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
 }
 point_count = 23
 
@@ -99,21 +99,21 @@ position = Vector2(1, 46)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("11_c6t3l")]
-position = Vector2(-156.477, 50.7746)
+position = Vector2(-158.555, 47.2294)
 progress = 783.106
 rotates = false
 speed = 140.0
 chair_rush_speed = 70.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("11_c6t3l")]
-position = Vector2(-38.7088, 145.596)
+position = Vector2(-38.4312, 144.316)
 progress = 622.36
 rotates = false
 speed = 140.0
 chair_rush_speed = 70.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_c6t3l")]
-position = Vector2(-131.448, -149.785)
+position = Vector2(-128.553, -152.829)
 progress = 1003.66
 rotates = false
 speed = 140.0
@@ -141,7 +141,7 @@ speed = 140.0
 chair_rush_speed = 70.0
 
 [node name="Enemy7" parent="EnemyPath" instance=ExtResource("11_c6t3l")]
-position = Vector2(-182.045, -63.7421)
+position = Vector2(-180.551, -67.5834)
 progress = 902.6
 rotates = false
 speed = 140.0
