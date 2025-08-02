@@ -17,6 +17,7 @@ var theta = 0
 var chair_tween: Tween
 @onready var ui_layer= $UILayer
 func _ready() -> void:
+	AudioHandler.play_audio()
 	Global.cur_level_reference= self
 	SignalBus.get_eaten.connect(spawn_animation)
 	SignalBus.fail.connect(spawn_fail_screen)

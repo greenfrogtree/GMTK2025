@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://b0xlqg8tqq40g"]
 
-[ext_resource type="Script" path="res://Scripts/converyor_belt.gd" id="1_x8idb"]
+[ext_resource type="Script" uid="uid://oerqr64parc8" path="res://Scripts/converyor_belt.gd" id="1_x8idb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wnj7m"]
 
