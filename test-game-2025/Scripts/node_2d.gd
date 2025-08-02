@@ -27,11 +27,6 @@ func _ready() -> void:
 	music_start()
 	$"Place your obstacles under here".bake_navigation_polygon(true)
 
-
-
-	music_start()
-	$NavigationRegion2D.bake_navigation_polygon(true)
-
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()
 		new_chair.global_position = chairs_center +Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
