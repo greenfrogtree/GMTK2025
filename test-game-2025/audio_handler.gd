@@ -9,6 +9,10 @@ func _ready() -> void:
 
 
 func instance_music():
+	var children = get_children()
+	for child in children:
+		child.queue_free()
+
 	music = AudioStreamPlayer2D.new()
 	add_child(music)
 func set_stream(audio: AudioStream):
