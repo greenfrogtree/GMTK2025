@@ -100,6 +100,7 @@ func _process(delta)-> void:
 						powerup_ref = powerup
 				if powerup_ref:
 					powerup_ref.uses_left -= 1
+					punch_queued = true
 					punchTween = create_tween()
 					moveTween = create_tween()
 					var last_saved_pos = self.position

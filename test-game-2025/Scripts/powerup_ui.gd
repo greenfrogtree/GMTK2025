@@ -10,6 +10,12 @@ func _ready():
 	SignalBus.bar_powerup_added.connect(_update_powerup_bar)
 
 func _update_powerup_bar():
+	for child in $VBoxContainer.get_children():
+		$VBoxContainer.remove_child(child)
+		child.queue_free()
+	for child in $HBoxContainer.get_children():
+		$HBoxContainer.remove_child(child)
+		child.queue_free()
 	#placing back containers for all of the powerups
 	for powerup in Global.player_powerups:
 		if powerup.uses_left <= 0:
