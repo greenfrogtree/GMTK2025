@@ -7,17 +7,16 @@
 radius = 32.0
 
 [node name="Fast" type="Node2D"]
-position = Vector2(32, 32)
 script = ExtResource("1_0stc6")
 
 [node name="Area2D" type="Area2D" parent="."]
+position = Vector2(32, 32)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 z_index = 1
 shape = SubResource("CircleShape2D_0stc6")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-visible = false
 z_index = -10
 z_as_relative = false
 texture = ExtResource("2_7jm7p")

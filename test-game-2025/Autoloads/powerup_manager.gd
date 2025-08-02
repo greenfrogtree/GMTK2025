@@ -9,8 +9,11 @@ var three_button_menu_scene: PackedScene = preload("res://Scenes/Screen/three_bu
 	preload("uid://dfu4g8ldrdlrb"),#dash.tres
 	preload("uid://df8mlk2ukfl47"),#plate.tres
 	preload("uid://b1015ukwf0oou"),#freeze.tres
-	preload("uid://cdwl83s81bxm0"), #chair_sit_area.tres
-	preload("uid://nvcdn43g5hhu") #enemy_slowdown.tres
+	preload("uid://cdwl83s81bxm0"), #chair_sit_areas.tres
+	preload("uid://nvcdn43g5hhu"), #enemy_slowdown.tres
+	preload("uid://bea5qeg61q3c8"), #punch.tres
+	preload("uid://g2d1dduv8hjs"), #fling.tres
+	preload("uid://d1xg3ay5fa2wf") #pick_up.tres
 ]
 
 var _current_menu_instance: Control = null
@@ -64,34 +67,40 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	if ability_type == chosen_powerup_dict.PowerUpType.PASSIVE:
 		var target = chosen_powerup_dict.target
 		Global.passive_mults[target] *= chosen_powerup_dict.impact
-	elif ability_type == chosen_powerup_dict.PowerUpType.LIMITED_USE:
+	elif ability_type == chosen_powerup_dict.PowerUpType.ACTION:
 		non_passive_add(chosen_powerup_dict)
-	elif ability_type == chosen_powerup_dict.PowerUpType.ROUND_START:
+	elif ability_type == chosen_powerup_dict.PowerUpType.SPAWN:
 		non_passive_add(chosen_powerup_dict)
 		
 	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
-	if uses == 1 and powerup.target == "player": get_tree().root.get_node(NodePath("Node2D")).get_node(NodePath("CharacterBody2D3")).dash_charges += 1
+	if uses == 1 and powerup.powerup_type == powerup.PowerUpType.ACTION: 
+		var player = get_tree().root.get_node("/root/LevelHandler/Node2D/CharacterBody2D3")
+		if powerup.powerup_name == "Dash": player.dash_charges += 1
+		if powerup.powerup_name == "Fisticuffs": player.punch_charge += 1
 	if uses == 0: uses = powerup.uses
 	if powerup in Global.player_powerups:
 		powerup.uses_left += uses
 	else:
 		powerup.uses_left = uses
 		Global.player_powerups.append(powerup)
-	if not powerup.target: SignalBus.bar_powerup_added.emit()
+	SignalBus.bar_powerup_added.emit()
 	print("Added non-passive ability to Global.player_powerups.")
 
 func create_pickup():
 	var powerup = _all_powerups.pick_random()
 	while powerup.powerup_type == powerup.PowerUpType.PASSIVE:
 		powerup = _all_powerups.pick_random()
+	print("gen")
 	var pickup = TextureRect.new()
+	pickup.size = Vector2(64, 64)
 	pickup.texture = powerup.card_preview
 	var pickup_collider_area = Area2D.new()
 	var pickup_collider_shape = CollisionShape2D.new()
 	pickup_collider_shape.shape = CircleShape2D.new()
-	pickup_collider_shape.shape.radius = 64.0
+	pickup_collider_shape.shape.radius = 32.0
+	pickup_collider_shape.position = Vector2(32.0, 32.0)
 	
 	pickup_collider_area.add_child(pickup_collider_shape)
 	pickup.add_child(pickup_collider_area)

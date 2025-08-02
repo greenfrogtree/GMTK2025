@@ -18,17 +18,24 @@ var dash_timer
 var dashing := false
 var dash_direction: Vector2
 var dash_charges = 0
+var punch_charge = 0
 var squashing = false
+var punchTween: Tween
+var moveTween: Tween
+var punch_queued = false
 
-
+@onready var hitbox: CollisionShape2D = $hitbox_area/hitbox
 @onready var sprite:= $Sprite2D
 func _ready()->void:
+	print(self.get_path())
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
 
 	for upgrade in Global.player_powerups:
 		if upgrade.powerup_name == "Dash":
 			dash_charges += upgrade.uses_left
+		if upgrade.powerup_name == "Fistcuffs":
+			punch_charge += upgrade.uses_left
 	stretch_and_squash()
 
 func _process(delta)-> void:
@@ -67,9 +74,41 @@ func _process(delta)-> void:
 				dash_timer = dash_length
 				dash_direction = velocity.normalized()
 				dash_charges-=1
+				for powerup in Global.player_powerups:
+					if powerup.powerup_name == "Dash":
+						powerup.uses_left -= 1
+				SignalBus.bar_powerup_added.emit()
 			
-			#why is there two times this line of code?
-			hit_box.disabled = false
+			if Input.is_action_just_pressed("teleport"):
+				var powerup_ref
+				for powerup in Global.player_powerups:
+					if powerup.powerup_name == "Pick-up":
+						powerup_ref = powerup
+				if powerup_ref:
+					powerup_ref.uses_left -= 1
+					SignalBus.bar_powerup_added.emit()
+					if moveTween and moveTween.is_valid():
+						moveTween.kill()
+					moveTween = create_tween()
+					set_collision_layer_value(1, false)
+					moveTween.tween_property(self, "global_position", Global.cur_level_reference.get_global_mouse_position(), 2.5)
+					await moveTween.finished
+					set_collision_layer_value(1, true)
+			
+			if Input.is_action_just_pressed("click") and punch_charge > 0 and not punch_queued:
+				punch_queued = true
+				punch_charge -= 1
+				for powerup in Global.player_powerups:
+					if powerup.powerup_name == "Fisticuffs":
+						powerup.uses_left -= 1
+				punchTween = create_tween()
+				moveTween = create_tween()
+				var last_saved_pos = self.position
+				moveTween.parallel().tween_property(self, "position.x", position.x + 600, 0.25)
+				punchTween.parallel().tween_property(hitbox, "disabled", false, 0.55)
+				moveTween.tween_property(self, "position", last_saved_pos, 0.25)
+				SignalBus.bar_powerup_added.emit()
+
 		State.SEATED:
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
@@ -111,3 +150,11 @@ func stretch_and_squash():
 	await get_tree().create_timer(squash_frequency).timeout
 	squash_tween.kill()
 	squashing = false
+
+func _on_hitbox_area_body_entered(body: Node2D) -> void:
+	if body.get_parent() is PathFollow2D and punch_queued:
+		punch_queued = false
+		body.get_parent().enemy_knockback((body.global_position - global_position)* 30)
+
+func _on_hitbox_area_body_exited(body: Node2D) -> void:
+	_on_hitbox_area_body_entered(body)

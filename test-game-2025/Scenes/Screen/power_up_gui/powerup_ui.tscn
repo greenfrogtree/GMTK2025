@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://p0kjy4hr5gd2"]
+[gd_scene load_steps=8 format=3 uid="uid://p0kjy4hr5gd2"]
 
 [ext_resource type="Script" uid="uid://wx00dov6aj7f" path="res://Scripts/powerup_ui.gd" id="1_x5o0x"]
 [ext_resource type="PackedScene" uid="uid://choovqpppnnn8" path="res://Scenes/Screen/power_up_gui/side_box.tscn" id="2_s38oq"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cbuxme13i7461" path="res://Scenes/Entity/powerups/fast.tscn" id="5_u7n7t"]
 [ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/powerups/slow.tscn" id="6_jm6xu"]
 [ext_resource type="PackedScene" uid="uid://tvnysemm4w0v" path="res://Scenes/Screen/power_up_gui/corner_box.tscn" id="6_t4b7u"]
+[ext_resource type="PackedScene" uid="uid://bkg4oxvj73ddo" path="res://Scenes/Entity/powerups/fling.tscn" id="7_u7n7t"]
 
 [node name="Powerup_UI" type="Control"]
 custom_minimum_size = Vector2(480, 270)
@@ -20,6 +21,7 @@ vertical_box_packed = ExtResource("2_s38oq")
 corner_box_packed = ExtResource("6_t4b7u")
 powerups_packed = Dictionary[String, PackedScene]({
 "fast": ExtResource("5_u7n7t"),
+"fling": ExtResource("7_u7n7t"),
 "freeze": ExtResource("4_t4b7u"),
 "slow": ExtResource("6_jm6xu")
 })
@@ -32,7 +34,6 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -80.0
-offset_bottom = -105.0
 grow_horizontal = 0
 grow_vertical = 2
 alignment = 1
@@ -47,7 +48,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -469.0
 offset_top = -94.0
-offset_right = -3.0
+offset_right = -69.0
 offset_bottom = -3.0
 grow_horizontal = 0
 grow_vertical = 0

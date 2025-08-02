@@ -13,17 +13,21 @@ func _update_powerup_bar():
 	#deleting all of the boxes in vbox
 	for child in $VBoxContainer.get_children():
 		child.queue_free()
+	for child in $HBoxContainer.get_children():
+		child.queue_free()
 
 	#placing back containers for all of the powerups
 	for powerup in Global.player_powerups:
-		if powerup.ui_button == 0: #does the ui need to be on the side
-			if not powerup.target: #if the powerup isn't applied directly to a target
-				var vertical_box = vertical_box_packed.instantiate()
-				vertical_box.powerup = powerup
-				$VBoxContainer.add_child(vertical_box)
+		if powerup.uses_left <= 0:
+			Global.player_powerups.erase(powerup)
+			
+		elif powerup.powerup_type == powerup.PowerUpType.SPAWN: #if the powerup isn't applied directly to a target
+			var vertical_box = vertical_box_packed.instantiate()
+			vertical_box.powerup = powerup
+			$VBoxContainer.add_child(vertical_box)
 	
-				vertical_box.powerup_button.pressed.connect(_on_powerup_clicked.bind(powerup))
-		elif powerup.ui_button == 1: #if not appear in the corner
+			vertical_box.powerup_button.pressed.connect(_on_powerup_clicked.bind(powerup))
+		elif powerup.powerup_type == powerup.PowerUpType.ACTION: #if not appear in the corner
 			print("dash!")
 			var corner_box = corner_box_packed.instantiate()
 			corner_box.powerup = powerup
@@ -48,17 +52,16 @@ func _on_powerup_clicked(powerup: Resource):
 	var powerup_img = TextureRect.new()
 	powerup_img.texture = powerup.image
 	powerup_img.size = Vector2(64, 64)
+	powerup_img.z_index = -1
 	
 	var instance_powerup = powerups_packed[powerup.active_ability].instantiate()
-	
-		# here is where you add collision stuff and whatever
-		# to get the abilities working n all
-	
+	powerup_img.add_child(instance_powerup)
+
 	Global.cur_level_reference.add_child(powerup_img)
 	powerup_img.global_position = click_position
-	if powerup.PowerUpType.LIMITED_USE == powerup.powerup_type:
+	if powerup.duration_type == 0:
 		await get_tree().create_timer(powerup.duration).timeout
 		Global.cur_level_reference.remove_child(powerup_img)
 		powerup_img.queue_free()
-	elif powerup.PowerUpType.ROUND_START == powerup.powerup_type:
+	elif powerup.duration_type == 1:
 		Global.round_powerups_active[powerup_img.name] = powerup.duration

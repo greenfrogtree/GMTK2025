@@ -1,20 +1,21 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=4 format=3 uid="uid://nn620afebpcg"]
 
-[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Characters/Chief.png" id="1_8t3u2"]
-[ext_resource type="Texture2D" uid="uid://c0m4hyy276ra3" path="res://Assets/Props/teriyaka sauce splotch.png" id="2_3gu2u"]
+[ext_resource type="Texture2D" uid="uid://bywjwcink144i" path="res://Assets/Props/teriyaki power up.png" id="1_8t3u2"]
+[ext_resource type="Texture2D" uid="uid://c0m4hyy276ra3" path="res://Assets/Props/teriyaki sauce splotch.png" id="2_3gu2u"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="3_un2g2"]
 
 [resource]
 script = ExtResource("3_un2g2")
 powerup_name = "Teriyaki sauce"
-powerup_type = 1
+powerup_type = 2
 description = "Slows down entities. Lasts 3 rounds"
 ui_button = 0
 card_preview = ExtResource("1_8t3u2")
 image = ExtResource("2_3gu2u")
 target = ""
 impact = 0.0
-uses = 2
+uses = 3
 active_ability = "slow"
-duration = 3
+duration = 2
+duration_type = 1
 metadata/_custom_type_script = "uid://bfhlu3fib582e"
