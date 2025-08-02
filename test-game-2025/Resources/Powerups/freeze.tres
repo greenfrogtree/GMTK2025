@@ -7,13 +7,13 @@
 script = ExtResource("2_bhtkj")
 powerup_name = "Freeze zone"
 powerup_type = 2
-description = "Freezes entities. Lasts 3 seconds."
+description = "Freezes entities. 4 uses."
 card_preview = ExtResource("1_f880o")
 image = ExtResource("1_f880o")
 target = ""
 impact = 0.0
-uses = 2
+uses = 4
 active_ability = "freeze"
-duration = 3
-duration_type = null
+duration = 2
+duration_type = 0
 funny = ""

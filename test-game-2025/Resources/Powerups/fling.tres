@@ -5,15 +5,15 @@
 
 [resource]
 script = ExtResource("2_ot1p1")
-powerup_name = "Flingin' Chopstick"
+powerup_name = "Chopstick"
 powerup_type = 2
-description = "Flings entities to a random point on their path."
+description = "Flings entities to a random point. 4 uses."
 card_preview = ExtResource("1_vulo5")
 image = ExtResource("1_vulo5")
 target = ""
 impact = 0.0
-uses = 3
+uses = 4
 active_ability = "fling"
-duration = 15
+duration = 10
 duration_type = 0
 funny = "Don't play with your food!"

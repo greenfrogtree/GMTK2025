@@ -5,14 +5,14 @@
 
 [resource]
 script = ExtResource("2_6hler")
-powerup_name = "Fisticuffs"
+powerup_name = "Ginger"
 powerup_type = 1
-description = "+3 Punch charge to knock back enemies. Only works when running to chairs."
+description = "+4 Punch charge, useable when music stops."
 card_preview = ExtResource("1_ug7ay")
 image = ExtResource("1_ug7ay")
 target = "enemy"
 impact = 0.0
-uses = 3
+uses = 4
 active_ability = ""
 duration = 0
 duration_type = null

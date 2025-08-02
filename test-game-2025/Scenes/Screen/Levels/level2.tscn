@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="9_br8ud"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="10_cj8rr"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="11_7m5yo"]
-[ext_resource type="Texture2D" uid="uid://bx8cavn62ry3u" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="12_m0qsd"]
+[ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="12_m0qsd"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -87,36 +87,36 @@ curve = SubResource("Curve2D_u7krg")
 position = Vector2(-172.675, 10.9272)
 progress = 827.009
 rotates = false
-speed = 70.0
-chair_rush_speed = 35.0
+speed = 90.0
+chair_rush_speed = 45.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("11_7m5yo")]
 position = Vector2(176.984, 21.5397)
 progress = 347.996
 rotates = false
-speed = 70.0
-chair_rush_speed = 35.0
+speed = 90.0
+chair_rush_speed = 45.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_7m5yo")]
 position = Vector2(110.091, -176.656)
 progress = 120.992
 rotates = false
-speed = 70.0
-chair_rush_speed = 35.0
+speed = 90.0
+chair_rush_speed = 45.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_7m5yo")]
-position = Vector2(-26.3257, 148.279)
+position = Vector2(-26.3261, 148.279)
 progress = 609.8
 rotates = false
-speed = 70.0
-chair_rush_speed = 35.0
+speed = 90.0
+chair_rush_speed = 45.0
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("11_7m5yo")]
 position = Vector2(-167.049, -100.984)
 progress = 942.7
 rotates = false
-speed = 70.0
-chair_rush_speed = 35.0
+speed = 90.0
+chair_rush_speed = 45.0
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2

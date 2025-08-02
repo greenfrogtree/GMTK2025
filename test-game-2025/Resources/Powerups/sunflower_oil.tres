@@ -8,14 +8,14 @@
 script = ExtResource("2_wu8d6")
 powerup_name = "Sunflower oil"
 powerup_type = 2
-description = "Speed zone. Lasts 3 rounds."
+description = "Speed zone. Lasts 2 rounds. 5 uses."
 card_preview = ExtResource("1_wu8d6")
 image = ExtResource("2_1uer6")
 target = ""
 impact = 2.5
-uses = 3
+uses = 5
 active_ability = "fast"
-duration = 3
+duration = 2
 duration_type = null
 funny = ""
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

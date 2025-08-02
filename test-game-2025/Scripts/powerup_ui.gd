@@ -10,12 +10,8 @@ func _ready():
 	SignalBus.bar_powerup_added.connect(_update_powerup_bar)
 
 func _update_powerup_bar():
-	for child in $VBoxContainer.get_children():
-		$VBoxContainer.remove_child(child)
-		child.queue_free()
-	for child in $HBoxContainer.get_children():
-		$HBoxContainer.remove_child(child)
-		child.queue_free()
+	clear_children($VBoxContainer)
+	clear_children($HBoxContainer)
 	#placing back containers for all of the powerups
 	for powerup in Global.player_powerups:
 		if powerup.uses_left <= 0:
@@ -62,3 +58,8 @@ func place_down_power(powerup : powerupres):
 		powerup_img.queue_free()
 	elif powerup.duration_type == 1:#if the duration type is in rounds
 		Global.round_powerups_active[powerup_img.name] = powerup.duration
+
+func clear_children(node: Node2D):
+	var children = node.get_children()
+	for child in children:
+		child.queue_free()

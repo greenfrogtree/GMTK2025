@@ -96,7 +96,7 @@ func _process(delta)-> void:
 			if Input.is_action_just_pressed("click") and not punch_queued:
 				var powerup_ref
 				for powerup in Global.player_powerups:
-					if powerup.powerup_name == "Pick-up":
+					if powerup.powerup_name == "Ginger":
 						powerup_ref = powerup
 				if powerup_ref:
 					powerup_ref.uses_left -= 1
