@@ -47,8 +47,6 @@ func _process(_delta: float) -> void:
 
 #region Music start and stop functions
 func music_stop():
-	if randf() < 0.5:
-		SignalBus.powerup_pickup.emit()
 	SignalBus.emit_signal("music_stopped")
 	inner_wall.get_child(0).disabled = true
 	inner_wall.visible = false
@@ -77,6 +75,9 @@ func music_start():
 		if node_removed:
 			Global.cur_level_reference.remove_child(node_removed)
 			node_removed.queue_free()
+	
+	if randf() < 0.5:
+		SignalBus.powerup_pickup.emit()
 	
 	timer.wait_time =randi_range(5,10)
 	timer.start()
