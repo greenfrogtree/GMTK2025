@@ -5,6 +5,7 @@ extends Control
 @export var powerup_button : TextureButton
 @export var uses_label : Label
 
+@export var outline_shader : Material
 var mouse_position : Vector2
 
 func _ready() -> void:
@@ -24,7 +25,12 @@ func update_uses():
 		self.queue_free()
 
 func _on_texture_button_mouse_entered() -> void:
-	powerup_button.set_instance_shader_parameter("shader_parameter/width", float(1.0))
+	powerup_button.material = outline_shader
+	powerup_button.material.set_shader_parameter("shader_parameter/width", float(1.0))
+	var tween = create_tween()
+	tween.tween_property(powerup_button.get_parent(),"scale",Vector2(1.2,1.2),0.1)
 
 func _on_texture_button_mouse_exited() -> void:
-	powerup_button.set_instance_shader_parameter("shader_parameter/width", float(0.0))
+	powerup_button.material = null
+	var tween = create_tween()
+	tween.tween_property(powerup_button.get_parent(),"scale",Vector2(1.0,1.0),0.1)

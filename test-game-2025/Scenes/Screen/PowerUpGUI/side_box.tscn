@@ -1,15 +1,24 @@
-[gd_scene load_steps=9 format=3 uid="uid://choovqpppnnn8"]
+[gd_scene load_steps=11 format=3 uid="uid://choovqpppnnn8"]
 
 [ext_resource type="Script" uid="uid://bsc2rciv77lom" path="res://Scenes/Screen/PowerUpGUI/side_box.gd" id="1_rhoxr"]
 [ext_resource type="Shader" uid="uid://bh5ohug3ql2q5" path="res://Resources/outline.gdshader" id="2_e8dej"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_mngm2"]
+[ext_resource type="Material" uid="uid://dy8wn5n4o6dm1" path="res://Resources/outline_material.tres" id="3_4joid"]
 [ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="3_e8dej"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4oro1"]
+shader = ExtResource("2_e8dej")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 0
+shader_parameter/inside = false
+shader_parameter/add_margins = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oehap"]
 shader = ExtResource("2_e8dej")
 shader_parameter/color = Color(1, 1, 0.403922, 1)
 shader_parameter/width = 1.0
-shader_parameter/pattern = 1
+shader_parameter/pattern = 2
 shader_parameter/inside = false
 shader_parameter/add_margins = false
 
@@ -90,7 +99,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(155, 25), Vector2(60, 25)]
+"values": [Vector2(116.5, 20), Vector2(26.5, 20)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -114,7 +123,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.31),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(159, 0), Vector2(64, 0)]
+"values": [Vector2(116.5, 10), Vector2(26.5, 10)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tuer4"]
@@ -124,14 +133,16 @@ _data = {
 }
 
 [node name="PowerupContainer" type="VBoxContainer" node_paths=PackedStringArray("powerup_button", "uses_label")]
+material = SubResource("ShaderMaterial_4oro1")
 offset_right = 53.0
 offset_bottom = 69.0
 script = ExtResource("1_rhoxr")
 powerup_button = NodePath("FreeMovementTextureButton/CenterTexture/TextureButton")
 uses_label = NodePath("FreeMovementUsesLabel/CenterUsesLabel/UsesLabel")
+outline_shader = ExtResource("3_4joid")
 
 [node name="FreeMovementTextureButton" type="Control" parent="."]
-custom_minimum_size = Vector2(20, 40)
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_vertical = 10
 
@@ -142,10 +153,6 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 33.5
-offset_top = 5.0
-offset_right = 33.5
-offset_bottom = 5.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -171,6 +178,7 @@ stretch_mode = 0
 [node name="FreeMovementUsesLabel" type="Control" parent="."]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
+size_flags_vertical = 4
 
 [node name="CenterUsesLabel" type="Control" parent="FreeMovementUsesLabel"]
 layout_mode = 1
@@ -181,6 +189,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.04811, 1.04811)
 
 [node name="UsesLabel" type="Label" parent="FreeMovementUsesLabel/CenterUsesLabel"]
 layout_mode = 1
