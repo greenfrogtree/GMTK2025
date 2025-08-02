@@ -39,6 +39,7 @@ func _ready()->void:
 	print(self.get_path())
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
+	hit_box *= (Global.passive_mults["chair_sit_range"] / 3)
 
 	stretch_and_squash()
 
@@ -73,7 +74,7 @@ func _process(delta)-> void:
 				velocity += (input_dir*accel*delta)
 				velocity = velocity.limit_length(speed*Global.passive_mults["player_speed"])
 			
-			if Input.is_action_pressed("dash") and !dashing:
+			if Input.is_action_just_pressed("dash") and !dashing:
 				print("action pressed dash")
 				var powerup_ref
 				for powerup in Global.player_powerups:
@@ -100,7 +101,7 @@ func _process(delta)-> void:
 						moveTween.kill()
 					moveTween = create_tween()
 					set_collision_layer_value(1, false)
-					moveTween.tween_property(self, "global_position", Global.cur_level_reference.get_global_mouse_position(), 2.5)
+					moveTween.tween_property(self, "global_position", Global.cur_level_reference.get_global_mouse_position(), 2)
 					await moveTween.finished
 					set_collision_layer_value(1, true)
 			

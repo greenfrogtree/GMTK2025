@@ -7,7 +7,7 @@
 script = ExtResource("2_h3ad1")
 powerup_name = "Wide plate"
 powerup_type = 0
-description = "Plate sitting hitbox is larger."
+description = "Plate and player sitting hitbox is larger."
 card_preview = ExtResource("1_q4a40")
 image = ExtResource("1_q4a40")
 target = "chair_sit_range"
