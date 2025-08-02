@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="9_sq2d3"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="10_8qv78"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="11_5y8ci"]
-[ext_resource type="Texture2D" uid="uid://bx8cavn62ry3u" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="12_528qe"]
+[ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="12_528qe"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -99,37 +99,43 @@ curve = SubResource("Curve2D_u7krg")
 position = Vector2(-144.267, 70.3674)
 progress = 760.06
 rotates = false
-speed = 90.0
+speed = 130.0
+chair_rush_speed = 65.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(-67.8016, 139.293)
 progress = 652.32
 rotates = false
-speed = 90.0
+speed = 130.0
+chair_rush_speed = 65.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(124.294, 107.745)
 progress = 449.975
 rotates = false
-speed = 90.0
+speed = 130.0
+chair_rush_speed = 65.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(185.39, -21.4351)
 progress = 303.287
 rotates = false
-speed = 90.0
+speed = 130.0
+chair_rush_speed = 65.0
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(-181.36, -42.8824)
 progress = 881.743
 rotates = false
-speed = 90.0
+speed = 130.0
+chair_rush_speed = 65.0
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(-102.683, -180.025)
 progress = 1045.26
 rotates = false
-speed = 90.0
+speed = 130.0
+chair_rush_speed = 65.0
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2

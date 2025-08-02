@@ -34,7 +34,7 @@ func sequence1():
 				"You reading this? I'll explain powerups briefly.",
 				"PASSIVE powerups are simple stat boosts to help you. \n ACTION powerups give you an ability, like dash or punch. \n SPAWN powerups spawn different things onto the field.",
 				"Use ACTION powerups by pressing their keyboard letter. To use SPAWN powerups, click on the item in the bar to select, then click again to place.",
-				"Sometimes, you will find powerup pickups on the field. These give you additional powerup charges, but can be hard to get.",
+				"Sometimes, you will find powerup pickups on the field. These give you additional powerup charges, but can be hard to get. Rush to get them before the other sushi do.",
 				"Good luck! I believe in you."] )
 	await SignalBus.powerup_selected
 	switch_to_level(level_array['level1'])
