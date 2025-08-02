@@ -50,7 +50,7 @@ navigation_layers = 3
 [node name="Powerup_UI2" parent="UILayer" instance=ExtResource("4_ifrg0")]
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("5_l2l8h")]
-position = Vector2(114, -45)
+position = Vector2(160, -85)
 
 [node name="ChairManager" type="Node" parent="."]
 script = ExtResource("6_i3f6t")
