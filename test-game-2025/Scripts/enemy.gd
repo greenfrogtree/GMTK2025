@@ -13,7 +13,7 @@ var cur_state: State = State.CIRCLE # Initial state
 
 
 #region Variables for chair seeking
-@onready var navigation_agent_2d: NavigationAgent2D = $NavigationAgent2D
+@export var navigation_agent_2d: NavigationAgent2D
 var nearest_chair_target: Chair = null # The actual Chair node instance
 var is_targeting_chair: bool = false # Flag to prevent multiple enemies from targeting the same chair
 var moveTween: Tween
@@ -30,11 +30,11 @@ var squashing:= false
 @export var possible_sprites: Array[Texture2D]
 
 var nav_check:= 0.0
-var debug := false
+@export var debug := false
 var direction_to_chair= Vector2(0,0)
+var even:= false
 func _ready() -> void:
-	if name == "Enemy1":
-		debug = true
+
 	speed *= Global.passive_mults["enemy_speed"]
 	var rng = RandomNumberGenerator.new()
 	sprite.texture = possible_sprites[rng.randi_range(0,possible_sprites.size()-1)]
@@ -56,21 +56,26 @@ func _physics_process(delta: float) -> void:
 				stretch_and_squash()
 			
 		State.CHAIR:
-			
+			#navigation_agent_2d.global_position = enemy_character_body.global_position
 			hit_box.disabled = false
 			if nearest_chair_target == null or nearest_chair_target.taken:
 				_find_nearest_available_chair()
 			if nearest_chair_target != null:
-				nav_check -= delta
-				if nav_check <= 0.0:
-					nav_check = 0.1
-					direction_to_chair = (navigation_agent_2d.get_next_path_position() - enemy_character_body.global_position).normalized()
+				
+				direction_to_chair = (navigation_agent_2d.get_next_path_position() - enemy_character_body.global_position).normalized()
 			#	var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
 				
-				#if debug:
-					#print(direction_to_chair)
-				enemy_character_body.velocity = direction_to_chair * chair_rush_speed + knockback
-				#print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
+				if debug:
+					print("Position:", enemy_character_body.global_position)
+					print("Target:", navigation_agent_2d.target_position)
+					print("Next Path Pos:", navigation_agent_2d.get_next_path_position())
+					print("Next Point", navigation_agent_2d.get_current_navigation_path_index())
+					print("Direction:",(navigation_agent_2d.get_next_path_position() - enemy_character_body.global_position).normalized())
+					
+					print("Is finished:", navigation_agent_2d.is_navigation_finished())
+					print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
+				enemy_character_body.velocity = direction_to_chair * chair_rush_speed #+ knockback
+				
 				enemy_character_body.move_and_slide()
 				
 				if enemy_character_body.velocity.length_squared() > 0:

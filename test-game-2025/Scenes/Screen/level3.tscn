@@ -17,6 +17,7 @@
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
+cell_size = 10.0
 agent_radius = 20.0
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
@@ -108,21 +109,21 @@ speed = 70.0
 chair_rush_speed = 35.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_qpexu")]
-position = Vector2(95.559, -185.523)
+position = Vector2(95.5591, -185.523)
 progress = 103.938
 rotates = false
 speed = 70.0
 chair_rush_speed = 35.0
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("11_qpexu")]
-position = Vector2(185.988, -2.5431)
+position = Vector2(185.988, -2.54359)
 progress = 322.095
 rotates = false
 speed = 70.0
 chair_rush_speed = 35.0
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("11_qpexu")]
-position = Vector2(-121.384, -160.365)
+position = Vector2(-121.382, -160.368)
 progress = 1018.18
 rotates = false
 speed = 70.0

@@ -105,14 +105,14 @@ position = Vector2(1, 46)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("11_h82u3")]
-position = Vector2(-31.6382, -209.125)
+position = Vector2(-31.6347, -209.126)
 progress = 1123.27
 rotates = false
 speed = 110.0
 chair_rush_speed = 55.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("11_h82u3")]
-position = Vector2(161.894, 50.6865)
+position = Vector2(161.894, 50.6866)
 progress = 380.952
 rotates = false
 speed = 110.0
@@ -126,28 +126,28 @@ speed = 110.0
 chair_rush_speed = 55.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_h82u3")]
-position = Vector2(-131.213, -150.033)
+position = Vector2(-131.215, -150.03)
 progress = 1004.0
 rotates = false
 speed = 110.0
 chair_rush_speed = 55.0
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("11_h82u3")]
-position = Vector2(113.08, -174.832)
+position = Vector2(113.08, -174.833)
 progress = 124.564
 rotates = false
 speed = 110.0
 chair_rush_speed = 55.0
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("11_h82u3")]
-position = Vector2(-132.438, 88.8983)
+position = Vector2(-132.438, 88.8984)
 progress = 738.051
 rotates = false
 speed = 110.0
 chair_rush_speed = 55.0
 
 [node name="Enemy7" parent="EnemyPath" instance=ExtResource("11_h82u3")]
-position = Vector2(48.4676, 142.009)
+position = Vector2(48.4677, 142.009)
 progress = 534.554
 rotates = false
 speed = 110.0

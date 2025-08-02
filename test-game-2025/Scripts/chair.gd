@@ -14,7 +14,7 @@ var occupant_type
 var moveTween: Tween
 
 func _ready()->void:
-	sit_detector.get_child(0).shape.size = Vector2(32.5, 32.5) * Global.passive_mults["chair_sit_range"]
+	sit_detector.get_child(0).shape.radius = 25.0 * Global.passive_mults["chair_sit_range"]
 	SignalBus.music_stopped.connect(_on_music_stopped)
 	SignalBus.music_started.connect(_on_music_start)
 	SignalBus.chairs_swapped.connect(_on_chairs_swapped)
@@ -78,7 +78,7 @@ func _on_chairs_swapped():
 		
 		moveTween.tween_property(body, "global_position", occupant.global_position,tween_duration)
 	await get_tree().create_timer(tween_duration).timeout
-	print(body.global_position)
+	#print(body.global_position)
 
 func _on_sit_range_body_entered(body: Node2D) -> void:
 	if body.is_in_group("sitter"):

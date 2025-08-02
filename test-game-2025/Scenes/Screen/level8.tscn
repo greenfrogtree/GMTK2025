@@ -112,49 +112,49 @@ speed = 120.0
 chair_rush_speed = 60.0
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-176.05, -78.7179)
+position = Vector2(-176.05, -78.7174)
 progress = 918.732
 rotates = false
 speed = 120.0
 chair_rush_speed = 60.0
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-115.539, 114.615)
+position = Vector2(-115.539, 114.614)
 progress = 707.285
 rotates = false
 speed = 120.0
 chair_rush_speed = 60.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(173.463, -98.106)
+position = Vector2(173.463, -98.1057)
 progress = 224.815
 rotates = false
 speed = 120.0
 chair_rush_speed = 60.0
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(52.3759, 141.626)
+position = Vector2(52.3762, 141.626)
 progress = 530.636
 rotates = false
 speed = 120.0
 chair_rush_speed = 60.0
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-110.35, -171.966)
+position = Vector2(-110.349, -171.966)
 progress = 1034.31
 rotates = false
 speed = 120.0
 chair_rush_speed = 60.0
 
 [node name="Enemy7" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(150.549, 69.419)
+position = Vector2(150.549, 69.4193)
 progress = 402.846
 rotates = false
 speed = 120.0
 chair_rush_speed = 60.0
 
 [node name="Enemy8" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-171.88, 18.0822)
+position = Vector2(-171.88, 18.0818)
 progress = 819.865
 rotates = false
 speed = 120.0
