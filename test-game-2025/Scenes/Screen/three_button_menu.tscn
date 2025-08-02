@@ -1,8 +1,34 @@
-[gd_scene load_steps=4 format=3 uid="uid://wuc1w8bv5g56"]
+[gd_scene load_steps=13 format=3 uid="uid://wuc1w8bv5g56"]
 
 [ext_resource type="Script" uid="uid://5yol1jc3b2l1" path="res://Scripts/three_button_menu.gd" id="1_8mtn4"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_cxony"]
 [ext_resource type="Script" uid="uid://nrkvfqoujqjd" path="res://Scripts/powerup_button.gd" id="2_hcrnh"]
+
+[sub_resource type="Gradient" id="Gradient_xwl8j"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fm4ga"]
+gradient = SubResource("Gradient_xwl8j")
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_rb6ox"]
+size = Vector2(130, 200)
+
+[sub_resource type="Gradient" id="Gradient_fm4ga"]
+offsets = PackedFloat32Array(0, 0.00649351)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vtb32"]
+gradient = SubResource("Gradient_fm4ga")
+width = 50
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_xwl8j"]
+size = Vector2(130, 200)
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_fm4ga"]
+size = Vector2(130, 200)
+
+[sub_resource type="Gradient" id="Gradient_rb6ox"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_xwl8j"]
+gradient = SubResource("Gradient_rb6ox")
 
 [node name="ThreeButtonMenu" type="Control" node_paths=PackedStringArray("buttons")]
 layout_mode = 3
@@ -14,12 +40,23 @@ grow_vertical = 2
 script = ExtResource("1_8mtn4")
 buttons = [NodePath("HBoxContainer/Button1"), NodePath("HBoxContainer/Button2"), NodePath("HBoxContainer/Button3")]
 
+[node name="TextureRect2" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 0.305882)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_fm4ga")
+
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 39.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -29,19 +66,20 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button1"]
+self_modulate = Color(0.694118, 0, 0.67451, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.031
 anchor_top = 0.049
 anchor_right = 0.969
 anchor_bottom = 0.951
-offset_left = 0.188999
-offset_top = 0.247999
-offset_right = -0.189026
-offset_bottom = -0.248047
+offset_left = 40.133
+offset_top = 18.681
+offset_right = -3.133
+offset_bottom = -29.681
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("1_cxony")
+texture_normal = SubResource("PlaceholderTexture2D_rb6ox")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_hcrnh")
@@ -53,10 +91,10 @@ anchor_left = 0.218
 anchor_top = 0.325
 anchor_right = 0.801
 anchor_bottom = 0.661
-offset_left = 0.173996
-offset_top = 0.199997
-offset_right = 0.0429688
-offset_bottom = -0.0240173
+offset_left = -2.672
+offset_top = -7.0
+offset_right = 0.695999
+offset_bottom = 3.24
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_cxony")
@@ -70,18 +108,15 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = 4.22699
-offset_top = 35.2448
-offset_right = 4.48499
-offset_bottom = 35.0928
+offset_left = -9.128
+offset_top = 12.12
+offset_right = 5.904
+offset_bottom = -9.2
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 8
-text = "
-feiwonfoiewnoiewnfoiewf
-fwfnweoifnewoinfwoiefn"
+theme_override_font_sizes/normal_font_size = 7
+text = "Text TextText Text."
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button1/TextureButton"]
 layout_mode = 1
@@ -90,15 +125,53 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = 1.22699
-offset_top = -167.755
-offset_right = 1.48499
-offset_bottom = -167.907
+offset_left = -11.128
+offset_top = -99.88
+offset_right = 7.904
+offset_bottom = -124.2
 grow_horizontal = 2
 grow_vertical = 2
-text = "
-feiwonfoiewnoiewnfoiewf
-fwfnweoifnewoinfwoiefn"
+theme_override_font_sizes/normal_font_size = 12
+text = "l"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Button1/TextureButton"]
+self_modulate = Color(1, 0.788235, 0, 1)
+layout_mode = 0
+offset_left = 26.0
+offset_top = 25.0
+offset_right = 76.0
+offset_bottom = 35.0
+texture = SubResource("GradientTexture1D_vtb32")
+
+[node name="Label" type="Label" parent="HBoxContainer/Button1/TextureButton/TextureRect"]
+self_modulate = Color(0.517647, 0.447059, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 7
+text = "Passive"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Button1/TextureButton"]
+modulate = Color(0.733333, 0.733333, 0.733333, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -23.0
+offset_right = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 5
+text = "Funny"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -107,19 +180,20 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button2"]
+self_modulate = Color(0.686275, 0, 0.282353, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.031
 anchor_top = 0.049
 anchor_right = 0.969
 anchor_bottom = 0.951
-offset_left = 0.188999
-offset_top = 0.247999
-offset_right = -0.189026
-offset_bottom = -0.248047
+offset_left = 15.133
+offset_top = 18.681
+offset_right = -28.133
+offset_bottom = -29.681
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("1_cxony")
+texture_normal = SubResource("PlaceholderTexture2D_xwl8j")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_hcrnh")
@@ -131,10 +205,10 @@ anchor_left = 0.218
 anchor_top = 0.325
 anchor_right = 0.801
 anchor_bottom = 0.661
-offset_left = 0.173996
-offset_top = 0.199997
-offset_right = 0.0429688
-offset_bottom = -0.0240173
+offset_left = -2.672
+offset_top = -7.0
+offset_right = 0.695999
+offset_bottom = 3.24
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_cxony")
@@ -148,18 +222,15 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = 4.22699
-offset_top = 33.2448
-offset_right = 4.48499
-offset_bottom = 33.0928
+offset_left = -9.128
+offset_top = 12.12
+offset_right = 5.904
+offset_bottom = -9.2
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 8
-text = "
-feiwonfoiewnoiewnfoiewf
-fwfnweoifnewoinfwoiefn"
+theme_override_font_sizes/normal_font_size = 7
+text = "Text TextText Text."
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button2/TextureButton"]
 layout_mode = 1
@@ -168,15 +239,52 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -3.77301
-offset_top = -176.755
-offset_right = -3.51501
-offset_bottom = -176.907
+offset_left = -11.128
+offset_top = -99.88
+offset_right = 7.904
+offset_bottom = -124.2
 grow_horizontal = 2
 grow_vertical = 2
-text = "
-feiwonfoiewnoiewnfoiewf
-fwfnweoifnewoinfwoiefn"
+theme_override_font_sizes/normal_font_size = 12
+text = "o"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Button2/TextureButton"]
+self_modulate = Color(0.215686, 0.854902, 0.2, 1)
+offset_left = 26.0
+offset_top = 25.0
+offset_right = 76.0
+offset_bottom = 35.0
+texture = SubResource("GradientTexture1D_vtb32")
+
+[node name="Label" type="Label" parent="HBoxContainer/Button2/TextureButton/TextureRect"]
+self_modulate = Color(0, 0.439216, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 7
+text = "Spawn"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Button2/TextureButton"]
+modulate = Color(0.733333, 0.733333, 0.733333, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -23.0
+offset_right = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 5
+text = "Funny"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -185,19 +293,20 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="TextureButton" type="TextureButton" parent="HBoxContainer/Button3"]
+self_modulate = Color(0.682353, 0, 1, 1)
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.031
 anchor_top = 0.049
 anchor_right = 0.969
 anchor_bottom = 0.951
-offset_left = 0.188999
-offset_top = 0.247999
-offset_right = -0.189026
-offset_bottom = -0.248047
+offset_left = -9.898
+offset_top = 18.681
+offset_right = -54.102
+offset_bottom = -29.681
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("1_cxony")
+texture_normal = SubResource("PlaceholderTexture2D_fm4ga")
 ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("2_hcrnh")
@@ -209,10 +318,10 @@ anchor_left = 0.218
 anchor_top = 0.325
 anchor_right = 0.801
 anchor_bottom = 0.661
-offset_left = 0.173996
-offset_top = 0.199997
-offset_right = 0.0429688
-offset_bottom = -0.0240173
+offset_left = -2.672
+offset_top = -7.0
+offset_right = 0.695999
+offset_bottom = 3.24
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_cxony")
@@ -226,18 +335,15 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = -0.904385
-offset_top = 31.2448
-offset_right = -0.646393
-offset_bottom = 31.0928
+offset_left = -9.128
+offset_top = 12.12
+offset_right = 5.904
+offset_bottom = -9.2
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 8
-text = "
-feiwonfoiewnoiewnfoiewf
-fwfnweoifnewoinfwoiefn"
+theme_override_font_sizes/normal_font_size = 7
+text = "Text TextText Text. Tto Te rt4t"
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="ItemName" type="RichTextLabel" parent="HBoxContainer/Button3/TextureButton"]
 layout_mode = 1
@@ -246,14 +352,74 @@ anchor_left = 0.107
 anchor_top = 0.643
 anchor_right = 0.924
 anchor_bottom = 0.92
-offset_left = 1.09562
-offset_top = -168.755
-offset_right = 1.35361
-offset_bottom = -168.907
+offset_left = -11.128
+offset_top = -99.88
+offset_right = 7.904
+offset_bottom = -124.2
 grow_horizontal = 2
 grow_vertical = 2
-text = "
-feiwonfoiewnoiewnfoiewf
-fwfnweoifnewoinfwoiefn"
+theme_override_font_sizes/normal_font_size = 12
+text = "o"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/Button3/TextureButton"]
+self_modulate = Color(0.392157, 0.784314, 1, 1)
+offset_left = 26.0
+offset_top = 25.0
+offset_right = 76.0
+offset_bottom = 35.0
+texture = SubResource("GradientTexture1D_vtb32")
+
+[node name="Label" type="Label" parent="HBoxContainer/Button3/TextureButton/TextureRect"]
+self_modulate = Color(0.0980392, 0.294118, 0.588235, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 7
+text = "Action"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer/Button3/TextureButton"]
+modulate = Color(0.733333, 0.733333, 0.733333, 1)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = -23.0
+offset_right = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 5
+text = "Funny"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="."]
+self_modulate = Color(1, 0.635294, 0, 1)
+layout_mode = 0
+offset_left = 90.0
+offset_top = 27.0
+offset_right = 390.0
+offset_bottom = 57.0
+texture = SubResource("GradientTexture1D_xwl8j")
+
+[node name="Label" type="Label" parent="TextureRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "Choose an upgrade"
 horizontal_alignment = 1
 vertical_alignment = 1

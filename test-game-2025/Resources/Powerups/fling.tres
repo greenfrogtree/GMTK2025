@@ -16,3 +16,4 @@ uses = 3
 active_ability = "fling"
 duration = 15
 duration_type = 0
+funny = "Don't play with your food!"

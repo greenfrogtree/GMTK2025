@@ -7,8 +7,7 @@
 script = ExtResource("2_wu8d6")
 powerup_name = "Speed plate"
 powerup_type = 2
-description = "Zoom zone, lasts 1 round"
-ui_button = 0
+description = "Speed zone. Lasts 3 rounds."
 card_preview = ExtResource("1_qqt2i")
 image = ExtResource("1_qqt2i")
 target = ""
@@ -17,4 +16,5 @@ uses = 3
 active_ability = "fast"
 duration = 3
 duration_type = 1
+funny = "Weeeeeeeeee"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

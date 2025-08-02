@@ -5,10 +5,9 @@
 
 [resource]
 script = ExtResource("2_h3ad1")
-powerup_name = "Wide chair"
+powerup_name = "Wide plate"
 powerup_type = 0
-description = "Chair sitting hitbox is larger"
-ui_button = 0
+description = "Plate sitting hitbox is larger."
 card_preview = ExtResource("1_q4a40")
 image = ExtResource("1_q4a40")
 target = "chair_sit_range"
@@ -16,3 +15,5 @@ impact = 1.5
 uses = 0
 active_ability = ""
 duration = 0
+duration_type = null
+funny = "I swear it can fit two sushi"

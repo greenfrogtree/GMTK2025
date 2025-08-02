@@ -8,8 +8,7 @@
 script = ExtResource("3_un2g2")
 powerup_name = "Teriyaki sauce"
 powerup_type = 2
-description = "Slows down entities. Lasts 3 rounds"
-ui_button = 0
+description = "Slows down entities. Lasts 2 rounds"
 card_preview = ExtResource("1_8t3u2")
 image = ExtResource("2_3gu2u")
 target = ""
@@ -18,4 +17,5 @@ uses = 3
 active_ability = "slow"
 duration = 2
 duration_type = 1
+funny = "Sticky, savory, snatched"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

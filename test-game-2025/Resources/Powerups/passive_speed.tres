@@ -5,10 +5,9 @@
 
 [resource]
 script = ExtResource("2_w6kak")
-powerup_name = "More scared"
+powerup_name = "Less filling"
 powerup_type = 0
-description = "So scared, the player gets 10% speed boost permanently"
-ui_button = 2
+description = "Player moves faster."
 card_preview = ExtResource("1_kl5br")
 image = ExtResource("1_kl5br")
 target = "player_speed"
@@ -16,4 +15,6 @@ impact = 1.1
 uses = 0
 active_ability = ""
 duration = 0
+duration_type = null
+funny = "They won't notice if you don't get eaten"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

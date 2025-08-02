@@ -7,7 +7,7 @@
 script = ExtResource("2_6hler")
 powerup_name = "Fisticuffs"
 powerup_type = 1
-description = "Puncho Punch"
+description = "+3 Punch charge to knock back enemies. Only works when running to chairs."
 card_preview = ExtResource("1_ug7ay")
 image = ExtResource("1_ug7ay")
 target = "enemy"
@@ -16,3 +16,4 @@ uses = 3
 active_ability = ""
 duration = 0
 duration_type = null
+funny = "OUTTA MY WAY"

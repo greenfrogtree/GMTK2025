@@ -17,6 +17,7 @@ enum PowerUpType {PASSIVE, ACTION, SPAWN}
 @export var active_ability: String
 @export var duration: int = 0
 @export_enum("Seconds", "Rounds") var duration_type
+@export var funny: String
 var uses_left: int = 0
 
 #endregion

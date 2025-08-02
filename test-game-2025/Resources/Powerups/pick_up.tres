@@ -7,7 +7,7 @@
 script = ExtResource("2_m864h")
 powerup_name = "Pick-up"
 powerup_type = 1
-description = "Chef picks you up and puts you down at mouse location. The pickup takes 2.5 seconds."
+description = "3 Chef calls to move you to mouse location in 2.5s."
 card_preview = ExtResource("1_4i3sj")
 image = ExtResource("1_4i3sj")
 target = "teleport"
@@ -16,3 +16,4 @@ uses = 3
 active_ability = ""
 duration = 0
 duration_type = null
+funny = "A turtle can get me there faster"
