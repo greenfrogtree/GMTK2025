@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://b16ff2uy8pli2"]
 
-[ext_resource type="Script" uid="uid://bem4brr5g1k8q" path="res://Scenes/Entity/cloche.gd" id="1_24yor"]
+[ext_resource type="Script" path="res://Scenes/Entity/cloche.gd" id="1_24yor"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_31xon"]
 
 [sub_resource type="Animation" id="Animation_24yor"]
@@ -96,6 +96,7 @@ _data = {
 }
 
 [node name="Cloche" type="Node2D"]
+visible = false
 y_sort_enabled = true
 script = ExtResource("1_24yor")
 
