@@ -1,8 +1,9 @@
-[gd_scene load_steps=16 format=3 uid="uid://rxlk1h4x820c"]
+[gd_scene load_steps=17 format=3 uid="uid://rxlk1h4x820c"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ajhs4"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_uabm6"]
 [ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_3ol2h"]
+[ext_resource type="AudioStream" uid="uid://o5nvludeintl" path="res://AUD-20250801-WA0017.mp3" id="4_g50s5"]
 [ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="4_s0pdn"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="5_vkckx"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="6_d74tc"]
@@ -41,6 +42,7 @@ chairs_center = Vector2(0, 14)
 player = NodePath("CharacterBody2D3")
 inner_wall = NodePath("WallInner")
 timer = NodePath("Timer")
+music = ExtResource("4_g50s5")
 
 [node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_34kux")
@@ -105,7 +107,7 @@ speed = 70.0
 chair_rush_speed = 35.0
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_7m5yo")]
-position = Vector2(-26.3257, 148.279)
+position = Vector2(-26.3261, 148.279)
 progress = 609.8
 rotates = false
 speed = 70.0
