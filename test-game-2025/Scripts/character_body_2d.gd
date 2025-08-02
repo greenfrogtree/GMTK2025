@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var speed = 50 #dashing and powerups I guess?
+var speed = 70 #dashing and powerups I guess?
 var friction := 300 #the lower the number the more the ground feels like ice
 var accel = 600
 var input_dir := Vector2.ZERO
@@ -91,8 +91,10 @@ func get_movement_input():
 func am_i_going_to_die():
 	if cur_state == State.CIRCLE:
 		SignalBus.get_eaten.emit(self)
+		hit_box.disabled = true
 		await get_tree().create_timer(2).timeout
 		SignalBus.fail.emit()
+		hit_box.disabled = false
 	#if the player is dying from going out of the Area,
 	#the animation and fail.emit() is done by the Area
 func stretch_and_squash():

@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://bqkcpf0k5hsqa"]
+[gd_scene load_steps=14 format=3 uid="uid://bqkcpf0k5hsqa"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_u2v26"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_r0v11"]
@@ -10,21 +10,18 @@
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="8_l0a53"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_pd0so"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_fkcq7"]
-[ext_resource type="Texture2D" uid="uid://c28w5jdvahw4u" path="res://Assets/chopstick_wall.png" id="12_78uuo"]
-[ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/Backgrounds/CBSR_HR.png" id="13_04y1o"]
+[ext_resource type="Texture2D" uid="uid://bx8cavn62ry3u" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="11_34kux"]
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -1, -139, 0, 0, 0, 0, 69, -126, 0, 0, 0, 0, 131, -80, 0, 0, 0, 0, 152, 3, 0, 0, 0, 0, 127, 98, 0, 0, 0, 0, 73, 149, 0, 0, 0, 0, -23, 160, 0, 0, 0, 0, -80, 144, 0, 0, 0, 0, -112, 120, 0, 0, 0, 0, -145, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -157, 21, 0, 0, 0, 0, -158, -3, 0, 0, 0, 0, -150, -52, 0, 0, 0, 0, -133, -77, 0, 0, 0, 0, -116, -89, 0, 0, 0, 0, -73, -119, 0, 0, 0, 0, -34, -135, 0, 0, 0, 0, -1, -138)
+"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -83, 136, 0, 0, 0, 0, -112, 120, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
 }
-point_count = 19
+point_count = 23
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
-radius = 139.004
+radius = 162.0
 
-[sub_resource type="ConcavePolygonShape2D" id="ConcavePolygonShape2D_78uuo"]
-
-[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "inner_wall")]
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "inner_wall", "timer")]
 process_mode = 1
 y_sort_enabled = true
 script = ExtResource("1_u2v26")
@@ -32,9 +29,11 @@ death_animation_packed = ExtResource("2_r0v11")
 fail_screen_packed = ExtResource("3_7nsm7")
 chairs_radius = 50
 chairs_num = 4
-chairs_center = Vector2(0, 60)
+chairs_to_wall = 100
+chairs_center = Vector2(0, 14)
 player = NodePath("CharacterBody2D3")
 inner_wall = NodePath("WallInner")
+timer = NodePath("Timer")
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
@@ -65,165 +64,45 @@ position = Vector2(1, 46)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
-position = Vector2(-52.7182, 151.658)
-rotation = -2.86793
-progress = 534.018
-speed = 20.0
+position = Vector2(-127.066, 97.0729)
+progress = 728.27
+rotates = false
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
-position = Vector2(0.280454, 157.332)
-rotation = 3.02751
+position = Vector2(98.5459, 122.765)
 progress = 479.7
-speed = 20.0
+rotates = false
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
-position = Vector2(51.3008, 151.486)
-rotation = 3.02751
-progress = 428.379
-speed = 20.0
+position = Vector2(-2, -215)
+rotates = false
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("10_fkcq7")]
-position = Vector2(93.0754, 130.04)
-rotation = 2.38476
-progress = 378.904
-speed = 20.0
+position = Vector2(177.396, -86.8671)
+progress = 236.72
+rotates = false
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
-texture = ExtResource("13_04y1o")
+texture = ExtResource("11_34kux")
 
 [node name="WallInner" type="StaticBody2D" parent="."]
-position = Vector2(0, 60)
+z_index = -1
+position = Vector2(0, 14)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallInner"]
+position = Vector2(6, 0)
 shape = SubResource("CircleShape2D_34kux")
-
-[node name="ChopstickWall5" type="Sprite2D" parent="WallInner"]
-position = Vector2(-92, 79)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall6" type="Sprite2D" parent="WallInner"]
-position = Vector2(-72, 96)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall7" type="Sprite2D" parent="WallInner"]
-position = Vector2(-49, 110)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall8" type="Sprite2D" parent="WallInner"]
-position = Vector2(-23, 120)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall9" type="Sprite2D" parent="WallInner"]
-position = Vector2(0, 122)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall10" type="Sprite2D" parent="WallInner"]
-position = Vector2(25, 120)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall11" type="Sprite2D" parent="WallInner"]
-position = Vector2(54, 112)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall12" type="Sprite2D" parent="WallInner"]
-position = Vector2(74, 96)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall13" type="Sprite2D" parent="WallInner"]
-position = Vector2(95, 78)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall14" type="Sprite2D" parent="WallInner"]
-position = Vector2(114, 53)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall15" type="Sprite2D" parent="WallInner"]
-position = Vector2(122, 26)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall16" type="Sprite2D" parent="WallInner"]
-position = Vector2(127, -4)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall17" type="Sprite2D" parent="WallInner"]
-position = Vector2(122, -34)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall18" type="Sprite2D" parent="WallInner"]
-position = Vector2(112, -55)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall19" type="Sprite2D" parent="WallInner"]
-position = Vector2(99, -72)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall20" type="Sprite2D" parent="WallInner"]
-position = Vector2(80, -95)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall21" type="Sprite2D" parent="WallInner"]
-position = Vector2(50, -108)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall22" type="Sprite2D" parent="WallInner"]
-position = Vector2(21, -126)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall23" type="Sprite2D" parent="WallInner"]
-position = Vector2(-11, -129)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall24" type="Sprite2D" parent="WallInner"]
-position = Vector2(-33, -125)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall25" type="Sprite2D" parent="WallInner"]
-position = Vector2(-51, -112)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall26" type="Sprite2D" parent="WallInner"]
-position = Vector2(-73, -102)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall27" type="Sprite2D" parent="WallInner"]
-position = Vector2(-87, -87)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall28" type="Sprite2D" parent="WallInner"]
-position = Vector2(-102, -70)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall29" type="Sprite2D" parent="WallInner"]
-position = Vector2(-113, -50)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall30" type="Sprite2D" parent="WallInner"]
-position = Vector2(-124, -30)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall" type="Sprite2D" parent="WallInner"]
-position = Vector2(-115, 37)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall2" type="Sprite2D" parent="WallInner"]
-position = Vector2(-105, 58)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall3" type="Sprite2D" parent="WallInner"]
-position = Vector2(-124, -10)
-texture = ExtResource("12_78uuo")
-
-[node name="ChopstickWall4" type="Sprite2D" parent="WallInner"]
-position = Vector2(-120, 11)
-texture = ExtResource("12_78uuo")
 
 [node name="WallOuter" type="StaticBody2D" parent="."]
 position = Vector2(0, 60)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallOuter"]
-shape = SubResource("ConcavePolygonShape2D_78uuo")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WallOuter"]
+polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114, 207, -12, 179, 59, 147, 99, 91, 137, 34, 153, -41, 149, -91, 131, -135, 98, -160, 70, -195, -4, -195, -81, -166, -159, -113, -210, -60, -241, -2, -251, -23, -304, -246, -173, -232, 110, -105, 203, 142, 209, 312, -114, 14, -294)
+
+[node name="Timer" type="Timer" parent="."]
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 
 [editable path="Camera2D"]

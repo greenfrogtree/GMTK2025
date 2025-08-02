@@ -103,6 +103,7 @@ func _handle_chair_seeking(_delta: float):
 		#start death animation
 		if is_dead == false:
 			is_dead = true
+			hit_box.disabled = true
 			SignalBus.get_eaten.emit(self)
 
 func _find_nearest_available_chair():

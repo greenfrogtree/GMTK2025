@@ -17,7 +17,6 @@
 radius = 43.192
 
 [node name="Enemy" type="PathFollow2D" node_paths=PackedStringArray("sprite")]
-y_sort_enabled = true
 script = ExtResource("1_4gyqm")
 chair_rush_speed = 50.0
 sprite = NodePath("CharacterBody2D/Sprite2D")

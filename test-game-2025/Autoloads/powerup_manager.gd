@@ -106,7 +106,7 @@ func create_pickup():
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
 	print("claimed")
 	var pickup_remove
-	if NodePath(pickups.find_key(powerup)):
+	if pickups.find_key(powerup):
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 1)

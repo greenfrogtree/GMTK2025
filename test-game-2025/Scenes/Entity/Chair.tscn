@@ -15,7 +15,7 @@ sit_detector = NodePath("SitRange")
 hit_box = NodePath("StaticBody2D/CollisionShape2D")
 ejection_point = NodePath("EjectionPoint")
 sitting_point = NodePath("SitPoint")
-tween_duration = 0.1
+tween_duration = 0.2
 
 [node name="Icon" type="Sprite2D" parent="."]
 modulate = Color(1, 0, 1, 1)
@@ -35,7 +35,7 @@ shape = SubResource("RectangleShape2D_gbj34")
 disabled = true
 
 [node name="EjectionPoint" type="Node2D" parent="."]
-position = Vector2(0, -42)
+position = Vector2(0, -107.5)
 
 [node name="SitPoint" type="Node2D" parent="."]
 
