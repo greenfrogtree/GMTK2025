@@ -123,7 +123,7 @@ func spawn_animation(target):
 func spawn_fail_screen():
 	print("fail screen spawned")
 	for powerup in Global.player_powerups:
-		powerup.uses_left = powerup.round_uses_left
+		powerup.uses_left = powerup.uses_from_round
 	var fail_screen = fail_screen_packed.instantiate()
 	ui_layer.add_child(fail_screen)
 
