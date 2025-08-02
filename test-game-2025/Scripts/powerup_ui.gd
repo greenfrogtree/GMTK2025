@@ -59,7 +59,7 @@ func place_down_power(powerup : powerupres):
 	elif powerup.duration_type == 1:#if the duration type is in rounds
 		Global.round_powerups_active[powerup_img.name] = powerup.duration
 
-func clear_children(node: Node2D):
+func clear_children(node: Control):
 	var children = node.get_children()
 	for child in children:
 		child.queue_free()
