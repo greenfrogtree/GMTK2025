@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bqkcpf0k5hsqa"]
+[gd_scene load_steps=14 format=3 uid="uid://bqkcpf0k5hsqa"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_u2v26"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_r0v11"]
@@ -10,9 +10,13 @@
 [ext_resource type="Script" path="res://Scenes/Entity/camera.gd" id="8_l0a53"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_pd0so"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_fkcq7"]
-[ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="11_w86s2"]
-[ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/powerups/slow.tscn" id="12_f62ti"]
-[ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/CBSR_HR.png" id="13_04y1o"]
+[ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/Backgrounds/CBSR_HR.png" id="13_04y1o"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
+vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
+agent_radius = 5.0
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -28,6 +32,10 @@ death_animation_packed = ExtResource("2_r0v11")
 fail_screen_packed = ExtResource("3_7nsm7")
 chairs_radius = 75
 chairs_num = 4
+
+[node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_34kux")
+navigation_layers = 3
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
