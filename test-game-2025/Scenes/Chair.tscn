@@ -21,10 +21,12 @@ tween_duration = 0.1
 sprite = NodePath("Icon")
 
 [node name="Cloche" parent="." instance=ExtResource("2_gbj34")]
+z_index = 1
+z_as_relative = false
+position = Vector2(1, 0)
 
 [node name="Sprite2D" parent="Cloche" index="0"]
 z_index = 1
-z_as_relative = true
 
 [node name="Icon" type="Sprite2D" parent="."]
 texture = ExtResource("3_gbj34")

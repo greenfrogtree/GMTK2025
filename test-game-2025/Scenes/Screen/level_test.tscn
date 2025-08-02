@@ -1,14 +1,16 @@
-[gd_scene load_steps=14 format=3 uid="uid://b2cpdbdyhjtim"]
+[gd_scene load_steps=18 format=3 uid="uid://b2cpdbdyhjtim"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_ca3il"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_sm8sn"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="4_ca3il"]
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="4_kal3t"]
+[ext_resource type="PackedScene" uid="uid://cbuxme13i7461" path="res://Scenes/Entity/powerups/fast.tscn" id="5_6agaw"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="6_3wdqi"]
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="7_3wdqi"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="7_x3bmf"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="8_hjdec"]
+[ext_resource type="PackedScene" uid="uid://dycowd1uaefx1" path="res://Scenes/Entity/powerups/slow.tscn" id="8_xquvr"]
 [ext_resource type="PackedScene" uid="uid://b0xlqg8tqq40g" path="res://Scenes/Entity/converyor_belt.tscn" id="9_x3bmf"]
 [ext_resource type="Texture2D" uid="uid://cxmemo0l4mol6" path="res://Assets/Backgrounds/CBSR_HR.png" id="11_kal3t"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/power_up_gui/powerup_ui.tscn" id="12_kbanu"]
@@ -30,6 +32,18 @@ chairs_num = 8
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="Powerup_UI2" parent="UILayer" instance=ExtResource("12_kbanu")]
+powerups_packed = Dictionary[String, PackedScene]({
+"fast": ExtResource("5_6agaw"),
+"fling": ExtResource("6_35ajr"),
+"freeze": ExtResource("7_cqm3d"),
+"slow": ExtResource("8_xquvr")
+})
+
+[node name="VBoxContainer" parent="UILayer/Powerup_UI2" index="0"]
+offset_bottom = 0.0
+
+[node name="HBoxContainer" parent="UILayer/Powerup_UI2" index="1"]
+offset_right = -69.0
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("4_ca3il")]
 y_sort_enabled = false

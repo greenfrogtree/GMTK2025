@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://yvdqiuy5trll" path="res://Assets/Characters/Hand_Closed.png" id="3_ygfai"]
 
 [node name="DeathAnimation" type="Node2D"]
+z_index = 5
 script = ExtResource("1_12bpq")
 textures = Array[Texture2D]([ExtResource("2_ngsh7"), ExtResource("3_ygfai")])
 
