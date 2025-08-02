@@ -1,17 +1,33 @@
 extends Node
 
 
-var Audio
-var newAudio
-func play_audio():
-	var stream = preload("res://AUD-20250801-WA0018.mp3")
-	newAudio = AudioStreamPlayer2D.new()
-	newAudio.stream = stream
-	newAudio.play()
+var music: AudioStreamPlayer2D
+func _ready() -> void:
+	SignalBus.music_started.connect(resume_music)
+	SignalBus.music_stopped.connect(pause_music)
+	instance_music()
 
-func stop_audio(other: String):
-	Audio.stream_paused = true
 
-func resume_audio(other: String):
-	if newAudio.stream == other:
-		newAudio.stream_paused = false
+func instance_music():
+	music = AudioStreamPlayer2D.new()
+	add_child(music)
+func set_stream(audio: AudioStream):
+	music.stream = audio
+
+func resume_music():
+	music.stream_paused = false
+
+func pause_music():
+	music.stream_paused = true
+
+func play_music():
+	print("Playing ", music.stream)
+	music.play()
+
+func play_sfx(stream: AudioStream, pitch: float = 0.0):
+	var SFX = AudioStreamPlayer2D.new()
+	SFX.stream = stream
+	SFX.pitch_scale = pitch
+	SFX.play()
+	await SFX.finished
+	SFX.queue_free()

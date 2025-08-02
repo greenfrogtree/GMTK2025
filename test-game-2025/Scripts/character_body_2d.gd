@@ -13,6 +13,17 @@ var input_dir := Vector2.ZERO
 enum State{CIRCLE, SEATED}
 @export var squash_frequency:= 0.2
 @export var pixel_perfect_viewport_center: Node2D
+@export var soundfx: Array[AudioStream] #Sound effects go here
+#region NOTE FOR SOUNDS
+
+
+#I could've used a dictionary for this but my ass is lazy!!!
+#simply call the index by doing Audio
+#AudioHandler.play_sfx(soundfx[index], pitch (or u can have no pitch at all and leave it blank)
+
+
+#endregion
+
 var cur_state: State
 var dash_timer
 var dashing := false

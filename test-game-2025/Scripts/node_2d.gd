@@ -11,18 +11,21 @@ extends Node2D
 @export var starting_player_location: Vector2
 @export var inner_wall: StaticBody2D
 @export var timer: Timer
+@export var music: AudioStream
 var music_on = true
 var chair = preload("res://Scenes/Chair.tscn")
 var theta = 0
 var chair_tween: Tween
 @onready var ui_layer= $UILayer
 func _ready() -> void:
-	AudioHandler.play_audio()
+	AudioHandler.instance_music()
+	AudioHandler.set_stream(music)
 	Global.cur_level_reference= self
 	SignalBus.get_eaten.connect(spawn_animation)
 	SignalBus.fail.connect(spawn_fail_screen)
 	SignalBus.player_won.connect(player_won)
 	music_start()
+	AudioHandler.play_music()
 	$"Place your obstacles under here".bake_navigation_polygon(true)
 
 	for i in range(chairs_num):
@@ -49,6 +52,7 @@ func _process(_delta: float) -> void:
 #region Music start and stop functions
 func music_stop():
 	SignalBus.emit_signal("music_stopped")
+	
 	inner_wall.get_child(0).disabled = true
 	inner_wall.visible = false
 	await SignalBus.all_chairs_taken
@@ -79,11 +83,8 @@ func music_start():
 	
 	if randf() < 0.5:
 		SignalBus.powerup_pickup.emit()
-	
 	timer.wait_time =randi_range(5,10)
 	timer.start()
-	
-
 	SignalBus.emit_signal("music_started")
 
 func chairs_swap():
