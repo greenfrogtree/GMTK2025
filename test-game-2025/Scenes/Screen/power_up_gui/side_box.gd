@@ -13,3 +13,11 @@ func _ready() -> void:
 		uses_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	else:
 		print("didn't get any powerup")
+
+
+func _on_texture_button_mouse_entered() -> void:
+	powerup_button.set_instance_shader_parameter("shader_parameter/width", float(1.0))
+
+
+func _on_texture_button_mouse_exited() -> void:
+	powerup_button.set_instance_shader_parameter("shader_parameter/width", float(0.0))

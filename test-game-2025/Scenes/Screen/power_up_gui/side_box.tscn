@@ -1,20 +1,125 @@
-[gd_scene load_steps=3 format=3 uid="uid://choovqpppnnn8"]
+[gd_scene load_steps=9 format=3 uid="uid://choovqpppnnn8"]
 
 [ext_resource type="Script" uid="uid://bsc2rciv77lom" path="res://Scenes/Screen/power_up_gui/side_box.gd" id="1_rhoxr"]
+[ext_resource type="Shader" uid="uid://bh5ohug3ql2q5" path="res://Resources/outline.gdshader" id="2_e8dej"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_mngm2"]
+[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="3_tuer4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oehap"]
+shader = ExtResource("2_e8dej")
+shader_parameter/color = Color(1, 1, 0.403922, 1)
+shader_parameter/width = 1.0
+shader_parameter/pattern = 1
+shader_parameter/inside = false
+shader_parameter/add_margins = true
+
+[sub_resource type="Animation" id="Animation_e8dej"]
+resource_name = "appear_right"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FreeMovement/TextureButton:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_oehap"), null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FreeMovement/TextureButton:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("FreeMovement/TextureButton:scale")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tuer4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FreeMovement/TextureButton:material")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("ShaderMaterial_oehap")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FreeMovement/TextureButton:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tuer4"]
+_data = {
+&"RESET": SubResource("Animation_tuer4"),
+&"appear_right": SubResource("Animation_e8dej")
+}
 
 [node name="PowerupContainer" type="VBoxContainer" node_paths=PackedStringArray("powerup_button", "uses_label")]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 128.0
+offset_bottom = 164.0
 script = ExtResource("1_rhoxr")
-powerup_button = NodePath("TextureButton")
-uses_label = NodePath("UsesLabel")
+powerup_button = NodePath("FreeMovement/TextureButton")
+uses_label = NodePath("FreeMovement/UsesLabel")
 
-[node name="TextureButton" type="TextureButton" parent="."]
+[node name="FreeMovement" type="Control" parent="."]
 layout_mode = 2
+size_flags_vertical = 10
 
-[node name="UsesLabel" type="Label" parent="."]
+[node name="TextureButton" type="TextureButton" parent="FreeMovement"]
+material = SubResource("ShaderMaterial_oehap")
 layout_mode = 2
+offset_top = -164.0
+offset_right = 128.0
+offset_bottom = -36.0
+texture_normal = ExtResource("3_tuer4")
+
+[node name="UsesLabel" type="Label" parent="FreeMovement"]
+layout_mode = 2
+offset_top = -32.0
+offset_right = 128.0
+offset_bottom = -4.0
 theme_override_fonts/font = ExtResource("2_mngm2")
 theme_override_font_sizes/font_size = 32
+text = "1"
 horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FreeMovement"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_tuer4")
+}
+
+[connection signal="mouse_entered" from="FreeMovement/TextureButton" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="mouse_exited" from="FreeMovement/TextureButton" to="." method="_on_texture_button_mouse_exited"]
