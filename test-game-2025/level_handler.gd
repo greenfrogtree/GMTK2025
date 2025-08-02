@@ -30,7 +30,12 @@ func sequence1():
 	dialogue(["Hey there, you've found yourself in a pretty ... unfortunate circumstance. You can get out of here, but you'll have to listen closely", 
 				"You and all these other sushi are trapped in a twisted game of musical chairs, designed for the entertainment of this sushi bar",
 				"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle",
-				"If there are no chairs left and you're not in one, you're a goner"] )
+				"If there are no chairs left and you're not in one, you're a goner",
+				"You reading this? I'll explain powerups briefly.",
+				"PASSIVE powerups are simple stat boosts to help you. \n ACTION powerups give you an ability, like dash or punch. \n SPAWN powerups spawn different things onto the field.",
+				"Use ACTION powerups by pressing their keyboard letter. To use SPAWN powerups, click on the item in the bar to select, then click again to place.",
+				"Sometimes, you will find powerup pickups on the field. These give you additional powerup charges, but can be hard to get.",
+				"Good luck! I believe in you."] )
 	await SignalBus.powerup_selected
 	switch_to_level(level_array['level1'])
 	await SignalBus.powerup_selected
