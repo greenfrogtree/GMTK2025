@@ -72,7 +72,7 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	elif ability_type == chosen_powerup_dict.PowerUpType.SPAWN:
 		non_passive_add(chosen_powerup_dict)
 	
-	for powerup in Global.round_powerups_active:
+	for powerup in Global.player_powerups:
 		powerup.uses_from_round = powerup.uses_left
 		
 	@warning_ignore("standalone_expression")
