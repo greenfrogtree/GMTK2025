@@ -5,6 +5,7 @@ var placed := false
 func _ready() -> void:
 	drop()
 	self_modulate = Color(1,1,1,0)
+	global_rotation_degrees = 0
 	SignalBus.music_started.connect(drop)
 	SignalBus.music_stopped.connect(lift)
 	SignalBus.all_chairs_taken.connect(drop)

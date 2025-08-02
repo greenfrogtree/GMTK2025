@@ -69,6 +69,7 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	elif ability_type == chosen_powerup_dict.PowerUpType.ROUND_START:
 		non_passive_add(chosen_powerup_dict)
 		
+	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit
 
 func non_passive_add(powerup, uses = 0):
@@ -112,5 +113,5 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		non_passive_add(powerup, 1)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
-		Global.cur_level_reference.remove_child(pickup_remove)
+		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
 		pickup_remove.queue_free()
