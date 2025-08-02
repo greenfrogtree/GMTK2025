@@ -29,8 +29,12 @@ var squashing:= false
 @export var squash_frequency: float
 @export var possible_sprites: Array[Texture2D]
 
-
+var nav_check:= 0.0
+var debug := false
+var direction_to_chair= Vector2(0,0)
 func _ready() -> void:
+	if name == "Enemy1":
+		debug = true
 	speed *= Global.passive_mults["enemy_speed"]
 	var rng = RandomNumberGenerator.new()
 	sprite.texture = possible_sprites[rng.randi_range(0,possible_sprites.size()-1)]
@@ -52,7 +56,32 @@ func _physics_process(delta: float) -> void:
 				stretch_and_squash()
 			
 		State.CHAIR:
-			_handle_chair_seeking(delta)
+			
+			hit_box.disabled = false
+			if nearest_chair_target == null or nearest_chair_target.taken:
+				_find_nearest_available_chair()
+			if nearest_chair_target != null:
+				nav_check -= delta
+				if nav_check <= 0.0:
+					nav_check = 0.1
+					direction_to_chair = (navigation_agent_2d.get_next_path_position() - enemy_character_body.global_position).normalized()
+			#	var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
+				
+				#if debug:
+					#print(direction_to_chair)
+				enemy_character_body.velocity = direction_to_chair * chair_rush_speed + knockback
+				#print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
+				enemy_character_body.move_and_slide()
+				
+				if enemy_character_body.velocity.length_squared() > 0:
+					enemy_character_body.rotation = enemy_character_body.velocity.angle()
+			else:
+				#start death animation
+				if is_dead == false:
+					is_dead = true
+					hit_box.disabled = true
+					SignalBus.get_eaten.emit(self)
+			#_handle_chair_seeking(delta)
 			if !squashing:
 				stretch_and_squash()
 			
@@ -88,24 +117,7 @@ func _handle_circling(delta: float):
 	sprite.global_rotation = 0
 
 func _handle_chair_seeking(_delta: float):
-	hit_box.disabled = false
-	if nearest_chair_target == null or nearest_chair_target.taken:
-		_find_nearest_available_chair()
-	if nearest_chair_target != null:
-	#	var direction_to_chair = (nearest_chair_target.global_position - enemy_character_body.global_position).normalized()
-		var direction_to_chair = (navigation_agent_2d.get_next_path_position().normalized() - enemy_character_body.global_position).normalized()
-		enemy_character_body.velocity = direction_to_chair * chair_rush_speed + knockback
-		#print(enemy_character_body.velocity, nearest_chair_target.global_position, navigation_agent_2d.get_next_path_position())
-		enemy_character_body.move_and_slide()
-		
-		if enemy_character_body.velocity.length_squared() > 0:
-			enemy_character_body.rotation = enemy_character_body.velocity.angle()
-	else:
-		#start death animation
-		if is_dead == false:
-			is_dead = true
-			hit_box.disabled = true
-			SignalBus.get_eaten.emit(self)
+	pass
 
 func _find_nearest_available_chair():
 	var cur_nearest_chair: Chair = null
@@ -120,8 +132,10 @@ func _find_nearest_available_chair():
 	
 	if cur_nearest_chair != null:
 		nearest_chair_target = cur_nearest_chair
-		navigation_agent_2d.target_position = nearest_chair_target.global_position
+		#navigation_agent_2d.target_position = nearest_chair_target.global_position
+		
 		make_path_to_chair()
+		print("resetting path")
 		is_targeting_chair = true
 	else:
 		nearest_chair_target = null

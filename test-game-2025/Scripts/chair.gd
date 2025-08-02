@@ -20,7 +20,7 @@ func _ready()->void:
 	SignalBus.chairs_swapped.connect(_on_chairs_swapped)
 	Global.chairs.append(self)
 	ejection_point.position.y = -Global.cur_level_reference.chairs_to_wall
-
+	
 func eject()->void:
 	sit_detector.get_child(0).disabled = true
 	hit_box.disabled = false
@@ -75,6 +75,7 @@ func _on_chairs_swapped():
 	else:
 		moveTween = create_tween()
 		occupant.progress = occupant.get_parent().curve.get_closest_offset(get_parent().to_local(occupant.enemy_character_body.global_position))
+		
 		moveTween.tween_property(body, "global_position", occupant.global_position,tween_duration)
 	await get_tree().create_timer(tween_duration).timeout
 	print(body.global_position)
