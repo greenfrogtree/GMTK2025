@@ -107,7 +107,8 @@ func create_pickup():
 	pickup.scale = Vector2(0.5, 0.5)
 	pickup.z_index = 2
 	Global.cur_level_reference.add_child(pickup)
-	pickup.position = Vector2(randi_range(-240, 200), randi_range(-135, 100))
+	var random_angle = randf_range(0, 2 * PI)
+	pickup.position = Vector2(180 * cos(random_angle), 180 * sin(random_angle))
 	Global.round_powerups_active[pickup.name] = 2
 	pickups[pickup.name] = powerup
 	pickup_collider_area.body_entered.connect(claim_powerup.bind(powerup))
