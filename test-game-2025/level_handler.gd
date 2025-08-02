@@ -33,6 +33,21 @@ func sequence1():
 				"If there are no chairs left and you're not in one, you're a goner"] )
 	await SignalBus.powerup_selected
 	switch_to_level(level_array['level1'])
-	
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level2'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level3'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level4'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level5'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level6'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level7'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level8'])
+	await SignalBus.powerup_selected
+	switch_to_level(level_array['level9'])
 func restart_level():
 	switch_to_level(level_array[cur_level_name])
