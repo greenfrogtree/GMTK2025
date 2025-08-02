@@ -168,6 +168,7 @@ anchor_bottom = 1.0
 offset_left = 7.0
 offset_top = -23.0
 offset_right = -7.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 5
@@ -252,6 +253,7 @@ vertical_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/Button2/TextureButton"]
 self_modulate = Color(0.215686, 0.854902, 0.2, 1)
+layout_mode = 0
 offset_left = 26.0
 offset_top = 25.0
 offset_right = 76.0
@@ -281,12 +283,14 @@ anchor_bottom = 1.0
 offset_left = 7.0
 offset_top = -23.0
 offset_right = -7.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 5
-text = "Funny"
+text = "Funny Fun foie joeoojoj ejoo ekoeo keokko ej eokoekrokerokero oke"
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Button3" type="Control" parent="HBoxContainer"]
 layout_mode = 2
@@ -365,6 +369,7 @@ vertical_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/Button3/TextureButton"]
 self_modulate = Color(0.392157, 0.784314, 1, 1)
+layout_mode = 0
 offset_left = 26.0
 offset_top = 25.0
 offset_right = 76.0
@@ -393,7 +398,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 7.0
 offset_top = -23.0
-offset_right = -7.0
+offset_right = -6.99998
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 5

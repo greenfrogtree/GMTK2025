@@ -40,6 +40,7 @@ shape = SubResource("CircleShape2D_iifgy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D"]
 scale = Vector2(1.21932, 1.08801)
 shape = SubResource("CircleShape2D_083xf")
+
 [node name="Timer" type="Timer" parent="CharacterBody2D"]
 
 [connection signal="timeout" from="CharacterBody2D/Timer" to="." method="_on_timer_timeout"]
