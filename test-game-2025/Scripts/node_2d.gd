@@ -58,7 +58,7 @@ func music_stop():
 		await SignalBus.all_chairs_taken
 		await get_tree().create_timer(2).timeout
 		chairs_swap()
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(0.1).timeout
 		music_start()
 
 

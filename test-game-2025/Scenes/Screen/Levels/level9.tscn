@@ -46,11 +46,11 @@ timer = NodePath("Timer")
 navigation_polygon = SubResource("NavigationPolygon_34kux")
 navigation_layers = 3
 
-[node name="wall" parent="Place your obstacles under here" instance=ExtResource("4_mcq4t")]
-position = Vector2(75, -85)
-
 [node name="wall8" parent="Place your obstacles under here" instance=ExtResource("4_mcq4t")]
 position = Vector2(-71, -20)
+
+[node name="wall" parent="Place your obstacles under here/wall8" instance=ExtResource("4_mcq4t")]
+position = Vector2(146, -65)
 
 [node name="wall5" parent="Place your obstacles under here" instance=ExtResource("4_mcq4t")]
 position = Vector2(84, 105)
@@ -111,8 +111,7 @@ position = Vector2(1, 46)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("11_vmt14")]
-position = Vector2(76.4587, -197.178)
-progress = 81.5832
+position = Vector2(-2, -215)
 rotates = false
 speed = 130.0
 chair_rush_speed = 65.0

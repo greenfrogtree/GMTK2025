@@ -75,7 +75,7 @@ func _on_chairs_swapped():
 	else:
 		moveTween = create_tween()
 		occupant.progress = occupant.get_parent().curve.get_closest_offset(get_parent().to_local(occupant.enemy_character_body.global_position))
-		
+		occupant.progress_ratio = (rotation+PI/2)/TAU
 		moveTween.tween_property(body, "global_position", occupant.global_position,tween_duration)
 	await get_tree().create_timer(tween_duration).timeout
 
