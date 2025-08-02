@@ -28,7 +28,7 @@ func eject()->void:
 		return
 	var body = occupant
 	if occupant.get_parent() != get_parent():
-		body = occupant.get_child(0)
+		body = occupant.get_child(1)
 	if moveTween and moveTween.is_valid():
 		moveTween.kill()
 	occupant.hit_box.disabled = false
@@ -55,7 +55,7 @@ func _on_chairs_swapped():
 		return
 	var body = occupant
 	if occupant.get_parent() != get_parent():
-		body = occupant.get_child(0)
+		body = occupant.get_child(1)
 		occupant_type = OccupantType.ENEMY
 	else:
 		occupant_type = OccupantType.PLAYER

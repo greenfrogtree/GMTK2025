@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://bqkcpf0k5hsqa"]
+[gd_scene load_steps=15 format=3 uid="uid://bqkcpf0k5hsqa"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_u2v26"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_r0v11"]

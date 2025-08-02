@@ -16,7 +16,14 @@ func _ready() -> void:
 	SignalBus.get_eaten.connect(spawn_animation)
 	SignalBus.fail.connect(spawn_fail_screen)
 	SignalBus.player_won.connect(player_won)
+<<<<<<< Updated upstream
 	$NavigationRegion2D.bake_navigation_polygon(true)
+=======
+
+	music_start()
+	$"Place your obstacles under here".bake_navigation_polygon(true)
+
+>>>>>>> Stashed changes
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()
 		new_chair.global_position = Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
