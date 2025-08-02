@@ -20,6 +20,7 @@ script = ExtResource("1_x5o0x")
 vertical_box_packed = ExtResource("2_s38oq")
 corner_box_packed = ExtResource("6_t4b7u")
 powerups_packed = Dictionary[String, PackedScene]({
+"Sunflower oil": ExtResource("5_u7n7t"),
 "fast": ExtResource("5_u7n7t"),
 "fling": ExtResource("7_u7n7t"),
 "freeze": ExtResource("4_t4b7u"),
