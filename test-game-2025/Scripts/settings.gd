@@ -8,8 +8,8 @@ var audio: AudioServer
 #endregion
 
 
-var musicOn: bool
-var SFXOn: bool
+var musicOn: bool = true
+var SFXOn: bool = true
 @onready var music_bus = AudioServer.get_bus_index("Music")
 @onready var sound_effect_bus = AudioServer.get_bus_index("SFX")
 

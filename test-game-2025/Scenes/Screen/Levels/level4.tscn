@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://dbab4ks6ftxox"]
+[gd_scene load_steps=30 format=3 uid="uid://dbab4ks6ftxox"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_vgbv7"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_2jhen"]
@@ -24,6 +24,8 @@
 [ext_resource type="Texture2D" uid="uid://6cnwlscyqt87" path="res://Assets/Sushi/Temaki-export.png" id="19_w7lbq"]
 [ext_resource type="Texture2D" uid="uid://c0mikpaggfbic" path="res://Assets/Sushi/Narezushi-export.png" id="20_qv1tj"]
 [ext_resource type="Texture2D" uid="uid://ywu3qrfppne" path="res://Assets/Sushi/Inari-export.png" id="21_amtil"]
+[ext_resource type="Texture2D" uid="uid://b6vj1xm4t6o6l" path="res://Assets/edamame.png" id="25_yanjp"]
+[ext_resource type="Texture2D" uid="uid://bg5h0rdcp2v3a" path="res://Assets/Gyoza.png" id="26_q6dht"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -230,6 +232,34 @@ texture = ExtResource("21_amtil")
 [node name="SalmonRoeGunkan-export2" type="Sprite2D" parent="."]
 position = Vector2(-240, -136)
 texture = ExtResource("16_epv2b")
+
+[node name="Edamame" type="Sprite2D" parent="."]
+position = Vector2(-272, -94)
+texture = ExtResource("25_yanjp")
+
+[node name="Edamame2" type="Sprite2D" parent="."]
+position = Vector2(-231, 102)
+texture = ExtResource("25_yanjp")
+
+[node name="Edamame3" type="Sprite2D" parent="."]
+position = Vector2(256, 66)
+texture = ExtResource("25_yanjp")
+
+[node name="Edamame4" type="Sprite2D" parent="."]
+position = Vector2(294, -108)
+texture = ExtResource("25_yanjp")
+
+[node name="Edamame5" type="Sprite2D" parent="."]
+position = Vector2(319, 103)
+texture = ExtResource("25_yanjp")
+
+[node name="Gyoza" type="Sprite2D" parent="."]
+position = Vector2(321, -131)
+texture = ExtResource("26_q6dht")
+
+[node name="Gyoza2" type="Sprite2D" parent="."]
+position = Vector2(-233, 50)
+texture = ExtResource("26_q6dht")
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

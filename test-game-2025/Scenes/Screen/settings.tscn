@@ -69,10 +69,12 @@ theme_override_constants/separation = 10
 
 [node name="MusicSwitch" type="CheckButton" parent="VBoxContainer"]
 layout_mode = 2
+button_pressed = true
 text = "MUSIC"
 
 [node name="SFXSwitch" type="CheckButton" parent="VBoxContainer"]
 layout_mode = 2
+button_pressed = true
 text = "SFX"
 
 [node name="replace with texturerect" type="ColorRect" parent="."]
@@ -82,6 +84,7 @@ offset_left = -243.0
 offset_top = -189.0
 offset_right = 242.0
 offset_bottom = 83.0
+mouse_filter = 2
 color = Color(0.682337, 0, 0.271093, 1)
 
 [node name="goback" type="Button" parent="."]
