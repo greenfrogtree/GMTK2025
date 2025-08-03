@@ -14,6 +14,8 @@ enum State{CIRCLE, SEATED}
 @export var squash_frequency:= 0.2
 @export var pixel_perfect_viewport_center: Node2D
 @export var soundfx: Array[AudioStream] #Sound effects go here
+@export var walking_noise: AudioStream
+@export var powerup_sound: AudioStream
 #region NOTE FOR SOUNDS
 
 
@@ -32,7 +34,7 @@ var squashing = false
 var punchTween: Tween
 var moveTween: Tween
 var punch_queued = false
-
+var walking = false
 @onready var hitbox: CollisionShape2D = $hitbox_area/hitbox
 @onready var sprite:= $Sprite2D
 func _ready()->void:
@@ -45,6 +47,14 @@ func _ready()->void:
 	stretch_and_squash()
 
 func _process(delta)-> void:
+	input_dir = get_movement_input()
+	if input_dir == Vector2.ZERO:
+		$AudioStreamPlayer2D.stop()
+		walking = false
+	else: 
+		if !walking and cur_state == State.CIRCLE:
+			walking = true
+			$AudioStreamPlayer2D.play()
 	match cur_state:
 		State.CIRCLE:
 			hit_box.disabled = false
@@ -58,6 +68,7 @@ func _process(delta)-> void:
 			
 			#Player movement
 			input_dir = get_movement_input()
+			
 			#flipping the picture depending on the direction
 			if input_dir.x > 0:
 				$Sprite2D.flip_h = true
@@ -69,6 +80,7 @@ func _process(delta)-> void:
 					velocity -= velocity.normalized() * (delta * friction)
 				else:
 					velocity = Vector2.ZERO
+			
 			#if they are pressing a accelerate with a max velocity
 			#except when dashing, so we don't limit speed
 			elif !dashing:
@@ -76,6 +88,7 @@ func _process(delta)-> void:
 				velocity = velocity.limit_length(speed*Global.passive_mults["player_speed"])
 			
 			if Input.is_action_just_pressed("dash") and !dashing:
+				AudioHandler.play_sfx(powerup_sound)
 				print("action pressed dash")
 				var powerup_ref
 				for powerup in Global.player_powerups:
@@ -126,6 +139,7 @@ func _process(delta)-> void:
 			hit_box.disabled = true
 			velocity = Vector2.ZERO
 
+		
 	if velocity.length() >0 and !squashing:
 		stretch_and_squash()
 	elif velocity.length()<=0:
@@ -173,6 +187,7 @@ func stretch_and_squash():
 
 func _on_hitbox_area_body_entered(body: Node2D) -> void:
 	if body.get_parent() is PathFollow2D and punch_queued:
+		AudioHandler.play_sfx(powerup_sound)
 		punch_queued = false
 		body.get_parent().enemy_knockback((body.global_position - global_position)* 30)
 

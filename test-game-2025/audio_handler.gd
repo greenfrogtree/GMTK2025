@@ -67,4 +67,4 @@ func play_sfx(stream: AudioStream, pitch: float = 1.0, loudness_adjustment:float
 	add_child(SFX)
 	SFX.play()
 	await SFX.finished
-	SFX.queue_free()
+	if SFX: SFX.queue_free()

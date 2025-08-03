@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://cw21uedrasx74"]
+[gd_scene load_steps=10 format=3 uid="uid://cw21uedrasx74"]
 
 [ext_resource type="Script" uid="uid://pdflm6y7jup3" path="res://Scripts/character_body_2d.gd" id="1_kyqiw"]
 [ext_resource type="PackedScene" uid="uid://csroxgw38mmeu" path="res://Scenes/star_particles.tscn" id="2_2tr3c"]
 [ext_resource type="Texture2D" uid="uid://d2abdeeeyhoxt" path="res://Assets/Sushi/Salmon nigiri.png" id="2_cvnsp"]
 [ext_resource type="Shader" uid="uid://bh5ohug3ql2q5" path="res://Resources/outline.gdshader" id="3_hw5wg"]
+[ext_resource type="AudioStream" uid="uid://c2h6dr7kgcke8" path="res://Assets/Character Walking Noise (Squish) (1).wav" id="5_2roui"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2roui"]
 shader = ExtResource("3_hw5wg")
@@ -67,5 +68,11 @@ scale = Vector2(0.88, 0.76)
 [node name="hitbox" type="CollisionShape2D" parent="hitbox_area"]
 shape = SubResource("CircleShape2D_hw5wg")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_2roui")
+volume_db = -20.0
+pitch_scale = 0.9
+
 [connection signal="body_entered" from="hitbox_area" to="." method="_on_hitbox_area_body_entered"]
 [connection signal="body_exited" from="hitbox_area" to="." method="_on_hitbox_area_body_exited"]
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]

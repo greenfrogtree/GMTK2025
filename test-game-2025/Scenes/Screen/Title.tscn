@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://c58farj2miamj"]
+[gd_scene load_steps=10 format=3 uid="uid://c58farj2miamj"]
 
 [ext_resource type="Script" uid="uid://b4l51ahplpfg8" path="res://Scripts/title.gd" id="1_c0dwi"]
 [ext_resource type="AudioStream" uid="uid://csui2tg625qek" path="res://SushiGrooveFull.mp3" id="2_7g4kj"]
 [ext_resource type="Texture2D" uid="uid://b70tn44ghpnjn" path="res://Assets/Splash art.png" id="3_6e2sm"]
+[ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="3_sftv1"]
 [ext_resource type="Texture2D" uid="uid://bfinxgkjooxes" path="res://Assets/Logo.png" id="4_wvfk8"]
 [ext_resource type="Texture2D" uid="uid://cl3xupd52psig" path="res://Assets/Buttonred.png" id="5_7dnrh"]
 [ext_resource type="Texture2D" uid="uid://ct3agm1estvxa" path="res://Assets/Bluebutton.png" id="6_rccih"]
@@ -18,6 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_c0dwi")
 music = ExtResource("2_7g4kj")
+tap = ExtResource("3_sftv1")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 z_index = -1

@@ -16,6 +16,9 @@ signal chair_destroyed(chair)
 signal fail
 signal start
 
+signal pop_sound
+signal powerup_sound
+signal powerup_choose_sound
 signal powerup_selected(powerup)
 signal bar_powerup_added()
 signal powerup_pickup()

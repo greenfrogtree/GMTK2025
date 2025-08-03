@@ -1,13 +1,15 @@
-[gd_scene load_steps=26 format=3 uid="uid://41m0tui8igmx"]
+[gd_scene load_steps=28 format=3 uid="uid://41m0tui8igmx"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_jttg1"]
-[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_8mcju"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_8mcju"]
 [ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_b022c"]
 [ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="4_aturb"]
 [ext_resource type="AudioStream" uid="uid://ju3q0vffefba" path="res://AUD-20250801-WA0018.mp3" id="4_dxr4p"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="5_4hl02"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="6_dnkjw"]
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="7_223lk"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="7_722kk"]
+[ext_resource type="Script" uid="uid://cqlhhh828fsqa" path="res://Scenes/Screen/Levels/tool_tip.gd" id="8_8j6js"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="8_dl5eo"]
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="9_1213g"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="10_beehx"]
@@ -84,6 +86,14 @@ position = Vector2(-40, -110)
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="Powerup_UI2" parent="UILayer" instance=ExtResource("5_4hl02")]
+
+[node name="ToolTip" type="RichTextLabel" parent="UILayer"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 188.0
+offset_bottom = 96.0
+theme_override_fonts/normal_font = ExtResource("7_722kk")
+script = ExtResource("8_8j6js")
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("6_dnkjw")]
 position = Vector2(160, -85)

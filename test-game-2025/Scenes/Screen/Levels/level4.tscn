@@ -1,7 +1,7 @@
 [gd_scene load_steps=28 format=3 uid="uid://dbab4ks6ftxox"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_vgbv7"]
-[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_2jhen"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_2jhen"]
 [ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_ntnmb"]
 [ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="4_q4581"]
 [ext_resource type="AudioStream" uid="uid://ju3q0vffefba" path="res://AUD-20250801-WA0018.mp3" id="4_w7lbq"]

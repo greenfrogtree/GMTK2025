@@ -8,7 +8,7 @@ extends TextureButton
 @onready var passive_texture = load("res://Assets/Card_red_text.png")
 @onready var action_texture = load("res://Assets/Card_green_text.png")
 @onready var spawn_texture = load("res://Assets/Card_blue_text.png")
-
+@export var powerup_choose: AudioStream
 
 var _powerup_info: Resource
 
@@ -33,4 +33,5 @@ func set_details(info: Resource):
 func _on_button_pressed():
 	print("pressed powerup")
 	SignalBus.powerup_selected.emit(_powerup_info)
+	SignalBus.powerup_choose_sound.emit()
 	

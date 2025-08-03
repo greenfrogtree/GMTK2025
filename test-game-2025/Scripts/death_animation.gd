@@ -5,10 +5,11 @@ var target : Node2D
 var target_pos : Vector2
 var start_position : Vector2
 var holding := false
+var played:= false
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @export var textures: Array[Texture2D]
 @export var screams: Array[AudioStream]
-
+@export var chopstick: AudioStream
 func _ready():
 	#await get_tree().create_timer(0.01).timeout 
 	
@@ -45,6 +46,9 @@ func _process(delta: float) -> void:
 		await get_tree().create_timer(1).timeout
 		
 		holding = true
+		if !played:
+			AudioHandler.play_sfx(chopstick,1.0,-5)
+			played = true
 
 ##gets the basic parameters needed for the animation
 func death_animation_1(target_anim : Node2D):
@@ -63,7 +67,7 @@ func death_animation_1(target_anim : Node2D):
 	start_position = pathFollow.get_node("Marker2D").global_position
 	
 	global_position = start_position
-	AudioHandler.play_sfx(screams[0],1.0,-30.0)
+	AudioHandler.play_sfx(screams[0],1.0,-20.0)
 
 ##flips the Sprite2D, but also the position of the marker that indicates where the enemy will be taken away
 func flip_hand(value : bool):

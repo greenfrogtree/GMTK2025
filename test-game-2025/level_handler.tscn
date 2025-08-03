@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://13xwqhx7bfdi"]
+[gd_scene load_steps=25 format=3 uid="uid://13xwqhx7bfdi"]
 
 [ext_resource type="Script" uid="uid://c7d1a0fadbiuh" path="res://level_handler.gd" id="1_lqfj4"]
 [ext_resource type="PackedScene" uid="uid://b2cpdbdyhjtim" path="res://Scenes/Screen/Levels/level_test.tscn" id="2_qhvoi"]
@@ -14,8 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://cdgqrkdnkk6wj" path="res://Scenes/Screen/Levels/level8.tscn" id="11_awq1m"]
 [ext_resource type="PackedScene" uid="uid://dqpwwljopyet4" path="res://Scenes/Screen/Levels/level9.tscn" id="12_w0lqu"]
 [ext_resource type="PackedScene" uid="uid://bwqs08tpntw4e" path="res://Scenes/Screen/Levels/win_screen.tscn" id="13_stdk5"]
+[ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="15_6sqxo"]
 [ext_resource type="Shader" uid="uid://cuur0whpmdctd" path="res://level_handler.gdshader" id="15_7f2ic"]
+[ext_resource type="AudioStream" uid="uid://dbus1cin1gi13" path="res://Assets/Power Up Sound (Click Sound- Choose).wav" id="16_f2jn7"]
 [ext_resource type="Texture2D" uid="uid://bg851tbmgt7dw" path="res://Assets/color_rect.png" id="16_stdk5"]
+[ext_resource type="AudioStream" uid="uid://tb81vl2xcdrm" path="res://Assets/Power Up Sound (2).wav" id="19_ieiuh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6sqxo"]
 shader = ExtResource("15_7f2ic")
@@ -109,6 +112,8 @@ level_array = Dictionary[String, PackedScene]({
 "win_scene": ExtResource("13_stdk5")
 })
 dialogue_base = ExtResource("4_7ajdv")
+pop = ExtResource("15_6sqxo")
+powerup = ExtResource("16_f2jn7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 layer = 7
@@ -137,3 +142,7 @@ texture = ExtResource("16_stdk5")
 libraries = {
 &"": SubResource("AnimationLibrary_ieiuh")
 }
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("19_ieiuh")
+volume_db = -10.0

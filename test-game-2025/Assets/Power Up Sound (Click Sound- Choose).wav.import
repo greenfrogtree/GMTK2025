@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dbus1cin1gi13"
+path="res://.godot/imported/Power Up Sound (Click Sound- Choose).wav-04aeda5f44bb2cbf202dc8f83a52aee2.sample"
+
+[deps]
+
+source_file="res://Assets/Power Up Sound (Click Sound- Choose).wav"
+dest_files=["res://.godot/imported/Power Up Sound (Click Sound- Choose).wav-04aeda5f44bb2cbf202dc8f83a52aee2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

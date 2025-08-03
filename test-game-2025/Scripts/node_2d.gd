@@ -13,6 +13,7 @@ extends Node2D
 @export var timer: Timer
 @export var music: AudioStream
 @export var is_tutorial: bool = false
+
 var music_on = true
 var chair = preload("res://Scenes/Chair.tscn")
 var theta = 0
@@ -112,6 +113,7 @@ func spawn_animation(target):
 	death_animation.target = target
 	death_animation.camera = $Camera2D
 	add_child(death_animation)
+
 
 ##Makes the game over screen appear
 func spawn_fail_screen():

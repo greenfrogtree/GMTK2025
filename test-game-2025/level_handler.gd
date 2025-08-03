@@ -1,6 +1,8 @@
 extends Node2D
 @export var level_array: Dictionary[String, PackedScene]
 @export var dialogue_base: PackedScene
+@export var pop: AudioStream
+@export var powerup: AudioStream
 var cur_level
 var cur_level_name
 var transitioned = false
@@ -8,8 +10,12 @@ var transitioning_forward = false
 var transitioning_backward = false
 var progress_tracker:= 0.0
 func _ready() -> void:
+	await get_tree().create_timer(0.2).timeout
 	sequence1()
 	SignalBus.player_lost.connect(restart_level)
+	SignalBus.pop_sound.connect(pop_sound)
+	SignalBus.powerup_sound.connect(powerup_sound)
+	SignalBus.powerup_choose_sound.connect(powerup_choose_sound)
 func _process(delta: float) -> void:
 	if transitioning_forward:
 		progress_tracker += delta * 140
@@ -49,7 +55,7 @@ func sequence1():
 	transition_out()
 	dialogue(["Hey there, you've found yourself in a pretty ... unfortunate circumstance. You can get out of here, but you'll have to listen closely", 
 "You and all these other sushi are trapped in a twisted game of musical chairs, designed for the entertainment of this sushi bar",
-"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle, use WASD or arrow keys to move to move",
+"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle, use WASD or arrow keys to move.",
 "If there are no chairs left and you're not in one, you're a goner"])
 	await SignalBus.player_won
 	dialogue(["Hey, you survived! Let me explain powerups briefly.",
@@ -110,3 +116,9 @@ func transition_in():
 	$AnimationPlayer.play("new_animation_2")
 func transition_out():
 	$AnimationPlayer.play("new_animation")
+func pop_sound():
+	AudioHandler.play_sfx(pop)
+func powerup_sound():
+	AudioHandler.play_sfx(powerup)
+func powerup_choose_sound():
+	$AudioStreamPlayer2D.play()

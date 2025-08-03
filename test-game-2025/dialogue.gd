@@ -1,5 +1,6 @@
 extends Control
 @export var dialogues: Array = ["test", "test2", 'dnfeowjnfeoindnvlkcxnvowrnfioenfeoifnoif']
+@export var noise: AudioStream
 var cur_dialogue: String
 var dialogue_counter: int = 0
 @onready var text = $RichTextLabel.text
@@ -27,6 +28,9 @@ func _process(_delta: float) -> void:
 
 func type_dialogue(message: String,speed: float, dialogue_num):
 	for chara in message:
+		if chara == " ":
+			$AudioStreamPlayer2D.pitch_scale = randf_range(0.9,1.1)
+			$AudioStreamPlayer2D.play()
 		if dialogue_counter== dialogue_num:
 			$RichTextLabel.text+= chara
 			await get_tree().create_timer(1.0/speed).timeout		
