@@ -39,7 +39,9 @@ func _ready()->void:
 	print(self.get_path())
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
-	hit_box.shape.radius *= (Global.passive_mults["chair_sit_range"] - 1) / 3 + 1
+	print("bfart ", hit_box.shape.radius)
+	hit_box.shape.radius *= (Global.passive_mults["chair_sit_range"] - 1) / 5 + 1
+	print("bfart ", hit_box.shape.radius)
 
 	stretch_and_squash()
 

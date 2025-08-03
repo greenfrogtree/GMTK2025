@@ -118,10 +118,7 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 	print("claimed")
 	var pickup_remove
 	if pickups.find_key(powerup):
-		print("blaimed")
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
-	else:
-		print("wooooah hbuddy")
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 2)
 		var particles = particles_pickup_packed.instantiate()
