@@ -39,7 +39,10 @@ func _ready()->void:
 	print(self.get_path())
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
-	hit_box.scale *= (Global.passive_mults["chair_sit_range"] / 3)
+
+	print("bfart ", hit_box.shape.radius)
+	hit_box.shape.radius *= (Global.passive_mults["chair_sit_range"] - 1) / 5 + 1
+	print("bfart ", hit_box.shape.radius)
 
 	stretch_and_squash()
 
@@ -81,7 +84,7 @@ func _process(delta)-> void:
 					print("POWEREUP ",powerup.powerup_name )
 					if powerup.powerup_name == "Dash":
 						powerup_ref = powerup
-				if powerup_ref:
+				if powerup_ref and powerup_ref.uses_left > 0:
 					SignalBus.player_dash.emit()
 					dashing= true
 					dash_timer = dash_length
@@ -94,7 +97,7 @@ func _process(delta)-> void:
 				for powerup in Global.player_powerups:
 					if powerup.powerup_name == "Pick-up":
 						powerup_ref = powerup
-				if powerup_ref:
+				if powerup_ref and powerup_ref.uses_left > 0:
 					powerup_ref.uses_left -= 1
 					SignalBus.bar_powerup_added.emit()
 					if moveTween and moveTween.is_valid():
@@ -105,12 +108,12 @@ func _process(delta)-> void:
 					await moveTween.finished
 					set_collision_layer_value(1, true)
 			
-			if Input.is_action_just_pressed("click") and not punch_queued:
+			if Input.is_action_just_pressed("punch") and not punch_queued:
 				var powerup_ref
 				for powerup in Global.player_powerups:
 					if powerup.powerup_name == "Ginger":
 						powerup_ref = powerup
-				if powerup_ref:
+				if powerup_ref and powerup_ref.uses_left > 0:
 					powerup_ref.uses_left -= 1
 					punch_queued = true
 					punchTween = create_tween()

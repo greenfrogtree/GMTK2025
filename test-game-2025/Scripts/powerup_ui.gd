@@ -15,7 +15,10 @@ func _update_powerup_bar():
 	#placing back containers for all of the powerups
 	for powerup in Global.player_powerups:
 		if powerup.uses_left <= 0:
-			Global.player_powerups.erase(powerup)
+			print("tungoti ", powerup.powerup_name)
+			if powerup.uses_from_round == 0: 
+				print("tungito")
+				Global.player_powerups.erase(powerup)
 
 		elif powerup.powerup_type == powerup.PowerUpType.SPAWN: #if the powerup isn't applied directly to a target
 			var vertical_box = vertical_box_packed.instantiate()
