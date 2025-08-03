@@ -39,7 +39,7 @@ func _ready()->void:
 	print(self.get_path())
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
-	hit_box *= (Global.passive_mults["chair_sit_range"] / 3)
+	hit_box.scale *= (Global.passive_mults["chair_sit_range"] / 3)
 
 	stretch_and_squash()
 
@@ -144,8 +144,8 @@ func am_i_going_to_die():
 	if cur_state == State.CIRCLE:
 		SignalBus.get_eaten.emit(self)
 		hit_box.disabled = true
-		await get_tree().create_timer(1).timeout
-		SignalBus.fail.emit()
+		await get_tree().create_timer(1.5).timeout
+		SignalBus.player_lost.emit()
 		print("fail emitted")
 		hit_box.disabled = false
 	#if the player is dying from going out of the Area,
