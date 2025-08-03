@@ -47,6 +47,7 @@ player = NodePath("CharacterBody2D3")
 inner_wall = NodePath("WallInner")
 timer = NodePath("Timer")
 music = ExtResource("4_er6i3")
+is_tutorial = true
 
 [node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
 navigation_polygon = SubResource("NavigationPolygon_34kux")
