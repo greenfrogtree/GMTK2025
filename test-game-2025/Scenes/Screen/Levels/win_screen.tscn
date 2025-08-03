@@ -1,0 +1,269 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwqs08tpntw4e"]
+
+[ext_resource type="Script" uid="uid://c1gdmtivw5d4e" path="res://win_screen.gd" id="1_26557"]
+[ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="1_wmwda"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_l5t5q"]
+[ext_resource type="Texture2D" uid="uid://cl3xupd52psig" path="res://Assets/Buttonred.png" id="3_1txte"]
+[ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="3_l5t5q"]
+
+[sub_resource type="Curve2D" id="Curve2D_1txte"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -73, 133, 0, 0, 0, 0, -104, 116, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
+}
+point_count = 23
+
+[node name="WinScreen" type="Node2D"]
+script = ExtResource("1_26557")
+
+[node name="CbsrHr-export-export" type="Sprite2D" parent="."]
+position = Vector2(225, 127)
+texture = ExtResource("1_wmwda")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_top = 10.0
+offset_right = 481.0
+offset_bottom = 280.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -114.0
+offset_right = 142.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_l5t5q")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "[center]You're free!
+
+Thanks for playing!"
+
+[node name="TextureButton2" type="TextureButton" parent="Control"]
+offset_left = 168.0
+offset_top = 209.0
+offset_right = 291.0
+offset_bottom = 242.0
+texture_normal = ExtResource("3_1txte")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/TextureButton2"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 11.0
+offset_right = 99.0
+offset_bottom = 51.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("2_l5t5q")
+text = "Main Menu"
+
+[node name="EnemyPath" type="Path2D" parent="."]
+position = Vector2(227, 170)
+curve = SubResource("Curve2D_1txte")
+
+[node name="Enemy1" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-26.9898, -209.917)
+progress = 1123.27
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy2" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(161.894, 50.6866)
+progress = 380.952
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy3" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-175.059, -5.53868)
+progress = 838.993
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy4" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-127.953, -153.46)
+progress = 1004.0
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy5" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(113.08, -174.833)
+progress = 124.564
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy6" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-135.009, 84.9891)
+progress = 738.051
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy7" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(48.4677, 142.009)
+progress = 534.554
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy8" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(27.4321, -210.861)
+progress = 29.7229
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy9" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(74.9985, -198.069)
+progress = 79.8732
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy10" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-76.046, -194.917)
+progress = 1071.63
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy11" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-154.093, -122.216)
+progress = 963.184
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy12" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-176.347, -77.9844)
+progress = 913.263
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy13" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-181.31, -41.245)
+progress = 875.392
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy14" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-166.917, 32.9658)
+progress = 799.077
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy15" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-151.361, 59.1668)
+progress = 768.665
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy16" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-107.999, 112.001)
+progress = 699.809
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy17" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-71.6306, 133.45)
+progress = 657.348
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy18" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(-31.1127, 146.404)
+progress = 614.886
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy19" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(10.1874, 145.753)
+progress = 572.999
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy20" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(88.8242, 128.436)
+progress = 490.945
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy21" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(126.507, 106.455)
+progress = 447.336
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy22" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(144.444, 79.4998)
+progress = 414.629
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy23" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(181.234, 10.9144)
+progress = 336.592
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy24" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(185.219, -27.1492)
+progress = 297.574
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy25" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(184.105, -64.4808)
+progress = 260.277
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy26" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(171.53, -103.63)
+progress = 218.963
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy27" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(154.396, -136.604)
+progress = 181.092
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[node name="Enemy28" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
+position = Vector2(132.178, -158.822)
+progress = 149.533
+rotates = false
+speed = 70.0
+chair_rush_speed = 77.0
+
+[connection signal="button_down" from="Control/TextureButton2" to="." method="_on_texture_button_2_button_down"]

@@ -19,6 +19,7 @@ var music: AudioStreamPlayer2D
 # - JECHT 2025-08-02
 #endregion
 
+
 func _ready() -> void:
 	SignalBus.music_started.connect(resume_music)
 	SignalBus.music_stopped.connect(pause_music)
