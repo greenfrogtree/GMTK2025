@@ -139,6 +139,7 @@ polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114,
 stream = ExtResource("12_aa5r7")
 
 [node name="PlateGreen48" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-231, 5)
 texture = ExtResource("14_er6i3")
 
@@ -163,6 +164,7 @@ position = Vector2(1, 2)
 texture = ExtResource("15_tqf0l")
 
 [node name="PlateGreen50" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(205, -114)
 texture = ExtResource("14_er6i3")
 
@@ -195,6 +197,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_n5707")
 
 [node name="PlateGreen53" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-194, -125)
 texture = ExtResource("14_er6i3")
 
@@ -203,6 +206,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_n5707")
 
 [node name="PlateGreen78" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(221, 204)
 texture = ExtResource("14_er6i3")
 
@@ -211,6 +215,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_n5707")
 
 [node name="PlateGreen67" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-284, -32)
 texture = ExtResource("14_er6i3")
 
@@ -219,6 +224,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_n5707")
 
 [node name="PlateGreen54" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-195, 145)
 texture = ExtResource("14_er6i3")
 
@@ -227,6 +233,7 @@ position = Vector2(1, 2)
 texture = ExtResource("18_tqf0l")
 
 [node name="PlateGreen55" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(234, -48)
 texture = ExtResource("14_er6i3")
 
@@ -235,6 +242,7 @@ position = Vector2(2, 7)
 texture = ExtResource("19_pdv8s")
 
 [node name="PlateGreen56" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-141, 191)
 texture = ExtResource("14_er6i3")
 
@@ -243,6 +251,7 @@ position = Vector2(1, 2)
 texture = ExtResource("18_tqf0l")
 
 [node name="PlateGreen57" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-76, 231)
 texture = ExtResource("14_er6i3")
 
@@ -251,6 +260,7 @@ position = Vector2(1, 2)
 texture = ExtResource("18_tqf0l")
 
 [node name="PlateGreen58" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-152, -181)
 texture = ExtResource("14_er6i3")
 
@@ -267,6 +277,7 @@ position = Vector2(6, 1)
 texture = ExtResource("20_xpg34")
 
 [node name="PlateGreen69" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-281, 39)
 texture = ExtResource("14_er6i3")
 
@@ -283,6 +294,7 @@ position = Vector2(1, 5)
 texture = ExtResource("21_356y8")
 
 [node name="PlateGreen59" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-228, -65)
 texture = ExtResource("14_er6i3")
 
@@ -295,6 +307,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("19_tdlrk")
 
 [node name="PlateGreen68" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-228, -65)
 texture = ExtResource("14_er6i3")
 
@@ -307,6 +320,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("19_tdlrk")
 
 [node name="PlateGreen60" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(167, -169)
 texture = ExtResource("14_er6i3")
 
@@ -331,6 +345,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("19_tdlrk")
 
 [node name="PlateGreen61" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(232, 87)
 texture = ExtResource("14_er6i3")
 
@@ -343,6 +358,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("19_tdlrk")
 
 [node name="PlateGreen62" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(160, 190)
 texture = ExtResource("14_er6i3")
 
@@ -359,6 +375,7 @@ position = Vector2(2, 0)
 texture = ExtResource("20_7h1xl")
 
 [node name="PlateGreen77" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(269, 149)
 texture = ExtResource("14_er6i3")
 
@@ -379,6 +396,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("19_tdlrk")
 
 [node name="PlateGreen74" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(289, -15)
 texture = ExtResource("14_er6i3")
 
@@ -391,6 +409,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("19_tdlrk")
 
 [node name="PlateGreen75" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(289, -15)
 texture = ExtResource("14_er6i3")
 
@@ -403,6 +422,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("19_tdlrk")
 
 [node name="PlateGreen64" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(3, 248)
 texture = ExtResource("14_er6i3")
 
