@@ -135,10 +135,12 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		particles.finished.connect(func star_particles(): particles.queue_free())
 		
 		#some of it crashes check for optimization
-		var ultahint = newhint.instantiate()
-		ultahint.text = powerup.hint
-		ultahint.icon = powerup.image
-		Global.cur_level_reference.ui_layer.add_child(ultahint)
+		#var ultahint = newhint.instantiate()
+		Global.cur_level_reference.ui_layer.get_child(1).update(powerup.hint)
+
+		#ultahint.text = powerup.hint
+		#ultahint.icon = powerup.image
+		#Global.cur_level_reference.ui_layer.add_child(ultahint)
 		#Global.cur_level_reference.ui_layer.call_deferred("add_child", ultahint)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))

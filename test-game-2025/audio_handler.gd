@@ -57,12 +57,13 @@ func play_music():
 	print("Playing ", music.stream)
 	music.play()
 
-func play_sfx(stream: AudioStream, pitch: float = 1.0):
+func play_sfx(stream: AudioStream, pitch: float = 1.0, loudness_adjustment:float = 0.0):
 	SFX = AudioStreamPlayer2D.new()
 	print("playing ",  stream)
 #	if !SFX.is_playing():
 	SFX.stream = stream
 	SFX.pitch_scale = pitch
+	SFX.volume_db += loudness_adjustment
 	add_child(SFX)
 	SFX.play()
 	await SFX.finished

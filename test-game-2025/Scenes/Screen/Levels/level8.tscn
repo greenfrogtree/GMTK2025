@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://cdgqrkdnkk6wj"]
+[gd_scene load_steps=19 format=3 uid="uid://cdgqrkdnkk6wj"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_7n1j5"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_h0gu1"]
@@ -7,7 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="4_tydjw"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="5_8xnq2"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="6_7167a"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="7_3odok"]
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="7_tqg55"]
+[ext_resource type="Script" uid="uid://cqlhhh828fsqa" path="res://Scenes/Screen/Levels/tool_tip.gd" id="8_2f537"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="8_iev3s"]
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="9_ysxy0"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="10_sy6u5"]
@@ -82,6 +84,14 @@ position = Vector2(-12, -129)
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="Powerup_UI2" parent="UILayer" instance=ExtResource("5_8xnq2")]
+
+[node name="ToolTip" type="RichTextLabel" parent="UILayer"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 188.0
+offset_bottom = 96.0
+theme_override_fonts/normal_font = ExtResource("7_3odok")
+script = ExtResource("8_2f537")
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("6_7167a")]
 position = Vector2(115, -89)

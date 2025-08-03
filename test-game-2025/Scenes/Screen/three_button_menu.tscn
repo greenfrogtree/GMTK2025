@@ -356,3 +356,6 @@ theme_override_font_sizes/font_size = 16
 text = "Choose an upgrade"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+volume_db = -4.436
