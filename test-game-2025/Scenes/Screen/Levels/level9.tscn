@@ -120,7 +120,7 @@ position = Vector2(1, 50)
 monitoring = false
 
 [node name="EnemyPath" type="Path2D" parent="."]
-position = Vector2(-45, 30)
+position = Vector2(-44, 30)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("11_vmt14")]
