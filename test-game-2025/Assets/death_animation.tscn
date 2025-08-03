@@ -1,25 +1,24 @@
 [gd_scene load_steps=6 format=3 uid="uid://c8bj6im653t8s"]
 
 [ext_resource type="Script" uid="uid://ow33c2pcq0k6" path="res://Scripts/death_animation.gd" id="1_0uurw"]
-[ext_resource type="Texture2D" uid="uid://b4qarq76y1gs2" path="res://Assets/Characters/Hand open.png" id="2_a2enn"]
-[ext_resource type="Texture2D" uid="uid://yvdqiuy5trll" path="res://Assets/Characters/Hand_Closed.png" id="3_6lr6i"]
+[ext_resource type="Texture2D" uid="uid://bjk7g6cybxdh1" path="res://Assets/Characters/Hand_close_HR.png" id="3_0uurw"]
 [ext_resource type="AudioStream" uid="uid://cquo4q00l8gvl" path="res://Assets/Screams for When the Sushi People Get Taken Away.wav" id="4_0uurw"]
 [ext_resource type="AudioStream" uid="uid://ch7pvehuif4ul" path="res://Assets/Chopsticks Sound.wav" id="5_hss41"]
+[ext_resource type="Texture2D" uid="uid://bjca6qnuoij7e" path="res://Assets/Characters/Hand_open_HR.png" id="6_a2enn"]
 
 [node name="DeathAnimation" type="Node2D"]
 z_index = 5
 script = ExtResource("1_0uurw")
-textures = Array[Texture2D]([ExtResource("2_a2enn"), ExtResource("3_6lr6i")])
+textures = Array[Texture2D]([ExtResource("6_a2enn"), ExtResource("3_0uurw")])
 screams = Array[AudioStream]([ExtResource("4_0uurw")])
 chopstick = ExtResource("5_hss41")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(50, -61)
-scale = Vector2(2, 2)
-texture = ExtResource("2_a2enn")
+position = Vector2(70, -60)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_a2enn")
 
 [node name="Marker2D" type="Marker2D" parent="."]
 unique_name_in_owner = true
-position = Vector2(-17, -15)
