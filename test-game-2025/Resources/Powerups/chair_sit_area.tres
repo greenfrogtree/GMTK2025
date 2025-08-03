@@ -17,3 +17,4 @@ active_ability = ""
 duration = 0
 duration_type = null
 funny = ""
+hint = "Your sushi has a higher sitting range!"

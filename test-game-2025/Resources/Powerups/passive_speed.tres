@@ -17,4 +17,5 @@ active_ability = ""
 duration = 0
 duration_type = null
 funny = ""
+hint = "Your sushi should be much faster now!"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

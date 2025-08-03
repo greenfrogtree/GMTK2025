@@ -5,6 +5,7 @@ var dialogue_counter: int = 0
 @onready var text = $RichTextLabel.text
 @onready var cooldown_timer: Timer = $Timer
 signal dialogue_over
+
 func set_dialogue(dialogue: Array):
 	dialogues = dialogue
 func _ready() ->void:

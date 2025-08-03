@@ -12,6 +12,7 @@ extends Node2D
 @export var inner_wall: StaticBody2D
 @export var timer: Timer
 @export var music: AudioStream
+@export var is_tutorial: bool = false
 var music_on = true
 var chair = preload("res://Scenes/Chair.tscn")
 var theta = 0
@@ -61,6 +62,7 @@ func music_stop():
 
 
 func music_start():
+	SignalBus.powerup_pickup.emit()
 	if !music_on:
 		print("music started")
 		music_on = true
@@ -81,7 +83,7 @@ func music_start():
 				Global.cur_level_reference.remove_child(node_removed)
 				node_removed.queue_free()
 	
-	if randf() < 0.5:
+	if randf() < 0.5 and not is_tutorial:
 		SignalBus.powerup_pickup.emit()
 	timer.wait_time =randi_range(5,10)
 	timer.start()

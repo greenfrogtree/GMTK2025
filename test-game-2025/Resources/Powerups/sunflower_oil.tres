@@ -18,4 +18,5 @@ active_ability = "fast"
 duration = 2
 duration_type = null
 funny = ""
+hint = "Click on the icon, then click on anything to place an oil that makes movement quite slippery!"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"
