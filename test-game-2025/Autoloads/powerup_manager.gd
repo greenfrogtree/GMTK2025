@@ -136,7 +136,7 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		#some of it crashes check for optimization
 		var ultahint = newhint.instantiate()
 		ultahint.text = powerup.hint
-		ultahint.icon = powerup.imageww
+		ultahint.icon = powerup.image
 
 		#Global.cur_level_reference.ui_layer.get_child(1).text = powerup.hint
 

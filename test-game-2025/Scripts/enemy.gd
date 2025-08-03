@@ -49,6 +49,7 @@ var even:= false
 func _ready() -> void:
 	
 	speed *= Global.passive_mults["enemy_speed"]
+	chair_rush_speed *= Global.passive_mults["enemy_speed"]
 	var rng = RandomNumberGenerator.new()
 	sprite.texture = possible_sprites[rng.randi_range(0,possible_sprites.size()-1)]
 	#enemy_character_body.scale *= Global.passive_mults["enemy_size"]

@@ -61,7 +61,7 @@ navigation_layers = 3
 position = Vector2(103, -66)
 
 [node name="wall8" parent="Place your obstacles under here" instance=ExtResource("4_aturb")]
-position = Vector2(39, -61)
+position = Vector2(42, -101)
 
 [node name="wall5" parent="Place your obstacles under here" instance=ExtResource("4_aturb")]
 position = Vector2(-75, 46)

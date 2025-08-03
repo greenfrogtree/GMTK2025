@@ -151,6 +151,7 @@ func am_i_going_to_die():
 		hit_box.disabled = false
 		for powerup in Global.player_powerups:
 			powerup.uses_left = powerup.uses_from_round
+		Global.round_powerups_active = {}
 		for chairs in Global.chairs:
 			chairs.queue_free()
 		Global.chairs=[]
