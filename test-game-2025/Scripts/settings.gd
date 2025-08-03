@@ -24,7 +24,8 @@ func _process(delta: float) -> void:
 func _on_music_switch_button_down() -> void:
 	if musicOn:
 		musicOn = false
-		AudioServer.set_bus_volume_db(0, 0)
+		AudioServer.set_bus_volume_db(0, -10.0)
+		print("burh")
 	else:
 		musicOn = true
 		AudioServer.set_bus_volume_db(0, sfx_slider.value)
@@ -32,7 +33,8 @@ func _on_music_switch_button_down() -> void:
 func _on_sfx_switch_button_down() -> void:
 	if SFXOn:
 		SFXOn = false
-		AudioServer.set_bus_volume_db(1, 0)
+		AudioServer.set_bus_volume_db(1, -10.0)
+		print("tung")
 	else:
 		SFXOn = true
 		AudioServer.set_bus_volume_db(1, sfx_slider.value)
