@@ -6,16 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://dv42bw3ye7ah8" path="res://Assets/Card_red_text.png" id="2_xwl8j"]
 [ext_resource type="Texture2D" uid="uid://can0w1a6ei3ge" path="res://Assets/Card_blue_text.png" id="5_vtb32"]
 [ext_resource type="Texture2D" uid="uid://bcn1l3s3xgcml" path="res://Assets/Card_green_text.png" id="6_aabsf"]
+[ext_resource type="Texture2D" uid="uid://c0qiopw8pippn" path="res://Scenes/Screen/PowerUpGUI/Chooeanupgradething.png" id="7_fanof"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="8_onon7"]
 
 [sub_resource type="Gradient" id="Gradient_xwl8j"]
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_fm4ga"]
 gradient = SubResource("Gradient_xwl8j")
-
-[sub_resource type="Gradient" id="Gradient_rb6ox"]
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_xwl8j"]
-gradient = SubResource("Gradient_rb6ox")
 
 [node name="ThreeButtonMenu" type="Control" node_paths=PackedStringArray("buttons")]
 layout_mode = 3
@@ -329,23 +326,24 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="."]
-self_modulate = Color(1, 0.635294, 0, 1)
 layout_mode = 0
-offset_left = 90.0
+offset_left = 80.0
 offset_top = 27.0
-offset_right = 390.0
-offset_bottom = 57.0
-texture = SubResource("GradientTexture1D_xwl8j")
+offset_right = 396.0
+offset_bottom = 62.0
+texture = ExtResource("7_fanof")
 
 [node name="Label" type="Label" parent="TextureRect"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
+offset_left = 36.0
 offset_right = -40.0
+offset_bottom = 3.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/font = ExtResource("8_onon7")
 theme_override_font_sizes/font_size = 16
 text = "Choose an upgrade"
 horizontal_alignment = 1
