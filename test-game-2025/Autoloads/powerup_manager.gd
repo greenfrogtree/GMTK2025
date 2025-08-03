@@ -50,8 +50,6 @@ func _display_powerup_menu(powerups: Array):
 		#_current_menu_instance.global_position = Vector2(-240, -135)
 		_current_menu_instance.set_variables(powerups)
 		_current_menu_instance.show()
-	else:
-		printerr("three_button_menu_scene is not assigned in PowerupManager.")
 
 # This function is called when a powerup button is clicked.
 func _on_powerup_chosen(chosen_powerup_dict: Resource):

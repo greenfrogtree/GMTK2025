@@ -5,6 +5,7 @@ extends Control
 #Call this with array of the 3 powerup dictionaries
 func set_variables(resources: Array):
 	for num in range(resources.size()):
+		print("variables being set")
 		var powerup_button_instance = buttons[num].get_child(0)
 		if powerup_button_instance:
 			powerup_button_instance.set_details(resources[num])

@@ -16,6 +16,7 @@ func _ready():
 	self.pressed.connect(_on_button_pressed)
 
 func set_details(info: Resource):
+	print("details set")
 	_powerup_info = info
 	image.texture = _powerup_info.card_preview
 	description.text = _powerup_info.description
@@ -30,4 +31,5 @@ func set_details(info: Resource):
 	funny.text = '"' + _powerup_info.funny + '"'
 
 func _on_button_pressed():
+	print("pressed powerup")
 	SignalBus.powerup_selected.emit(_powerup_info)
