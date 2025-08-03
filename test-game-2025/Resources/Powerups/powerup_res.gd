@@ -20,7 +20,7 @@ enum PowerUpType {PASSIVE, ACTION, SPAWN}
 @export var funny: String
 @export var hint: String
 var uses_left: int = 0
-var uses_from_round: int = 0
+var uses_from_round: int
 
 
 #endregion

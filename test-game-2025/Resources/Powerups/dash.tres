@@ -7,7 +7,7 @@
 script = ExtResource("2_ktkms")
 powerup_name = "Dash"
 powerup_type = 1
-description = "+5 Player Dash. Space to trigger. Charge"
+description = "+5 Player Dash. Space to trigger."
 card_preview = ExtResource("1_1g0bu")
 image = ExtResource("1_1g0bu")
 target = "player"

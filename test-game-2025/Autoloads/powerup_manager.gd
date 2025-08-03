@@ -73,7 +73,7 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 		non_passive_add(chosen_powerup_dict)
 	
 	for powerup in Global.player_powerups:
-		powerup.uses_from_round = powerup.uses_left
+		if powerup != chosen_powerup_dict: powerup.uses_from_round = powerup.uses_left
 		
 	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit
@@ -90,6 +90,7 @@ func non_passive_add(powerup, uses = 0):
 	else:
 		powerup.uses_left = uses
 		Global.player_powerups.append(powerup)
+	powerup.uses_from_round = powerup.uses_left
 	SignalBus.bar_powerup_added.emit()
 	print("Added non-passive ability to Global.player_powerups.")
 
@@ -97,14 +98,14 @@ func create_pickup():
 	var powerup = _all_powerups.pick_random()
 	while powerup.powerup_type == powerup.PowerUpType.PASSIVE:
 		powerup = _all_powerups.pick_random()
-	print("gen")
+	print("gen", powerup.powerup_name)
 	var pickup = TextureRect.new()
 	pickup.size = Vector2(64, 64)
 	pickup.texture = powerup.card_preview
 	var pickup_collider_area = Area2D.new()
 	var pickup_collider_shape = CollisionShape2D.new()
 	pickup_collider_shape.shape = CircleShape2D.new()
-	pickup_collider_shape.shape.radius = 32.0
+	pickup_collider_shape.shape.radius = 64.0
 	pickup_collider_shape.position = Vector2(32.0, 32.0)
 	
 	pickup_collider_area.add_child(pickup_collider_shape)
@@ -115,7 +116,10 @@ func create_pickup():
 	var random_angle = randf_range(0, 2 * PI)
 	pickup.position = Vector2(140 * cos(random_angle), 140 * sin(random_angle))
 	Global.round_powerups_active[pickup.name] = 2
-	pickups[pickup.name] = powerup
+	if pickups.has(pickup.name):
+		pickups[pickup.name + "2"] = powerup
+	else:
+		pickups[pickup.name] = powerup
 	pickup_collider_area.body_entered.connect(claim_powerup.bind(powerup))
 
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
