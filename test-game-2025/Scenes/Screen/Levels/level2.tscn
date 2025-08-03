@@ -170,6 +170,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_xjw8k")
 
 [node name="PlateGreen49" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(208, 144)
 texture = ExtResource("16_kwwfh")
 
@@ -202,6 +203,7 @@ position = Vector2(1, 2)
 texture = ExtResource("18_aggxv")
 
 [node name="PlateGreen51" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-225, 66)
 texture = ExtResource("16_kwwfh")
 
@@ -210,6 +212,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_3oydb")
 
 [node name="PlateGreen52" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(243, 35)
 texture = ExtResource("16_kwwfh")
 
@@ -218,6 +221,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_3oydb")
 
 [node name="PlateGreen53" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-194, -125)
 texture = ExtResource("16_kwwfh")
 
@@ -234,6 +238,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_3oydb")
 
 [node name="PlateGreen67" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-284, -32)
 texture = ExtResource("16_kwwfh")
 
@@ -242,6 +247,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_3oydb")
 
 [node name="PlateGreen54" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-195, 145)
 texture = ExtResource("16_kwwfh")
 
@@ -258,6 +264,7 @@ position = Vector2(2, 7)
 texture = ExtResource("21_lovlf")
 
 [node name="PlateGreen56" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-141, 191)
 texture = ExtResource("16_kwwfh")
 
@@ -290,6 +297,7 @@ position = Vector2(6, 1)
 texture = ExtResource("22_2bblt")
 
 [node name="PlateGreen69" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-281, 39)
 texture = ExtResource("16_kwwfh")
 
@@ -298,6 +306,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_r5eeo")
 
 [node name="PlateGreen70" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(228, -166)
 texture = ExtResource("16_kwwfh")
 
@@ -306,6 +315,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_r5eeo")
 
 [node name="PlateGreen59" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-228, -65)
 texture = ExtResource("16_kwwfh")
 
@@ -330,6 +340,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_ghh28")
 
 [node name="PlateGreen60" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(167, -169)
 texture = ExtResource("16_kwwfh")
 
@@ -342,6 +353,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_ghh28")
 
 [node name="PlateGreen66" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-260, -119)
 texture = ExtResource("16_kwwfh")
 
@@ -366,6 +378,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_ghh28")
 
 [node name="PlateGreen62" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(160, 190)
 texture = ExtResource("16_kwwfh")
 
@@ -374,6 +387,7 @@ position = Vector2(2, 0)
 texture = ExtResource("25_8otfu")
 
 [node name="PlateGreen73" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(267, -102)
 texture = ExtResource("16_kwwfh")
 
@@ -402,6 +416,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_ghh28")
 
 [node name="PlateGreen74" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(289, -15)
 texture = ExtResource("16_kwwfh")
 
@@ -414,6 +429,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_ghh28")
 
 [node name="PlateGreen75" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(289, -15)
 texture = ExtResource("16_kwwfh")
 
@@ -434,6 +450,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_r5eeo")
 
 [node name="PlateGreen76" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(288, 80)
 texture = ExtResource("16_kwwfh")
 

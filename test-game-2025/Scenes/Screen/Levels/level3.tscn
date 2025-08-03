@@ -163,6 +163,7 @@ polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114,
 [node name="Timer" type="Timer" parent="."]
 
 [node name="PlateGreen48" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-231, 5)
 texture = ExtResource("16_ngxn6")
 
@@ -179,6 +180,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_r6f0e")
 
 [node name="PlateGreen72" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-207, 200)
 texture = ExtResource("16_ngxn6")
 
@@ -195,6 +197,7 @@ position = Vector2(1, 2)
 texture = ExtResource("18_b26n0")
 
 [node name="PlateGreen71" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-261, 130)
 texture = ExtResource("16_ngxn6")
 
@@ -211,6 +214,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_h8tl2")
 
 [node name="PlateGreen52" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(243, 35)
 texture = ExtResource("16_ngxn6")
 
@@ -227,6 +231,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_h8tl2")
 
 [node name="PlateGreen78" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(221, 204)
 texture = ExtResource("16_ngxn6")
 
@@ -267,6 +272,7 @@ position = Vector2(1, 2)
 texture = ExtResource("20_eby2r")
 
 [node name="PlateGreen57" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-76, 231)
 texture = ExtResource("16_ngxn6")
 
@@ -283,6 +289,7 @@ position = Vector2(6, 1)
 texture = ExtResource("22_qmwhb")
 
 [node name="PlateGreen65" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-212, -176)
 texture = ExtResource("16_ngxn6")
 
@@ -299,6 +306,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_rqt4s")
 
 [node name="PlateGreen70" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(228, -166)
 texture = ExtResource("16_ngxn6")
 
@@ -307,6 +315,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_rqt4s")
 
 [node name="PlateGreen59" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-228, -65)
 texture = ExtResource("16_ngxn6")
 
@@ -343,6 +352,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_klqjo")
 
 [node name="PlateGreen66" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(-260, -119)
 texture = ExtResource("16_ngxn6")
 
@@ -367,6 +377,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_klqjo")
 
 [node name="PlateGreen62" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(160, 190)
 texture = ExtResource("16_ngxn6")
 
@@ -383,6 +394,7 @@ position = Vector2(2, 0)
 texture = ExtResource("25_awjdt")
 
 [node name="PlateGreen77" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(269, 149)
 texture = ExtResource("16_ngxn6")
 
@@ -403,6 +415,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_klqjo")
 
 [node name="PlateGreen74" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(289, -15)
 texture = ExtResource("16_ngxn6")
 
@@ -435,6 +448,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_rqt4s")
 
 [node name="PlateGreen76" type="Sprite2D" parent="."]
+visible = false
 position = Vector2(288, 80)
 texture = ExtResource("16_ngxn6")
 
