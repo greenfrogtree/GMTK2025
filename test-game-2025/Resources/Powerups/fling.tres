@@ -17,4 +17,4 @@ active_ability = "fling"
 duration = 10
 duration_type = 0
 funny = "Don't play with your food!"
-hint = "Click on the icon, then click on any enemy to fling them!"
+hint = "Click on the icon, then click anywhere to place a fling zone, teleporting all entities randomly!"

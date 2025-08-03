@@ -17,4 +17,4 @@ active_ability = "freeze"
 duration = 2
 duration_type = 0
 funny = "listen to aiscream by aiscream"
-hint = "Click on the icon, then click on any enemy to freeze them!"
+hint = "Click on the icon, then click anywhere to create a short-lasting freeze area!"

@@ -18,5 +18,5 @@ active_ability = "slow"
 duration = 2
 duration_type = null
 funny = ""
-hint = "Click on the icon, then click anywhere to place an oil that slows everyone down!"
+hint = "Click on the icon, then click anywhere to place a sticky sauce that slows everyone down!"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"
