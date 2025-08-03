@@ -8,4 +8,4 @@ func _on_body_exited(body: Node2D) -> void:
 			body.cur_state = body.State.SEATED
 			print(body.cur_state)
 			await get_tree().create_timer(2).timeout
-			SignalBus.fail.emit()
+			SignalBus.player_lost.emit()
