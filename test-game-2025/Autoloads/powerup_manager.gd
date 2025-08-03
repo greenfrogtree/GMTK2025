@@ -19,10 +19,11 @@ var particles_pickup_packed: PackedScene = preload("uid://gqt436jh8m8l")
 var _current_menu_instance: Control = null
 
 var pickups = {}
-
+var newhint
 func _ready():
 	SignalBus.player_won.connect(_on_player_won)
 	SignalBus.powerup_pickup.connect(create_pickup)
+	newhint = preload("res://powerup_hint.tscn")
 	randomize() # Initialize random number generator for powerup selection
 	print("PowerupManager ready. Defined %d powerups." % _all_powerups.size())
 
@@ -78,10 +79,10 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit
 	
-	var newHint = PowerupHint.new()
-	newHint.text = chosen_powerup_dict.hint
-	newHint.icon = chosen_powerup_dict.card_preview
-	SignalBus.instantiate_hint.emit(newHint)
+	var realHint = newhint.instantiate()
+	realHint.text = chosen_powerup_dict.hint
+	realHint.icon = chosen_powerup_dict.card_preview
+	Global.cur_level_reference.ui_layer.call_deferred("add_child", realHint)
 
 func non_passive_add(powerup, uses = 0):
 	if uses == 0: uses = powerup.uses
@@ -134,6 +135,13 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		particles.one_shot = true
 		body.pixel_perfect_viewport_center.add_child(particles)
 		particles.finished.connect(func star_particles(): particles.queue_free())
+		
+		#some of it crashes check for optimization
+		var ultahint = newhint.instantiate()
+		ultahint.text = powerup.hint
+		ultahint.icon = powerup.image
+	#	Global.cur_level_reference.ui_layer.add_child(ultahint)
+		Global.cur_level_reference.ui_layer.call_deferred("add_child", ultahint)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
 		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
