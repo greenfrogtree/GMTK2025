@@ -16,7 +16,9 @@ chopstick = ExtResource("5_hss41")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 1
 texture_filter = 1
-position = Vector2(134, -112)
+
+position = Vector2(136, -116)
+
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("6_a2enn")
 

@@ -27,8 +27,11 @@ func _process(delta: float) -> void:
 				target.enemy_character_body.set_collision_layer_value(1, false)
 			else: #if character is the player
 				sprite_2d.set_texture(textures[1]) #open hand
-				target.set_collision_layer_value(1, false)
-				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta*10)
+				var tween = Tween.new()
+				tween = create_tween()
+				tween.tween_property(target, "global_position", lerp(target.global_position,%Marker2D.global_position,delta*10), 0.02)
+				await tween.finished
+				tween.kill()
 		
 			global_position = lerp(global_position, start_position, delta*2)
 			await get_tree().create_timer(1).timeout
@@ -41,6 +44,7 @@ func _process(delta: float) -> void:
 		
 		if "enemy_character_body" in target:
 			target_pos = target.enemy_character_body.global_position
+		
 		global_position = lerp(global_position, target_pos, delta*5)
 		
 		await get_tree().create_timer(1).timeout
