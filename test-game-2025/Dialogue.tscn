@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c8n730ie4tjjx" path="res://dialogue.gd" id="1_qtnsr"]
 [ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Characters/Chief.png" id="1_tgtc2"]
-[ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="2_4xg4g"]
 [ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="2_y63q6"]
+[ext_resource type="Texture2D" uid="uid://c2sgkwynbqg8q" path="res://Assets/Dialogue box.png" id="4_y63q6"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="5_y63q6"]
 
 [node name="Dialogue" type="Control"]
@@ -38,7 +38,6 @@ expand_mode = 1
 stretch_mode = 2
 
 [node name="TextureRect2" type="TextureRect" parent="."]
-modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -47,7 +46,7 @@ anchor_right = 0.881
 anchor_bottom = 1.0
 offset_top = -1.92
 offset_right = 0.0779724
-texture = ExtResource("2_4xg4g")
+texture = ExtResource("4_y63q6")
 expand_mode = 1
 
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
@@ -56,6 +55,7 @@ offset_left = 13.0
 offset_top = 108.0
 offset_right = 310.0
 offset_bottom = 179.0
+theme_override_colors/default_color = Color(0.756863, 0.552941, 0.356863, 1)
 theme_override_fonts/normal_font = ExtResource("5_y63q6")
 theme_override_font_sizes/normal_font_size = 14
 text = "Press [Enter] to advance text"
