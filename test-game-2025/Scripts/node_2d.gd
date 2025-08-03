@@ -42,14 +42,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	#pass # Keep this pass if no other _process logic is needed
 	if Input.is_action_just_pressed("debug1"):
-		if music_on:
-			music_stop()
-			music_on = false
-		else:
-			chairs_swap()
-			await get_tree().create_timer(0.5).timeout
-			music_start()
-			music_on = true
+		SignalBus.player_lost.emit()
 
 #region Music start and stop functions
 func music_stop():
