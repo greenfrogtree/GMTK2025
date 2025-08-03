@@ -18,7 +18,7 @@ var SFXOn: bool = true
 
 func _process(delta: float) -> void:
 	AudioServer.set_bus_volume_db(0, music_slider.value)
-	AudioServer.set_bus_volume_db(1, sfx_slider.value)
+	#AudioServer.set_bus_volume_db(1, sfx_slider.value)
 	
 
 
