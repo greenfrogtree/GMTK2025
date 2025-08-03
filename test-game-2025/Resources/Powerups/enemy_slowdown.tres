@@ -17,3 +17,4 @@ active_ability = ""
 duration = 0
 duration_type = null
 funny = ""
+hint = "Enemies are much slower due to the rough texture of the table..."

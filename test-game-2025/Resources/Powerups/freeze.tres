@@ -17,3 +17,4 @@ active_ability = "freeze"
 duration = 2
 duration_type = 0
 funny = ""
+hint = "Click on the icon, then click on any enemy to freeze them!"

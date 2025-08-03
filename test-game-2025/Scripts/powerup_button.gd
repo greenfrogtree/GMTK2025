@@ -31,3 +31,4 @@ func set_details(info: Resource):
 
 func _on_button_pressed():
 	SignalBus.powerup_selected.emit(_powerup_info)
+	

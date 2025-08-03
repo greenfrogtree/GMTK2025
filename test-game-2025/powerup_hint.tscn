@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnkoak13c0s7l"]
+
+[ext_resource type="Script" uid="uid://bsxdm66ruqk6" path="res://tip_notif.gd" id="1_6uuy7"]
+[ext_resource type="Texture2D" uid="uid://bn61xui2ps2n0" path="res://Assets/Props/Speed_boost.png" id="2_ltkk7"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_x2atg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_c2d7o"]
+font = ExtResource("2_x2atg")
+font_size = 28
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 40.0
+offset_top = -100.0
+offset_right = 122.0
+offset_bottom = -99.0
+grow_horizontal = 2
+script = ExtResource("1_6uuy7")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -124.0
+offset_right = 97.0
+offset_bottom = 55.0
+text = "Click and it wins you the game"
+label_settings = SubResource("LabelSettings_c2d7o")
+autowrap_mode = 3
+justification_flags = 171
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-150, 24)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_ltkk7")

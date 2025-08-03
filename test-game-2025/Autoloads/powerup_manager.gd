@@ -77,6 +77,11 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 		
 	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit
+	
+	var newHint = PowerupHint.new()
+	newHint.text = chosen_powerup_dict.hint
+	newHint.icon = chosen_powerup_dict.card_preview
+	SignalBus.instantiate_hint.emit(newHint)
 
 func non_passive_add(powerup, uses = 0):
 	if uses == 0: uses = powerup.uses
