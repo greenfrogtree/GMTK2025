@@ -2,7 +2,8 @@ extends Node2D
 
 @export var slow_speed_mult: float = 0.01
 @export var texture : Texture2D
-
+@export var sound: AudioStream
+#Do AudioStream.play_sfx(sound)
 func _ready() -> void:
 	$Sprite2D.texture = texture
 

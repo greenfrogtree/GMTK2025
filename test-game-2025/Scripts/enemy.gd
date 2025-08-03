@@ -11,6 +11,19 @@ extends PathFollow2D # IMPORTANT: Change base class to PathFollow2D
 enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
 
+#region SFX
+@export var sound_list: Array[AudioStream]
+
+
+#O 
+#1
+#2
+#3
+#4
+#5
+
+#LIST ALL SFX HERE. LEAVE 0 ENMPTY
+#endregion
 
 #region Variables for chair seeking
 @export var navigation_agent_2d: NavigationAgent2D
@@ -34,7 +47,7 @@ var nav_check:= 0.0
 var direction_to_chair= Vector2(0,0)
 var even:= false
 func _ready() -> void:
-
+	
 	speed *= Global.passive_mults["enemy_speed"]
 	var rng = RandomNumberGenerator.new()
 	sprite.texture = possible_sprites[rng.randi_range(0,possible_sprites.size()-1)]
