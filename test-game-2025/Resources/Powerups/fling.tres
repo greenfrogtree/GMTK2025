@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://g2d1dduv8hjs"]
 
-[ext_resource type="Texture2D" uid="uid://bc8gfi6t1ldpe" path="res://Assets/Props/chopstick.png" id="1_vulo5"]
+[ext_resource type="Texture2D" uid="uid://nnam23erw2ae" path="res://Assets/Props/chopstick.png" id="1_vulo5"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_ot1p1"]
 
 [resource]
