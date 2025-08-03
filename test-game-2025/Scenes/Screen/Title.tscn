@@ -65,6 +65,7 @@ texture_normal = ExtResource("6_rccih")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/TextureButton"]
 modulate = Color(0, 0, 0, 1)
+layout_mode = 0
 offset_left = 35.0
 offset_top = 11.0
 offset_right = 94.0
@@ -79,6 +80,7 @@ texture_normal = ExtResource("7_sftv1")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/TextureButton3"]
 modulate = Color(0, 0, 0, 1)
+layout_mode = 0
 offset_left = 48.0
 offset_top = 11.0
 offset_right = 88.0
