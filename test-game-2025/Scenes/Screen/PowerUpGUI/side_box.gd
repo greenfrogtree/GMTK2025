@@ -21,7 +21,6 @@ func update_uses():
 	powerup.uses_left -= 1
 	uses_label.text = str(powerup.uses_left)
 	if powerup.uses_left <= 0:
-		Global.player_powerups.erase(powerup)
 		self.queue_free()
 
 func _on_texture_button_mouse_entered() -> void:

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_w6kak")
-powerup_name = "Less filling"
+powerup_name = "Green tea"
 powerup_type = 0
 description = "Player moves faster."
 card_preview = ExtResource("1_kl5br")
