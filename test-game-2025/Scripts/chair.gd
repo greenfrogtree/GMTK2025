@@ -86,6 +86,7 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		if body.get_parent() == get_parent():
 			occupant = body
 			if Global.chairs.size()<=1:
+				await get_tree().create_timer(0.5).timeout
 				SignalBus.emit_signal("player_won")
 
 		else:

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cen6gjs5dfpsf" path="res://Scripts/chair.gd" id="1_kh1t1"]
 [ext_resource type="PackedScene" uid="uid://b16ff2uy8pli2" path="res://Scenes/Entity/cloche.tscn" id="2_gbj34"]
-[ext_resource type="Texture2D" uid="uid://c7m0vis7fwvl8" path="res://Assets/Props/Plate_green_48.png" id="3_gbj34"]
+[ext_resource type="Texture2D" uid="uid://cgjbgkrpypvje" path="res://Assets/Props/Plate_green_48-export.png" id="3_gbj34"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gbj34"]
 radius = 14.81
