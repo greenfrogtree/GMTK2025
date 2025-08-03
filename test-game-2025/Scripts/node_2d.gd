@@ -19,6 +19,7 @@ var theta = 0
 var chair_tween: Tween
 @onready var ui_layer= $UILayer
 func _ready() -> void:
+	print("wonwww")
 	timer.one_shot = false
 	chairs_to_wall = 130
 	AudioHandler.instance_music()
@@ -115,8 +116,6 @@ func spawn_animation(target):
 ##Makes the game over screen appear
 func spawn_fail_screen():
 	print("fail screen spawned")
-	for powerup in Global.player_powerups:
-		powerup.uses_left = powerup.uses_from_round
 	var fail_screen = fail_screen_packed.instantiate()
 	ui_layer.add_child(fail_screen)
 

@@ -36,7 +36,7 @@ var punch_queued = false
 @onready var hitbox: CollisionShape2D = $hitbox_area/hitbox
 @onready var sprite:= $Sprite2D
 func _ready()->void:
-	print(self.get_path())
+	set_collision_layer_value(1, true)
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
 
@@ -149,6 +149,11 @@ func am_i_going_to_die():
 		SignalBus.player_lost.emit()
 		print("fail emitted")
 		hit_box.disabled = false
+		for powerup in Global.player_powerups:
+			powerup.uses_left = powerup.uses_from_round
+		for chairs in Global.chairs:
+			chairs.queue_free()
+		Global.chairs=[]
 	#if the player is dying from going out of the Area,
 	#the animation and fail.emit() is done by the Area
 func stretch_and_squash():

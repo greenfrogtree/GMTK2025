@@ -72,15 +72,15 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 		non_passive_add(chosen_powerup_dict)
 	
 	for powerup in Global.player_powerups:
-		if powerup != chosen_powerup_dict: powerup.uses_from_round = powerup.uses_left
+		powerup.uses_from_round = powerup.uses_left
 		
 	@warning_ignore("standalone_expression")
 	SignalBus.next_level.emit
 	
-	var realHint = newhint.instantiate()
-	realHint.text = chosen_powerup_dict.hint
-	realHint.icon = chosen_powerup_dict.card_preview
-	Global.cur_level_reference.ui_layer.call_deferred("add_child", realHint)
+	#var realHint = newhint.instantiate()
+	#realHint.text = chosen_powerup_dict.hint
+	#realHint.icon = chosen_powerup_dict.card_preview
+	#Global.cur_level_reference.ui_layer.call_deferred("add_child", realHint)
 
 func non_passive_add(powerup, uses = 0):
 	if uses == 0: uses = powerup.uses
@@ -89,7 +89,6 @@ func non_passive_add(powerup, uses = 0):
 	else:
 		powerup.uses_left = uses
 		Global.player_powerups.append(powerup)
-	powerup.uses_from_round = powerup.uses_left
 	SignalBus.bar_powerup_added.emit()
 	print("Added non-passive ability to Global.player_powerups.")
 
@@ -104,7 +103,7 @@ func create_pickup():
 	var pickup_collider_area = Area2D.new()
 	var pickup_collider_shape = CollisionShape2D.new()
 	pickup_collider_shape.shape = CircleShape2D.new()
-	pickup_collider_shape.shape.radius = 64.0
+	pickup_collider_shape.shape.radius = 32.0
 	pickup_collider_shape.position = Vector2(32.0, 32.0)
 	
 	pickup_collider_area.add_child(pickup_collider_shape)
@@ -136,11 +135,9 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		
 		#some of it crashes check for optimization
 		#var ultahint = newhint.instantiate()
+
 		Global.cur_level_reference.ui_layer.get_child(1).update(powerup.hint)
 
-		#ultahint.text = powerup.hint
-		#ultahint.icon = powerup.image
-		#Global.cur_level_reference.ui_layer.add_child(ultahint)
 		#Global.cur_level_reference.ui_layer.call_deferred("add_child", ultahint)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))

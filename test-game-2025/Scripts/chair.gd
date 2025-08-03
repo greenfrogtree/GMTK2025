@@ -15,6 +15,7 @@ var moveTween: Tween
 
 func _ready()->void:
 	sit_detector.get_child(0).shape.radius = 25.0 * Global.passive_mults["chair_sit_range"]
+	print(sit_detector.get_child(0).shape.radius, "wonaa")
 	SignalBus.music_stopped.connect(_on_music_stopped)
 	SignalBus.music_started.connect(_on_music_start)
 	SignalBus.chairs_swapped.connect(_on_chairs_swapped)
@@ -86,8 +87,10 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 		if body.get_parent() == get_parent():
 			occupant = body
 			if Global.chairs.size()<=1:
-				await get_tree().create_timer(0.5).timeout
-				SignalBus.emit_signal("player_won")
+				print("Won won")
+				SignalBus.player_won.emit()
+			else:
+				print(Global.chairs.size(), " wonooo")
 
 		else:
 			occupant = body.get_parent()
