@@ -5,6 +5,7 @@ var audio: AudioServer
 @onready var sfx_slider: HSlider = $VBoxContainer3/sfx_slider
 @onready var music_switch: CheckButton = $VBoxContainer/MusicSwitch
 @onready var sfx_switch: CheckButton =  $VBoxContainer/SFXSwitch
+@export var pop: AudioStream
 #endregion
 
 
@@ -22,23 +23,32 @@ func _process(delta: float) -> void:
 
 
 func _on_music_switch_button_down() -> void:
+	AudioHandler.play_sfx(pop)
 	if musicOn:
 		musicOn = false
-		AudioServer.set_bus_volume_db(0, -10.0)
+		AudioServer.set_bus_mute(0, true)
+		#AudioServer.set_bus_volume_db(0, -10.0)
 		print("burh")
 	else:
 		musicOn = true
-		AudioServer.set_bus_volume_db(0, sfx_slider.value)
+		AudioServer.set_bus_mute(0, false)
+		#AudioServer.set_bus_volume_db(0, sfx_slider.value)
 
 func _on_sfx_switch_button_down() -> void:
+	AudioHandler.play_sfx(pop)
 	if SFXOn:
 		SFXOn = false
-		AudioServer.set_bus_volume_db(1, -10.0)
+		AudioServer.set_bus_mute(1, true)
+		#AudioHandler.sfx_on = false
+		#AudioServer.set_bus_volume_db(1, -10.0)
 		print("tung")
 	else:
 		SFXOn = true
+		#AudioHandler.sfx_on = true
+		AudioServer.set_bus_mute(0, false)
 		AudioServer.set_bus_volume_db(1, sfx_slider.value)
 
 
 func _on_goback_button_down() -> void:
+	AudioHandler.play_sfx(pop)
 	get_tree().change_scene_to_file("res://Scenes/Screen/Title.tscn")

@@ -3,6 +3,8 @@ extends Node
 var musicTween: Tween
 var music: AudioStreamPlayer2D
 var SFX: AudioStreamPlayer2D
+var music_on = true
+var sfx_on = true
 #region Special note to all my programmers on this team
 # HEY MOTHERFUCKERS! THE NEXT TIME YOU BITCHES TELL ME TO
 # MAKE IT BETTER, TELL ME *HOW* TO MAKE IT BETTER, YOU MOTHERFUCKERS ARE SO VAGUE
@@ -54,10 +56,14 @@ func pause_music():
 
 
 func play_music():
+	if !music_on:
+		return
 	print("Playing ", music.stream)
 	music.play()
 
 func play_sfx(stream: AudioStream, pitch: float = 1.0, loudness_adjustment:float = 0.0):
+	if !sfx_on:
+		return
 	SFX = AudioStreamPlayer2D.new()
 	print("playing ",  stream)
 #	if !SFX.is_playing():

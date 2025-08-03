@@ -1,11 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://c4bf4v2i0hc7b"]
+[gd_scene load_steps=10 format=3 uid="uid://c4bf4v2i0hc7b"]
 
 [ext_resource type="Script" uid="uid://4eh8igwcoj3o" path="res://Scripts/settings.gd" id="1_x2hje"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_11sc7"]
+[ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="2_bry24"]
+[ext_resource type="Texture2D" uid="uid://6aclhd4bo8r0" path="res://Assets/Settingticked (1).png" id="4_7b061"]
+[ext_resource type="Texture2D" uid="uid://lvvhbe1j3b1i" path="res://Assets/Settingsunticked (1).png" id="5_5g6oe"]
+[ext_resource type="Texture2D" uid="uid://cl3xupd52psig" path="res://Assets/Buttonred.png" id="6_5g6oe"]
+[ext_resource type="Texture2D" uid="uid://b70tn44ghpnjn" path="res://Assets/Splash art.png" id="6_dhqnn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bry24"]
 font = ExtResource("2_11sc7")
 font_size = 25
+
+[sub_resource type="Theme" id="Theme_bry24"]
 
 [node name="Settings" type="Control"]
 layout_mode = 3
@@ -16,17 +23,20 @@ offset_top = 188.0
 offset_bottom = 188.0
 grow_horizontal = 2
 script = ExtResource("1_x2hje")
+pop = ExtResource("2_bry24")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="."]
 layout_mode = 2
-offset_left = -157.0
-offset_top = -124.0
-offset_right = -18.0
-offset_bottom = -13.0
+offset_left = -234.0
+offset_top = -144.0
+offset_right = -95.0
+offset_bottom = -33.0
+scale = Vector2(0.8961, 0.905659)
 mouse_filter = 2
 theme_override_constants/separation = 11
 
 [node name="music" type="Label" parent="VBoxContainer2"]
+self_modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 layout_mode = 2
 text = "Music Volume"
@@ -39,13 +49,15 @@ max_value = 10.0
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="."]
 layout_mode = 2
-offset_left = -157.0
-offset_top = -45.0
-offset_right = -18.0
-offset_bottom = -2.0
+offset_left = -235.0
+offset_top = -95.0
+offset_right = -96.0
+offset_bottom = -52.0
+scale = Vector2(0.91117, 0.91117)
 mouse_filter = 2
 
 [node name="sfx" type="Label" parent="VBoxContainer3"]
+self_modulate = Color(0, 0, 0, 1)
 texture_filter = 1
 layout_mode = 2
 text = "Sound effects"
@@ -53,6 +65,7 @@ label_settings = SubResource("LabelSettings_bry24")
 
 [node name="sfx_slider" type="HSlider" parent="VBoxContainer3"]
 layout_mode = 2
+theme = SubResource("Theme_bry24")
 min_value = -10.0
 max_value = 10.0
 
@@ -61,26 +74,25 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 53.0
-offset_top = -124.0
-offset_right = 152.0
-offset_bottom = 9.0
+offset_left = -232.0
+offset_top = -50.0
+offset_right = -127.0
+offset_bottom = 83.0
 grow_horizontal = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
 [node name="MusicSwitch" type="CheckButton" parent="VBoxContainer"]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_11sc7")
+theme_override_font_sizes/font_size = 24
+theme_override_icons/checked = ExtResource("4_7b061")
+theme_override_icons/unchecked = ExtResource("5_5g6oe")
 button_pressed = true
 action_mode = 0
-text = "MUSIC"
 
-[node name="SFXSwitch" type="CheckButton" parent="VBoxContainer"]
-layout_mode = 2
-button_pressed = true
-text = "SFX"
-
-[node name="replace with texturerect" type="ColorRect" parent="."]
+[node name="replace with texturerect" type="TextureRect" parent="."]
 z_index = -2
 layout_mode = 0
 offset_left = -243.0
@@ -88,18 +100,38 @@ offset_top = -189.0
 offset_right = 242.0
 offset_bottom = 83.0
 mouse_filter = 2
-color = Color(0.682337, 0, 0.271093, 1)
+texture = ExtResource("6_dhqnn")
 
-[node name="goback" type="Button" parent="."]
+[node name="goback" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -238.0
-offset_top = -183.0
-offset_right = -168.0
-offset_bottom = -152.0
-text = "Go back"
+offset_left = -239.0
+offset_top = -184.0
+offset_right = -116.0
+offset_bottom = -149.0
+texture_normal = ExtResource("6_5g6oe")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="goback"]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 11.0
+offset_right = 199.0
+offset_bottom = 51.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("2_11sc7")
+text = "Return to Menu"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -222.0
+offset_top = -40.0
+offset_right = -152.0
+theme_override_fonts/normal_font = ExtResource("2_11sc7")
+theme_override_font_sizes/normal_font_size = 24
+text = "Music"
 
 [connection signal="changed" from="VBoxContainer3/sfx_slider" to="." method="_on_sfx_slider_changed"]
 [connection signal="value_changed" from="VBoxContainer3/sfx_slider" to="." method="_on_sfx_slider_value_changed"]
 [connection signal="button_down" from="VBoxContainer/MusicSwitch" to="." method="_on_music_switch_button_down"]
-[connection signal="button_down" from="VBoxContainer/SFXSwitch" to="." method="_on_sfx_switch_button_down"]
 [connection signal="button_down" from="goback" to="." method="_on_goback_button_down"]
