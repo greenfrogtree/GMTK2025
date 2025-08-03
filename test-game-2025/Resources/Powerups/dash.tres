@@ -17,4 +17,5 @@ active_ability = ""
 duration = 0
 duration_type = null
 funny = ""
+hint = "Your player can now dash! Press space to dash around the table!"
 metadata/_custom_type_script = "uid://bfhlu3fib582e"

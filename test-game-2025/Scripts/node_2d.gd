@@ -61,6 +61,7 @@ func music_stop():
 
 
 func music_start():
+	SignalBus.powerup_pickup.emit()
 	if !music_on:
 		print("music started")
 		music_on = true

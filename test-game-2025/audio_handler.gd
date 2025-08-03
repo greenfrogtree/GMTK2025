@@ -3,7 +3,7 @@ extends Node
 var musicTween: Tween
 var music: AudioStreamPlayer2D
 
-#region Special note to all my programmers
+#region Special note to all my programmers on this team
 # HEY MOTHERFUCKERS! THE NEXT TIME YOU BITCHES TELL ME TO
 # MAKE IT BETTER, TELL ME *HOW* TO MAKE IT BETTER, YOU MOTHERFUCKERS ARE SO VAGUE
 # AND THEN JUSTIFY IT. IMAGINE YOU'RE A FUCKING ARTIST AND SOME DUMBASS TELLS YOU
@@ -13,9 +13,9 @@ var music: AudioStreamPlayer2D
 # READ PEOPLES MINDS IM NOT A FUCKING GENIE WAITING TO GRANT YOUR FUCKING WISH LIKE A SLAVE
 # SO PLEASE BE MORE SPECIFIC INSTEAD OF VAGUE WHEN BRINGING UP SUGGESTIIONS BECAUSE YOU 
 # SOUND SO FUCKING STUPID AND WHEN YOU JUSTIFY IT IT MAKES YOU EVEN MORE FUCKING STUPID
-#
-#
-# - JECHT
+#s
+# THE FACT THAT I PUT UP WITH YOUR BULLSHIT AT TIMES ASSORTEDFROG IS A TESTAMENT TO MY PAITENCE
+# - JECHT 2025-08-02
 #endregion
 
 func _ready() -> void:
@@ -40,8 +40,7 @@ func resume_music():
 	music.stream_paused = false
 	musicTween = create_tween()
 	musicTween.tween_property(music, "volume_db", 1.0, 1.0)
-	
-	
+
 
 func pause_music():
 	var music_bus_index = AudioServer.get_bus_index("Music")

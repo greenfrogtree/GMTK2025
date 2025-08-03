@@ -15,4 +15,8 @@ var level = "res://Scenes/Screen/level_test.tscn" #I guess I'll put this here fo
 var cur_level_reference
 
 func _ready() -> void:
+	SignalBus.instantiate_hint.connect(add_powerup_hint)
 	pass
+
+func add_powerup_hint(powerup: PowerupHint):
+	get_parent().add_child(powerup)

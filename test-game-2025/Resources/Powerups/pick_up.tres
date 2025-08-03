@@ -17,3 +17,4 @@ active_ability = ""
 duration = 0
 duration_type = null
 funny = "A turtle can get me there faster"
+hint = "Click on the icon, then click anywhere to teleport to a random position in 2.5 seconds"
