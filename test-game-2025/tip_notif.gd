@@ -18,14 +18,12 @@ var icon:= preload("res://Assets/Props/Speed_boost.png"):
 func _ready() -> void:
 	global_position = Vector2(180, -220)
 	#print("won tween")
-	#if tween:
-	#	tween.kill()
+	if tween:
+		tween.kill()
 	#print("won tween2")
-	#label.text = str(text)
-	#sprite_2d.texture = icon
+	label.text = str(text)
+	sprite_2d.texture = icon
 	#print("won tween3")
-
-func play_animation():
 	tween = create_tween()
 	tween.tween_property(self, "global_position", Vector2(180, 20), 1.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 	await get_tree().create_timer(5.0).timeout

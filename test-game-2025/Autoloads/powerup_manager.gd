@@ -127,18 +127,20 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 	if body.is_in_group("player") and pickup_remove:
 		non_passive_add(powerup, 2)
-		var particles = particles_pickup_packed.instantiate()
-		await get_tree().create_timer(0.1).timeout
-		particles.one_shot = true
-		body.pixel_perfect_viewport_center.add_child(particles)
-		particles.finished.connect(func star_particles(): particles.queue_free())
+		#var particles = particles_pickup_packed.instantiate()
+		#await get_tree().create_timer(0.1).timeout
+		#particles.one_shot = true
+		#body.pixel_perfect_viewport_center.add_child(particles)
+		#particles.finished.connect(func star_particles(): particles.queue_free())
 		
 		#some of it crashes check for optimization
-		#var ultahint = newhint.instantiate()
+		var ultahint = newhint.instantiate()
+		ultahint.text = powerup.hint
+		ultahint.icon = powerup.imageww
 
-		Global.cur_level_reference.ui_layer.get_child(1).update(powerup.hint)
+		#Global.cur_level_reference.ui_layer.get_child(1).text = powerup.hint
 
-		#Global.cur_level_reference.ui_layer.call_deferred("add_child", ultahint)
+		Global.cur_level_reference.ui_layer.add_child(ultahint)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
 		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
