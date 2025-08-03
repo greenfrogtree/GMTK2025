@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://bwqs08tpntw4e"]
+[gd_scene load_steps=8 format=3 uid="uid://bwqs08tpntw4e"]
 
 [ext_resource type="Script" uid="uid://c1gdmtivw5d4e" path="res://win_screen.gd" id="1_26557"]
 [ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="1_wmwda"]
+[ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="2_fk1ql"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_l5t5q"]
 [ext_resource type="Texture2D" uid="uid://cl3xupd52psig" path="res://Assets/Buttonred.png" id="3_1txte"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="3_l5t5q"]
@@ -14,6 +15,7 @@ point_count = 23
 
 [node name="WinScreen" type="Node2D"]
 script = ExtResource("1_26557")
+tap = ExtResource("2_fk1ql")
 
 [node name="CbsrHr-export-export" type="Sprite2D" parent="."]
 position = Vector2(225, 127)
@@ -49,6 +51,7 @@ text = "[center]You're free!
 Thanks for playing!"
 
 [node name="TextureButton2" type="TextureButton" parent="Control"]
+layout_mode = 0
 offset_left = 168.0
 offset_top = 209.0
 offset_right = 291.0
@@ -127,14 +130,14 @@ speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy9" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(74.9985, -198.069)
+position = Vector2(74.9984, -198.069)
 progress = 79.8732
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy10" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-76.046, -194.917)
+position = Vector2(-76.0483, -194.916)
 progress = 1071.63
 rotates = false
 speed = 70.0
@@ -148,28 +151,28 @@ speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy12" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-176.347, -77.9844)
+position = Vector2(-176.347, -77.9842)
 progress = 913.263
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy13" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-181.31, -41.245)
+position = Vector2(-181.31, -41.2446)
 progress = 875.392
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy14" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-166.917, 32.9658)
+position = Vector2(-166.917, 32.9656)
 progress = 799.077
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy15" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-151.361, 59.1668)
+position = Vector2(-151.361, 59.1669)
 progress = 768.665
 rotates = false
 speed = 70.0
@@ -183,21 +186,21 @@ speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy17" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-71.6306, 133.45)
+position = Vector2(-71.6311, 133.45)
 progress = 657.348
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy18" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-31.1127, 146.404)
+position = Vector2(-31.1125, 146.404)
 progress = 614.886
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy19" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(10.1874, 145.753)
+position = Vector2(10.1871, 145.753)
 progress = 572.999
 rotates = false
 speed = 70.0
@@ -218,35 +221,35 @@ speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy22" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(144.444, 79.4998)
+position = Vector2(144.444, 79.4996)
 progress = 414.629
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy23" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(181.234, 10.9144)
+position = Vector2(181.234, 10.9142)
 progress = 336.592
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy24" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(185.219, -27.1492)
+position = Vector2(185.219, -27.1489)
 progress = 297.574
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy25" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(184.105, -64.4808)
+position = Vector2(184.105, -64.4804)
 progress = 260.277
 rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy26" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(171.53, -103.63)
+position = Vector2(171.53, -103.629)
 progress = 218.963
 rotates = false
 speed = 70.0
