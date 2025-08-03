@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cm7inkkwnnx1d"]
+[gd_scene load_steps=33 format=3 uid="uid://cm7inkkwnnx1d"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_dtc0q"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_h5kbc"]
@@ -24,6 +24,11 @@
 [ext_resource type="Texture2D" uid="uid://6cnwlscyqt87" path="res://Assets/Sushi/Temaki-export.png" id="19_k2j6n"]
 [ext_resource type="Texture2D" uid="uid://c0mikpaggfbic" path="res://Assets/Sushi/Narezushi-export.png" id="20_wevap"]
 [ext_resource type="Texture2D" uid="uid://ywu3qrfppne" path="res://Assets/Sushi/Inari-export.png" id="21_vbgv8"]
+[ext_resource type="Texture2D" uid="uid://b6vj1xm4t6o6l" path="res://Assets/edamame.png" id="25_vbgv8"]
+[ext_resource type="Texture2D" uid="uid://bg5h0rdcp2v3a" path="res://Assets/Gyoza.png" id="26_101tf"]
+[ext_resource type="Texture2D" uid="uid://cfnorlgpvq6ix" path="res://Assets/miso soup character.png" id="27_g0gd3"]
+[ext_resource type="Texture2D" uid="uid://dn6he7pm7w5n2" path="res://Assets/steamed egg character.png" id="28_w0t7g"]
+[ext_resource type="Texture2D" uid="uid://cvppvpu1lot0c" path="res://Assets/Yakitori.png" id="29_b04me"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -180,56 +185,104 @@ polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114,
 [node name="Timer" type="Timer" parent="."]
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="."]
-position = Vector2(284, -133)
+position = Vector2(284, -131)
 texture = ExtResource("13_xbsrs")
 
 [node name="IkaSushiCharacter-export" type="Sprite2D" parent="."]
-position = Vector2(315, -93)
+position = Vector2(315, -91)
 texture = ExtResource("14_bl6bu")
 
 [node name="CaliforninaSushiRollCharacter-export" type="Sprite2D" parent="."]
-position = Vector2(260, -100)
+position = Vector2(260, -98)
 texture = ExtResource("15_4yl5u")
 
 [node name="BeefNigiri-export2" type="Sprite2D" parent="."]
-position = Vector2(291, 48)
+position = Vector2(291, 50)
 texture = ExtResource("13_xbsrs")
 
 [node name="CaliforninaSushiRollCharacter-export2" type="Sprite2D" parent="."]
-position = Vector2(284, 111)
+position = Vector2(284, 113)
 texture = ExtResource("15_4yl5u")
 
 [node name="SalmonRoeGunkan-export" type="Sprite2D" parent="."]
-position = Vector2(261, 95)
+position = Vector2(261, 97)
 texture = ExtResource("16_k6rpr")
 
 [node name="Shrimp-export" type="Sprite2D" parent="."]
-position = Vector2(297, 79)
+position = Vector2(297, 81)
 texture = ExtResource("17_1drip")
 
 [node name="Tamago-export" type="Sprite2D" parent="."]
-position = Vector2(-231, 76)
+position = Vector2(-231, 78)
 texture = ExtResource("18_gc6ml")
 
 [node name="Temaki-export" type="Sprite2D" parent="."]
-position = Vector2(-266, 96)
+position = Vector2(-266, 98)
 texture = ExtResource("19_k2j6n")
 
 [node name="Temaki-export2" type="Sprite2D" parent="."]
-position = Vector2(-264, 60)
+position = Vector2(-264, 62)
 texture = ExtResource("19_k2j6n")
 
 [node name="Narezushi-export" type="Sprite2D" parent="."]
-position = Vector2(-237, -97)
+position = Vector2(-230, -78)
 texture = ExtResource("20_wevap")
 
 [node name="Inari-export" type="Sprite2D" parent="."]
-position = Vector2(-283, -116)
+position = Vector2(-283, -114)
 texture = ExtResource("21_vbgv8")
 
 [node name="SalmonRoeGunkan-export2" type="Sprite2D" parent="."]
-position = Vector2(-240, -138)
+position = Vector2(-240, -136)
 texture = ExtResource("16_k6rpr")
+
+[node name="Edamame" type="Sprite2D" parent="."]
+position = Vector2(-272, -94)
+texture = ExtResource("25_vbgv8")
+
+[node name="Edamame2" type="Sprite2D" parent="."]
+position = Vector2(-231, 102)
+texture = ExtResource("25_vbgv8")
+
+[node name="Edamame3" type="Sprite2D" parent="."]
+position = Vector2(256, 66)
+texture = ExtResource("25_vbgv8")
+
+[node name="Edamame4" type="Sprite2D" parent="."]
+position = Vector2(294, -108)
+texture = ExtResource("25_vbgv8")
+
+[node name="Edamame5" type="Sprite2D" parent="."]
+position = Vector2(319, 103)
+texture = ExtResource("25_vbgv8")
+
+[node name="Gyoza" type="Sprite2D" parent="."]
+position = Vector2(321, -131)
+texture = ExtResource("26_101tf")
+
+[node name="Gyoza2" type="Sprite2D" parent="."]
+position = Vector2(-233, 50)
+texture = ExtResource("26_101tf")
+
+[node name="MisoSoupCharacter" type="Sprite2D" parent="."]
+position = Vector2(284, -75)
+texture = ExtResource("27_g0gd3")
+
+[node name="SteamedEggCharacter" type="Sprite2D" parent="."]
+position = Vector2(335, 64)
+texture = ExtResource("28_w0t7g")
+
+[node name="Yakitori" type="Sprite2D" parent="."]
+position = Vector2(-266, 126)
+texture = ExtResource("29_b04me")
+
+[node name="Yakitori2" type="Sprite2D" parent="."]
+position = Vector2(-206, -119)
+texture = ExtResource("29_b04me")
+
+[node name="Gyoza3" type="Sprite2D" parent="."]
+position = Vector2(-238, -98)
+texture = ExtResource("26_101tf")
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://cfsue25yh01um"]
+[gd_scene load_steps=29 format=3 uid="uid://cfsue25yh01um"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_1jw1y"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_r83nu"]
@@ -15,6 +15,16 @@
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="10_srwms"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="11_h82u3"]
 [ext_resource type="Texture2D" uid="uid://bxgpvjvpy26f5" path="res://Assets/Backgrounds/Sushiboat-export.png" id="13_wdwgs"]
+[ext_resource type="Texture2D" uid="uid://c7m0vis7fwvl8" path="res://Assets/Props/Plate_green_48.png" id="16_2lvx1"]
+[ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="17_bbe2b"]
+[ext_resource type="Texture2D" uid="uid://cbu5sw6u8tfa3" path="res://Assets/Sushi/californina sushi roll character-export.png" id="18_desko"]
+[ext_resource type="Texture2D" uid="uid://cy5l32qcb2h51" path="res://Assets/Sushi/ika sushi character-export.png" id="19_oi7c6"]
+[ext_resource type="Texture2D" uid="uid://dknkwmktn1peu" path="res://Assets/Sushi/Salmon roe gunkan-export.png" id="20_bdl7h"]
+[ext_resource type="Texture2D" uid="uid://cvppvpu1lot0c" path="res://Assets/Yakitori.png" id="21_ehqxm"]
+[ext_resource type="Texture2D" uid="uid://dn6he7pm7w5n2" path="res://Assets/steamed egg character.png" id="22_fty78"]
+[ext_resource type="Texture2D" uid="uid://bg5h0rdcp2v3a" path="res://Assets/Gyoza.png" id="23_poj3g"]
+[ext_resource type="Texture2D" uid="uid://b6vj1xm4t6o6l" path="res://Assets/edamame.png" id="24_l1mm0"]
+[ext_resource type="Texture2D" uid="uid://cfnorlgpvq6ix" path="res://Assets/miso soup character.png" id="25_klt2p"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -185,6 +195,234 @@ position = Vector2(-49, 43)
 polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114, 207, -12, 179, 59, 147, 99, 91, 137, 34, 153, -41, 149, -91, 131, -135, 98, -160, 70, -195, -4, -195, -81, -166, -159, -113, -210, -60, -241, -2, -251, -23, -304, -246, -173, -232, 110, -105, 203, 142, 209, 312, -114, 14, -294)
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="PlateGreen48" type="Sprite2D" parent="."]
+position = Vector2(-277, -5)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen48"]
+position = Vector2(1, 2)
+texture = ExtResource("17_bbe2b")
+
+[node name="PlateGreen49" type="Sprite2D" parent="."]
+position = Vector2(162, 134)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen49"]
+position = Vector2(1, 2)
+texture = ExtResource("17_bbe2b")
+
+[node name="PlateGreen50" type="Sprite2D" parent="."]
+position = Vector2(159, -124)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen50"]
+position = Vector2(1, 2)
+texture = ExtResource("18_desko")
+
+[node name="PlateGreen71" type="Sprite2D" parent="."]
+position = Vector2(-307, 120)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen71"]
+position = Vector2(1, 2)
+texture = ExtResource("18_desko")
+
+[node name="PlateGreen51" type="Sprite2D" parent="."]
+position = Vector2(-271, 56)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen51"]
+position = Vector2(1, 2)
+texture = ExtResource("19_oi7c6")
+
+[node name="PlateGreen52" type="Sprite2D" parent="."]
+position = Vector2(197, 25)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen52"]
+position = Vector2(1, 2)
+texture = ExtResource("19_oi7c6")
+
+[node name="PlateGreen53" type="Sprite2D" parent="."]
+position = Vector2(-240, -135)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen53"]
+position = Vector2(1, 2)
+texture = ExtResource("19_oi7c6")
+
+[node name="PlateGreen67" type="Sprite2D" parent="."]
+position = Vector2(-330, -42)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen67"]
+position = Vector2(1, 2)
+texture = ExtResource("19_oi7c6")
+
+[node name="PlateGreen54" type="Sprite2D" parent="."]
+position = Vector2(-241, 135)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen54"]
+position = Vector2(1, 2)
+texture = ExtResource("20_bdl7h")
+
+[node name="PlateGreen55" type="Sprite2D" parent="."]
+position = Vector2(188, -58)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen55"]
+position = Vector2(2, 7)
+texture = ExtResource("21_ehqxm")
+
+[node name="PlateGreen56" type="Sprite2D" parent="."]
+position = Vector2(-187, 181)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen56"]
+position = Vector2(1, 2)
+texture = ExtResource("20_bdl7h")
+
+[node name="PlateGreen58" type="Sprite2D" parent="."]
+position = Vector2(-198, -191)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen58"]
+position = Vector2(6, 1)
+texture = ExtResource("22_fty78")
+
+[node name="PlateGreen69" type="Sprite2D" parent="."]
+position = Vector2(-327, 29)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen69"]
+position = Vector2(1, 5)
+texture = ExtResource("23_poj3g")
+
+[node name="PlateGreen70" type="Sprite2D" parent="."]
+position = Vector2(182, -176)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen70"]
+position = Vector2(1, 5)
+texture = ExtResource("23_poj3g")
+
+[node name="PlateGreen59" type="Sprite2D" parent="."]
+position = Vector2(-274, -75)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen59"]
+position = Vector2(5, 8)
+texture = ExtResource("24_l1mm0")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen59"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_l1mm0")
+
+[node name="PlateGreen68" type="Sprite2D" parent="."]
+position = Vector2(-274, -75)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen68"]
+position = Vector2(5, 8)
+texture = ExtResource("24_l1mm0")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen68"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_l1mm0")
+
+[node name="PlateGreen60" type="Sprite2D" parent="."]
+position = Vector2(121, -179)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen60"]
+position = Vector2(5, 8)
+texture = ExtResource("24_l1mm0")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen60"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_l1mm0")
+
+[node name="PlateGreen66" type="Sprite2D" parent="."]
+position = Vector2(-306, -129)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen66"]
+position = Vector2(5, 8)
+texture = ExtResource("24_l1mm0")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen66"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_l1mm0")
+
+[node name="PlateGreen61" type="Sprite2D" parent="."]
+position = Vector2(186, 77)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen61"]
+position = Vector2(5, 8)
+texture = ExtResource("24_l1mm0")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen61"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_l1mm0")
+
+[node name="PlateGreen62" type="Sprite2D" parent="."]
+position = Vector2(114, 180)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen62"]
+position = Vector2(2, 0)
+texture = ExtResource("25_klt2p")
+
+[node name="PlateGreen73" type="Sprite2D" parent="."]
+position = Vector2(221, -112)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen73"]
+position = Vector2(2, 0)
+texture = ExtResource("25_klt2p")
+
+[node name="PlateGreen77" type="Sprite2D" parent="."]
+position = Vector2(223, 139)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen77"]
+position = Vector2(2, 0)
+texture = ExtResource("25_klt2p")
+
+[node name="PlateGreen74" type="Sprite2D" parent="."]
+position = Vector2(243, -25)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen74"]
+position = Vector2(5, 8)
+texture = ExtResource("24_l1mm0")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen74"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_l1mm0")
+
+[node name="PlateGreen75" type="Sprite2D" parent="."]
+position = Vector2(243, -25)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen75"]
+position = Vector2(5, 8)
+texture = ExtResource("24_l1mm0")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen75"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_l1mm0")
+
+[node name="PlateGreen76" type="Sprite2D" parent="."]
+position = Vector2(242, 70)
+texture = ExtResource("16_2lvx1")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen76"]
+position = Vector2(1, 5)
+texture = ExtResource("23_poj3g")
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

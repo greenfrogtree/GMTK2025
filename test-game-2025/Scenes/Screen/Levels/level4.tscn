@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dbab4ks6ftxox"]
+[gd_scene load_steps=33 format=3 uid="uid://dbab4ks6ftxox"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_vgbv7"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_2jhen"]
@@ -26,6 +26,9 @@
 [ext_resource type="Texture2D" uid="uid://ywu3qrfppne" path="res://Assets/Sushi/Inari-export.png" id="21_amtil"]
 [ext_resource type="Texture2D" uid="uid://b6vj1xm4t6o6l" path="res://Assets/edamame.png" id="25_yanjp"]
 [ext_resource type="Texture2D" uid="uid://bg5h0rdcp2v3a" path="res://Assets/Gyoza.png" id="26_q6dht"]
+[ext_resource type="Texture2D" uid="uid://cfnorlgpvq6ix" path="res://Assets/miso soup character.png" id="27_x0h38"]
+[ext_resource type="Texture2D" uid="uid://dn6he7pm7w5n2" path="res://Assets/steamed egg character.png" id="28_wjbch"]
+[ext_resource type="Texture2D" uid="uid://cvppvpu1lot0c" path="res://Assets/Yakitori.png" id="29_bkqjq"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -222,7 +225,7 @@ position = Vector2(-264, 62)
 texture = ExtResource("19_w7lbq")
 
 [node name="Narezushi-export" type="Sprite2D" parent="."]
-position = Vector2(-237, -95)
+position = Vector2(-230, -78)
 texture = ExtResource("20_qv1tj")
 
 [node name="Inari-export" type="Sprite2D" parent="."]
@@ -259,6 +262,26 @@ texture = ExtResource("26_q6dht")
 
 [node name="Gyoza2" type="Sprite2D" parent="."]
 position = Vector2(-233, 50)
+texture = ExtResource("26_q6dht")
+
+[node name="MisoSoupCharacter" type="Sprite2D" parent="."]
+position = Vector2(284, -75)
+texture = ExtResource("27_x0h38")
+
+[node name="SteamedEggCharacter" type="Sprite2D" parent="."]
+position = Vector2(335, 64)
+texture = ExtResource("28_wjbch")
+
+[node name="Yakitori" type="Sprite2D" parent="."]
+position = Vector2(-266, 126)
+texture = ExtResource("29_bkqjq")
+
+[node name="Yakitori2" type="Sprite2D" parent="."]
+position = Vector2(-206, -119)
+texture = ExtResource("29_bkqjq")
+
+[node name="Gyoza3" type="Sprite2D" parent="."]
+position = Vector2(-238, -98)
 texture = ExtResource("26_q6dht")
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
