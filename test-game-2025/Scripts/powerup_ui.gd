@@ -34,10 +34,7 @@ func _update_powerup_bar():
 
 func place_down_power(powerup : powerupres):
 	print("Clicked on powerup: ", powerup.powerup_name)
-	var hint = PowerupHint.new()
-	hint.icon = powerup.image
-	hint.text = powerup.hint
-	get_parent().add_child(hint)
+
 	var mouse_clicked = false
 	var click_position = Vector2.ZERO
 	#when the sidebar is clicked get the position to place down the power

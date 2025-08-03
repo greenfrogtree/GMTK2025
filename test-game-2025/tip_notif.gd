@@ -16,15 +16,17 @@ var icon:= preload("res://Assets/Props/Speed_boost.png"):
 			icon = new_icon
 
 func _ready() -> void:
-	global_position = Vector2(280, -200)
+	global_position = Vector2(180, -220)
 	if tween:
 		tween.kill()
 	tween = create_tween()
 	label.text = str(text)
 	sprite_2d.texture = icon
-	tween.tween_property(self, "global_position", Vector2(280, 40), 2.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	await get_tree().create_timer(2).timeout
-	tween.tween_property(self, "global_position", Vector2(280, -200), 1.5)
+	tween.tween_property(self, "global_position", Vector2(180, 20), 1.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(5.0).timeout
+	tween.kill()
+	tween = create_tween()
+	tween.tween_property(self, "global_position", Vector2(180, -220), 1.5)
 	await tween.finished
 	tween.kill()
 	queue_free()

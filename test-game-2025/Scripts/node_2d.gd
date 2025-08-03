@@ -62,7 +62,6 @@ func music_stop():
 
 
 func music_start():
-	SignalBus.powerup_pickup.emit()
 	if !music_on:
 		print("music started")
 		music_on = true
@@ -77,7 +76,6 @@ func music_start():
 				Global.round_powerups_active[powerup] -= 1
 		for powerup in powerups_to_remove:
 			Global.round_powerups_active.erase(powerup)
-		# The rest of your code to remove the node
 			var node_removed = Global.cur_level_reference.get_node(NodePath(powerup))
 			if node_removed:
 				Global.cur_level_reference.remove_child(node_removed)

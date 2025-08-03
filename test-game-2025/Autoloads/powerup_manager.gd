@@ -138,8 +138,8 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		var ultahint = newhint.instantiate()
 		ultahint.text = powerup.hint
 		ultahint.icon = powerup.image
-	#	Global.cur_level_reference.ui_layer.add_child(ultahint)
-		Global.cur_level_reference.ui_layer.call_deferred("add_child", ultahint)
+		Global.cur_level_reference.ui_layer.add_child(ultahint)
+		#Global.cur_level_reference.ui_layer.call_deferred("add_child", ultahint)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
 		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
