@@ -111,7 +111,10 @@ func create_pickup():
 	var random_angle = randf_range(0, 2 * PI)
 	pickup.position = Vector2(140 * cos(random_angle), 140 * sin(random_angle))
 	Global.round_powerups_active[pickup.name] = 2
-	pickups[pickup.name] = powerup
+	if pickups.has(pickup.name):
+		pickups[pickup.name + "2"] = powerup
+	else:
+		pickups[pickup.name] = powerup
 	pickup_collider_area.body_entered.connect(claim_powerup.bind(powerup))
 
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
