@@ -55,6 +55,7 @@ offset_left = 44.0
 offset_top = 11.0
 offset_right = 84.0
 offset_bottom = 51.0
+mouse_filter = 1
 theme_override_fonts/normal_font = ExtResource("6_sftv1")
 text = "Start"
 
@@ -64,10 +65,12 @@ texture_normal = ExtResource("6_rccih")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/TextureButton"]
 modulate = Color(0, 0, 0, 1)
+layout_mode = 0
 offset_left = 35.0
 offset_top = 11.0
 offset_right = 94.0
 offset_bottom = 51.0
+mouse_filter = 1
 theme_override_fonts/normal_font = ExtResource("6_sftv1")
 text = "Settings"
 
@@ -77,10 +80,12 @@ texture_normal = ExtResource("7_sftv1")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/TextureButton3"]
 modulate = Color(0, 0, 0, 1)
+layout_mode = 0
 offset_left = 48.0
 offset_top = 11.0
 offset_right = 88.0
 offset_bottom = 51.0
+mouse_filter = 1
 theme_override_fonts/normal_font = ExtResource("6_sftv1")
 text = "Quit"
 

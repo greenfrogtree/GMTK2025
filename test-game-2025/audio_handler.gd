@@ -2,7 +2,7 @@ extends Node
 
 var musicTween: Tween
 var music: AudioStreamPlayer2D
-
+var SFX: AudioStreamPlayer2D
 #region Special note to all my programmers on this team
 # HEY MOTHERFUCKERS! THE NEXT TIME YOU BITCHES TELL ME TO
 # MAKE IT BETTER, TELL ME *HOW* TO MAKE IT BETTER, YOU MOTHERFUCKERS ARE SO VAGUE
@@ -18,6 +18,7 @@ var music: AudioStreamPlayer2D
 #this is my GMTK vent
 # - JECHT 2025-08-02
 #endregion
+
 
 func _ready() -> void:
 	SignalBus.music_started.connect(resume_music)
@@ -56,10 +57,13 @@ func play_music():
 	print("Playing ", music.stream)
 	music.play()
 
-func play_sfx(stream: AudioStream, pitch: float = 0.0):
-	var SFX = AudioStreamPlayer2D.new()
+func play_sfx(stream: AudioStream, pitch: float = 1.0):
+	SFX = AudioStreamPlayer2D.new()
+	print("playing ",  stream)
+#	if !SFX.is_playing():
 	SFX.stream = stream
 	SFX.pitch_scale = pitch
+	add_child(SFX)
 	SFX.play()
 	await SFX.finished
 	SFX.queue_free()

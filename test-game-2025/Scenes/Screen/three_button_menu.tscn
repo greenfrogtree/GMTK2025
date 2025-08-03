@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://wuc1w8bv5g56"]
+[gd_scene load_steps=12 format=3 uid="uid://wuc1w8bv5g56"]
 
 [ext_resource type="Script" uid="uid://5yol1jc3b2l1" path="res://Scripts/three_button_menu.gd" id="1_8mtn4"]
 [ext_resource type="Texture2D" uid="uid://bckbvumg3rrsa" path="res://icon.svg" id="1_cxony"]
 [ext_resource type="Script" uid="uid://nrkvfqoujqjd" path="res://Scripts/powerup_button.gd" id="2_hcrnh"]
 [ext_resource type="Texture2D" uid="uid://dv42bw3ye7ah8" path="res://Assets/Card_red_text.png" id="2_xwl8j"]
+[ext_resource type="FontFile" uid="uid://cck1erqrymj7g" path="res://m5x7.ttf" id="5_onon7"]
 [ext_resource type="Texture2D" uid="uid://can0w1a6ei3ge" path="res://Assets/Card_blue_text.png" id="5_vtb32"]
 [ext_resource type="Texture2D" uid="uid://bcn1l3s3xgcml" path="res://Assets/Card_green_text.png" id="6_aabsf"]
 [ext_resource type="Texture2D" uid="uid://c0qiopw8pippn" path="res://Scenes/Screen/PowerUpGUI/Chooeanupgradething.png" id="7_fanof"]
@@ -98,7 +99,8 @@ offset_right = -2.792
 offset_bottom = -6.60001
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 7
+theme_override_fonts/normal_font = ExtResource("5_onon7")
+theme_override_font_sizes/normal_font_size = 10
 text = "Text TextText Text."
 horizontal_alignment = 1
 
@@ -115,7 +117,9 @@ offset_right = -15.792
 offset_bottom = -29.6
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 7
+theme_override_fonts/normal_font = ExtResource("5_onon7")
+theme_override_font_sizes/bold_italics_font_size = 11
+theme_override_font_sizes/normal_font_size = 10
 text = "Teriyaki Sauce"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -191,7 +195,8 @@ offset_right = -2.792
 offset_bottom = -6.60001
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 7
+theme_override_fonts/normal_font = ExtResource("5_onon7")
+theme_override_font_sizes/normal_font_size = 10
 text = "Chair sitting hitbox is wider."
 horizontal_alignment = 1
 
@@ -208,7 +213,8 @@ offset_right = -15.792
 offset_bottom = -29.6
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 7
+theme_override_fonts/normal_font = ExtResource("5_onon7")
+theme_override_font_sizes/normal_font_size = 10
 text = "Teriyaki Sauce"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -284,7 +290,8 @@ offset_right = -2.79272
 offset_bottom = -6.60001
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 7
+theme_override_fonts/normal_font = ExtResource("5_onon7")
+theme_override_font_sizes/normal_font_size = 10
 text = "Text TextText Text."
 horizontal_alignment = 1
 
@@ -301,7 +308,8 @@ offset_right = -15.792
 offset_bottom = -29.6
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/normal_font_size = 7
+theme_override_fonts/normal_font = ExtResource("5_onon7")
+theme_override_font_sizes/normal_font_size = 10
 text = "Teriyaki Sauce"
 horizontal_alignment = 1
 vertical_alignment = 1

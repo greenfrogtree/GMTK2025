@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bqkcpf0k5hsqa"]
+[gd_scene load_steps=17 format=3 uid="uid://bqkcpf0k5hsqa"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_8ded7"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Scenes/death_animation.tscn" id="2_aa5r7"]
@@ -13,10 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="10_n5707"]
 [ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="11_7h1xl"]
 [ext_resource type="AudioStream" uid="uid://ju3q0vffefba" path="res://AUD-20250801-WA0018.mp3" id="12_aa5r7"]
-[ext_resource type="Texture2D" uid="uid://c7m0vis7fwvl8" path="res://Assets/Props/Plate_green_48.png" id="14_tqf0l"]
-[ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="15_tdlrk"]
-[ext_resource type="Texture2D" uid="uid://cnqfuyaj8gykb" path="res://Assets/Props/sunflower oil power up.png" id="16_n5707"]
-[ext_resource type="Texture2D" uid="uid://bywjwcink144i" path="res://Assets/Props/teriyaki power up.png" id="17_7h1xl"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_34kux"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
@@ -130,22 +126,6 @@ polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114,
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("12_aa5r7")
-
-[node name="PlateGreen48" type="Sprite2D" parent="."]
-position = Vector2(-338, -20)
-texture = ExtResource("14_tqf0l")
-
-[node name="BeefNigiri-export" type="Sprite2D" parent="."]
-position = Vector2(-337, -20)
-texture = ExtResource("15_tdlrk")
-
-[node name="SunflowerOilPowerUp" type="Sprite2D" parent="."]
-position = Vector2(-334, 115)
-texture = ExtResource("16_n5707")
-
-[node name="TeriyakiPowerUp" type="Sprite2D" parent="."]
-position = Vector2(-320, 124)
-texture = ExtResource("17_7h1xl")
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

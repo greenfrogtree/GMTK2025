@@ -7,10 +7,13 @@ var start_position : Vector2
 var holding := false
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @export var textures: Array[Texture2D]
-
+@export var screams: Array[AudioStream]
 func _ready():
 	#await get_tree().create_timer(0.01).timeout 
+	
 	death_animation_1(target)
+	
+	
 ##enemy sticks to the Marker2D's position
 ##search's for the current target's position even if it's moving
 func _process(delta: float) -> void:
@@ -26,8 +29,8 @@ func _process(delta: float) -> void:
 				target.global_position = lerp(target.global_position,%Marker2D.global_position,delta*10)
 		
 			global_position = lerp(global_position, start_position, delta*2)
-			
 			await get_tree().create_timer(1).timeout
+			
 			if target: target.queue_free()
 			self.queue_free()
 	else:
@@ -59,6 +62,7 @@ func death_animation_1(target_anim : Node2D):
 	start_position = pathFollow.get_node("Marker2D").global_position
 	
 	global_position = start_position
+	AudioHandler.play_sfx(screams[0])
 
 ##flips the Sprite2D, but also the position of the marker that indicates where the enemy will be taken away
 func flip_hand(value : bool):
