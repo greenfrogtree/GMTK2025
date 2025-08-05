@@ -42,8 +42,6 @@ func _ready()->void:
 	SignalBus.all_chairs_taken.connect(am_i_going_to_die)
 	speed *= Global.passive_mults["player_speed"]
 
-	hit_box.shape.radius *= (Global.passive_mults["chair_sit_range"] - 1) / 5 + 1
-
 	stretch_and_squash()
 
 func _process(delta)-> void:
@@ -72,8 +70,10 @@ func _process(delta)-> void:
 			#flipping the picture depending on the direction
 			if input_dir.x > 0:
 				$Sprite2D.flip_h = true
+				hitbox.rotation_degrees = 51.5
 			elif input_dir.x < 0:
 				$Sprite2D.flip_h = false
+				hitbox.rotation_degrees = -51.5
 			#if the player stopped pressing a key, add friction to the velocity
 			if input_dir == Vector2.ZERO:
 				if velocity.length() > (friction * delta):
@@ -127,12 +127,6 @@ func _process(delta)-> void:
 				if powerup_ref and powerup_ref.uses_left > 0:
 					powerup_ref.uses_left -= 1
 					punch_queued = true
-					punchTween = create_tween()
-					moveTween = create_tween()
-					var last_saved_pos = self.position
-					moveTween.parallel().tween_property(self, "position.x", position.x + 600, 0.25)
-					punchTween.parallel().tween_property(hitbox, "disabled", false, 0.55)
-					moveTween.tween_property(self, "position", last_saved_pos, 0.25)
 					SignalBus.bar_powerup_added.emit()
 
 		State.SEATED:
@@ -190,7 +184,7 @@ func _on_hitbox_area_body_entered(body: Node2D) -> void:
 	if body.get_parent() is PathFollow2D and punch_queued:
 		AudioHandler.play_sfx(powerup_sound)
 		punch_queued = false
-		body.get_parent().enemy_knockback((body.global_position - global_position)* 30)
+		body.get_parent().enemy_knockback((body.global_position - global_position)* 20)
 
 func _on_hitbox_area_body_exited(body: Node2D) -> void:
 	_on_hitbox_area_body_entered(body)

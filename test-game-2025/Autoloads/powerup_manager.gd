@@ -37,6 +37,8 @@ func _on_player_won():
 	var chosen_powerups: Array = []
 	for i in range(3):
 		chosen_powerups.append(available_powerups.pop_front())
+	
+	pickups = {}
 
 	_display_powerup_menu(chosen_powerups)
 

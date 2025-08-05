@@ -130,8 +130,9 @@ func _handle_circling(delta: float):
 	is_targeting_chair = false
 	nearest_chair_target = null
 
-	progress += speed * delta
-	progress = fmod(progress, get_parent().curve.get_baked_length())
+	if not (moveTween and moveTween.is_running()):
+		progress += speed * delta
+		progress = fmod(progress, get_parent().curve.get_baked_length())
 
 	enemy_character_body.global_position = global_position
 	sprite.global_rotation = 0
@@ -213,8 +214,13 @@ func stretch_and_squash():
 func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
 #	if moveTween.is_running() and moveTween.is_valid(): moveTween.kill()
 	moveTween = create_tween()
-	knockback = knockback_strength
-	moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
+	if cur_state == State.CHAIR:
+		knockback = knockback_strength
+		moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
+	elif cur_state == State.CIRCLE:
+		moveTween.tween_property(self, "progress", progress - 200, duration)
+	await moveTween.finished
+	moveTween.kill()
 
 #region navagent things
 func _on_timer_timeout() -> void:

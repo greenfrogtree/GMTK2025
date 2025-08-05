@@ -14,8 +14,6 @@ var occupant_type
 var moveTween: Tween
 
 func _ready()->void:
-	sit_detector.get_child(0).shape.radius = 25.0 * Global.passive_mults["chair_sit_range"]
-	print(sit_detector.get_child(0).shape.radius, "wonaa")
 	SignalBus.music_stopped.connect(_on_music_stopped)
 	SignalBus.music_started.connect(_on_music_start)
 	SignalBus.chairs_swapped.connect(_on_chairs_swapped)

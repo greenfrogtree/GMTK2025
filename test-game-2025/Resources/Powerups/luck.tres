@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://cdwl83s81bxm0"]
+
+[ext_resource type="Texture2D" uid="uid://bn61xui2ps2n0" path="res://Assets/Props/Speed_boost.png" id="1_t4e1t"]
+[ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_ay3kt"]
+
+[resource]
+script = ExtResource("2_ay3kt")
+powerup_name = "Neko"
+powerup_type = 0
+description = "Pickup spawn probability is increased."
+card_preview = ExtResource("1_t4e1t")
+image = ExtResource("1_t4e1t")
+target = "luck"
+impact = 1.1
+uses = 0
+active_ability = ""
+duration = 0
+duration_type = null
+funny = ""
+hint = "Powerups are more likely to spawn!"

@@ -50,11 +50,11 @@ func _process(_delta: float) -> void:
 #region Music start and stop functions
 func music_stop():
 	if music_on:
+		inner_wall.get_child(0).disabled = true
+		inner_wall.visible = false
 		music_on = false
 		print("music stopped")
 		SignalBus.emit_signal("music_stopped")
-		inner_wall.get_child(0).disabled = true
-		inner_wall.visible = false
 		await SignalBus.all_chairs_taken
 		await get_tree().create_timer(2).timeout
 		chairs_swap()
@@ -83,7 +83,7 @@ func music_start():
 				Global.cur_level_reference.remove_child(node_removed)
 				node_removed.queue_free()
 	
-	if randf() < 0.5 and not is_tutorial:
+	if randf() < 0.6 * Global.passive_mults["luck"] and not is_tutorial:
 		SignalBus.powerup_pickup.emit()
 	timer.wait_time =randi_range(5,10)
 	timer.start()
