@@ -1,77 +1,352 @@
-[gd_scene load_steps=8 format=3 uid="uid://bwqs08tpntw4e"]
+[gd_scene load_steps=30 format=3 uid="uid://dkdk7trl1kski"]
 
-[ext_resource type="Script" uid="uid://c1gdmtivw5d4e" path="res://win_screen.gd" id="1_26557"]
-[ext_resource type="Texture2D" uid="uid://cq2kejfduwmig" path="res://Assets/Backgrounds/CBSR_HR-export-export.png" id="1_wmwda"]
-[ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="2_fk1ql"]
+[ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_refpj"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_l5t5q"]
+[ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_wfprk"]
 [ext_resource type="Texture2D" uid="uid://cl3xupd52psig" path="res://Assets/Buttonred.png" id="3_1txte"]
 [ext_resource type="PackedScene" uid="uid://bq65n2852vl0v" path="res://Scenes/Entity/enemy.tscn" id="3_l5t5q"]
+[ext_resource type="PackedScene" uid="uid://bo8i0et0jexpq" path="res://Scenes/Screen/fail_screen_overlay.tscn" id="3_wrsdo"]
+[ext_resource type="AudioStream" uid="uid://cblefh4w4uhyw" path="res://AUD-20250801-WA0020.mp3" id="4_c2w5n"]
+[ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="6_mcolq"]
+[ext_resource type="Script" uid="uid://cqlhhh828fsqa" path="res://Scenes/Screen/Levels/tool_tip.gd" id="8_irsyy"]
+[ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="9_h6vto"]
+[ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="10_gv04y"]
+[ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="11_2dawf"]
+[ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="12_hcgi4"]
+[ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="13_6o7wj"]
+[ext_resource type="Texture2D" uid="uid://bxgpvjvpy26f5" path="res://Assets/Backgrounds/Sushiboat-export.png" id="15_p4jej"]
+[ext_resource type="Texture2D" uid="uid://c7m0vis7fwvl8" path="res://Assets/Props/Plate_green_48.png" id="16_vnmn5"]
+[ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="17_b058q"]
+[ext_resource type="Texture2D" uid="uid://cbu5sw6u8tfa3" path="res://Assets/Sushi/californina sushi roll character-export.png" id="18_yhlxp"]
+[ext_resource type="Texture2D" uid="uid://cy5l32qcb2h51" path="res://Assets/Sushi/ika sushi character-export.png" id="19_hgfqo"]
+[ext_resource type="Texture2D" uid="uid://dknkwmktn1peu" path="res://Assets/Sushi/Salmon roe gunkan-export.png" id="20_fcagj"]
+[ext_resource type="Texture2D" uid="uid://cvppvpu1lot0c" path="res://Assets/Yakitori.png" id="21_scdnd"]
+[ext_resource type="Texture2D" uid="uid://dn6he7pm7w5n2" path="res://Assets/steamed egg character.png" id="22_46cla"]
+[ext_resource type="Texture2D" uid="uid://bg5h0rdcp2v3a" path="res://Assets/Gyoza.png" id="23_epxjh"]
+[ext_resource type="Texture2D" uid="uid://b6vj1xm4t6o6l" path="res://Assets/edamame.png" id="24_4e2ll"]
+[ext_resource type="Texture2D" uid="uid://cfnorlgpvq6ix" path="res://Assets/miso soup character.png" id="25_rmwqh"]
 
-[sub_resource type="Curve2D" id="Curve2D_1txte"]
+[sub_resource type="Curve2D" id="Curve2D_cdgim"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 20, 20, 0, 0, 0, 0, 460, 20, 0, 0, 0, 0, 460, 250, 0, 0, 0, 0, 20, 250, 0, 0, 0, 0, 20, 20)
+}
+point_count = 5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
+radius = 162.0
+
+[sub_resource type="Curve2D" id="Curve2D_o3dmx"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -73, 133, 0, 0, 0, 0, -104, 116, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
 }
 point_count = 23
 
-[node name="WinScreen" type="Node2D"]
-script = ExtResource("1_26557")
-tap = ExtResource("2_fk1ql")
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_refpj"]
+vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
+agent_radius = 5.0
 
-[node name="CbsrHr-export-export" type="Sprite2D" parent="."]
-position = Vector2(225, 127)
-texture = ExtResource("1_wmwda")
+[node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "inner_wall", "timer")]
+process_mode = 1
+y_sort_enabled = true
+script = ExtResource("1_refpj")
+death_animation_packed = ExtResource("2_wfprk")
+fail_screen_packed = ExtResource("3_wrsdo")
+chairs_radius = 50
+chairs_to_wall = 100
+chairs_center = Vector2(-49, -3)
+player = NodePath("CharacterBody2D3")
+inner_wall = NodePath("WallInner")
+timer = NodePath("Timer")
+music = ExtResource("4_c2w5n")
 
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 1.0
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("6_mcolq")]
+
+[node name="ToolTip" type="RichTextLabel" parent="UILayer"]
+offset_left = 10.0
 offset_top = 10.0
-offset_right = 481.0
-offset_bottom = 280.0
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
-clip_contents = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -158.0
-offset_top = -114.0
-offset_right = 142.0
-offset_bottom = 186.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = 188.0
+offset_bottom = 96.0
 theme_override_fonts/normal_font = ExtResource("2_l5t5q")
-theme_override_font_sizes/normal_font_size = 50
-bbcode_enabled = true
-text = "[center]You're free!
+script = ExtResource("8_irsyy")
 
-Thanks for playing!"
+[node name="EnemyArrowPath" type="Path2D" parent="UILayer"]
+curve = SubResource("Curve2D_cdgim")
 
-[node name="TextureButton2" type="TextureButton" parent="Control"]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 209.0
-offset_right = 291.0
-offset_bottom = 242.0
-texture_normal = ExtResource("3_1txte")
+[node name="CharacterBody2D3" parent="." instance=ExtResource("9_h6vto")]
+position = Vector2(130, -75)
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Control/TextureButton2"]
-modulate = Color(0, 0, 0, 1)
-layout_mode = 0
-offset_left = 32.0
-offset_top = 11.0
-offset_right = 99.0
-offset_bottom = 51.0
-mouse_filter = 1
-theme_override_fonts/normal_font = ExtResource("2_l5t5q")
-text = "Main Menu"
+[node name="ChairManager" type="Node" parent="."]
+script = ExtResource("10_gv04y")
+
+[node name="Camera2D" parent="." node_paths=PackedStringArray("bg", "player") instance=ExtResource("11_2dawf")]
+position_smoothing_enabled = true
+script = ExtResource("12_hcgi4")
+bg = NodePath("../CbsrHr")
+player = NodePath("../CharacterBody2D3")
+
+[node name="PathFollow2D" parent="Camera2D/Right" index="0"]
+position = Vector2(0, -150)
+
+[node name="Area2D" parent="." instance=ExtResource("13_6o7wj")]
+visible = false
+position = Vector2(1, 50)
+monitoring = false
+
+[node name="CbsrHr" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("15_p4jej")
+
+[node name="WallInner" type="StaticBody2D" parent="."]
+z_index = -1
+position = Vector2(-49, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallInner"]
+position = Vector2(6, 0)
+shape = SubResource("CircleShape2D_34kux")
+
+[node name="WallOuter" type="StaticBody2D" parent="."]
+position = Vector2(-49, 43)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WallOuter"]
+polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114, 207, -12, 179, 59, 147, 99, 91, 137, 34, 153, -41, 149, -91, 131, -135, 98, -160, 70, -195, -4, -195, -81, -166, -159, -113, -210, -60, -241, -2, -251, -23, -304, -246, -173, -232, 110, -105, 203, 142, 209, 312, -114, 14, -294)
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="PlateGreen48" type="Sprite2D" parent="."]
+position = Vector2(-277, -5)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen48"]
+position = Vector2(1, 2)
+texture = ExtResource("17_b058q")
+
+[node name="PlateGreen49" type="Sprite2D" parent="."]
+position = Vector2(162, 134)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen49"]
+position = Vector2(1, 2)
+texture = ExtResource("17_b058q")
+
+[node name="PlateGreen50" type="Sprite2D" parent="."]
+position = Vector2(159, -124)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen50"]
+position = Vector2(1, 2)
+texture = ExtResource("18_yhlxp")
+
+[node name="PlateGreen71" type="Sprite2D" parent="."]
+position = Vector2(-307, 120)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen71"]
+position = Vector2(1, 2)
+texture = ExtResource("18_yhlxp")
+
+[node name="PlateGreen51" type="Sprite2D" parent="."]
+position = Vector2(-271, 56)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen51"]
+position = Vector2(1, 2)
+texture = ExtResource("19_hgfqo")
+
+[node name="PlateGreen52" type="Sprite2D" parent="."]
+position = Vector2(197, 25)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen52"]
+position = Vector2(1, 2)
+texture = ExtResource("19_hgfqo")
+
+[node name="PlateGreen53" type="Sprite2D" parent="."]
+position = Vector2(-240, -135)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen53"]
+position = Vector2(1, 2)
+texture = ExtResource("19_hgfqo")
+
+[node name="PlateGreen67" type="Sprite2D" parent="."]
+position = Vector2(-330, -42)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen67"]
+position = Vector2(1, 2)
+texture = ExtResource("19_hgfqo")
+
+[node name="PlateGreen54" type="Sprite2D" parent="."]
+position = Vector2(-241, 135)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen54"]
+position = Vector2(1, 2)
+texture = ExtResource("20_fcagj")
+
+[node name="PlateGreen55" type="Sprite2D" parent="."]
+position = Vector2(188, -58)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen55"]
+position = Vector2(2, 7)
+texture = ExtResource("21_scdnd")
+
+[node name="PlateGreen56" type="Sprite2D" parent="."]
+position = Vector2(-187, 181)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen56"]
+position = Vector2(1, 2)
+texture = ExtResource("20_fcagj")
+
+[node name="PlateGreen58" type="Sprite2D" parent="."]
+position = Vector2(-198, -191)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen58"]
+position = Vector2(6, 1)
+texture = ExtResource("22_46cla")
+
+[node name="PlateGreen69" type="Sprite2D" parent="."]
+position = Vector2(-327, 29)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen69"]
+position = Vector2(1, 5)
+texture = ExtResource("23_epxjh")
+
+[node name="PlateGreen70" type="Sprite2D" parent="."]
+position = Vector2(182, -176)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen70"]
+position = Vector2(1, 5)
+texture = ExtResource("23_epxjh")
+
+[node name="PlateGreen59" type="Sprite2D" parent="."]
+position = Vector2(-274, -75)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen59"]
+position = Vector2(5, 8)
+texture = ExtResource("24_4e2ll")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen59"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_4e2ll")
+
+[node name="PlateGreen68" type="Sprite2D" parent="."]
+position = Vector2(-274, -75)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen68"]
+position = Vector2(5, 8)
+texture = ExtResource("24_4e2ll")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen68"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_4e2ll")
+
+[node name="PlateGreen60" type="Sprite2D" parent="."]
+position = Vector2(121, -179)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen60"]
+position = Vector2(5, 8)
+texture = ExtResource("24_4e2ll")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen60"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_4e2ll")
+
+[node name="PlateGreen66" type="Sprite2D" parent="."]
+position = Vector2(-306, -129)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen66"]
+position = Vector2(5, 8)
+texture = ExtResource("24_4e2ll")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen66"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_4e2ll")
+
+[node name="PlateGreen61" type="Sprite2D" parent="."]
+position = Vector2(186, 77)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen61"]
+position = Vector2(5, 8)
+texture = ExtResource("24_4e2ll")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen61"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_4e2ll")
+
+[node name="PlateGreen62" type="Sprite2D" parent="."]
+position = Vector2(114, 180)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen62"]
+position = Vector2(2, 0)
+texture = ExtResource("25_rmwqh")
+
+[node name="PlateGreen73" type="Sprite2D" parent="."]
+position = Vector2(221, -112)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen73"]
+position = Vector2(2, 0)
+texture = ExtResource("25_rmwqh")
+
+[node name="PlateGreen77" type="Sprite2D" parent="."]
+position = Vector2(223, 139)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen77"]
+position = Vector2(2, 0)
+texture = ExtResource("25_rmwqh")
+
+[node name="PlateGreen74" type="Sprite2D" parent="."]
+position = Vector2(243, -25)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen74"]
+position = Vector2(5, 8)
+texture = ExtResource("24_4e2ll")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen74"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_4e2ll")
+
+[node name="PlateGreen75" type="Sprite2D" parent="."]
+position = Vector2(243, -25)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen75"]
+position = Vector2(5, 8)
+texture = ExtResource("24_4e2ll")
+
+[node name="BeefNigiri-export2" type="Sprite2D" parent="PlateGreen75"]
+position = Vector2(-3, -5)
+texture = ExtResource("24_4e2ll")
+
+[node name="PlateGreen76" type="Sprite2D" parent="."]
+position = Vector2(242, 70)
+texture = ExtResource("16_vnmn5")
+
+[node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen76"]
+position = Vector2(1, 5)
+texture = ExtResource("23_epxjh")
 
 [node name="EnemyPath" type="Path2D" parent="."]
-position = Vector2(227, 170)
-curve = SubResource("Curve2D_1txte")
+position = Vector2(-43, 30)
+curve = SubResource("Curve2D_o3dmx")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
 position = Vector2(-26.9898, -209.917)
@@ -269,4 +544,60 @@ rotates = false
 speed = 70.0
 chair_rush_speed = 77.0
 
-[connection signal="button_down" from="Control/TextureButton2" to="." method="_on_texture_button_2_button_down"]
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -240.0
+offset_top = -135.0
+offset_right = -240.0
+offset_bottom = -135.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control"]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = 30.0
+offset_right = 350.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_l5t5q")
+theme_override_font_sizes/normal_font_size = 50
+bbcode_enabled = true
+text = "You're free!
+
+Thanks for playing!"
+horizontal_alignment = 1
+
+[node name="TextureButton2" type="TextureButton" parent="Control"]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 234.0
+offset_right = 260.0
+offset_bottom = 267.0
+texture_normal = ExtResource("3_1txte")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/TextureButton2"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 11.0
+offset_right = 99.0
+offset_bottom = 51.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("2_l5t5q")
+text = "Main Menu"
+
+[node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_refpj")
+navigation_layers = 3
+
+[connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="Camera2D"]

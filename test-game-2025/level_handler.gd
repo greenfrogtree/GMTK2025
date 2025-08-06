@@ -36,7 +36,9 @@ func switch_to_level(new_level) -> void:
 	var level = new_level.instantiate()
 	cur_level = level
 	cur_level_name = level_array.find_key(new_level)
+	print(get_child_count())
 	add_child(level)
+	print(get_child_count())
 	
 func dialogue(list: Array[String]):
 	print("list")
@@ -101,7 +103,8 @@ func sequence1():
 	dialogue(["Okay, buddy, here's the situation.", "One more game.", "Just one more.", "I promise this time."])
 	await SignalBus.powerup_selected
 	transition()
-	switch_to_level(level_array['win_screen'])
+	switch_to_level(level_array['win_screen_test'])
+	#switch_to_level(level_array['win_screen'])
 	dialogue(["Hey, I promised."])
 func restart_level():
 	transition_in()

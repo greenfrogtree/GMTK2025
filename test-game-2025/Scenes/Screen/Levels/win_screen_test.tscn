@@ -1,0 +1,36 @@
+[gd_scene load_steps=7 format=3 uid="uid://cvrfgm4j2b4rn"]
+
+[ext_resource type="Script" uid="uid://c1gdmtivw5d4e" path="res://win_screen.gd" id="1_173vt"]
+[ext_resource type="Texture2D" uid="uid://syy8jvdxcx3l" path="res://Assets/Characters/Chief.png" id="1_dljdi"]
+[ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="3_fdusp"]
+[ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="4_eg56g"]
+[ext_resource type="Script" uid="uid://cqlhhh828fsqa" path="res://Scenes/Screen/Levels/tool_tip.gd" id="5_g5f25"]
+
+[sub_resource type="Curve2D" id="Curve2D_de2e3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 20, 20, 0, 0, 0, 0, 460, 20, 0, 0, 0, 0, 460, 250, 0, 0, 0, 0, 20, 250, 0, 0, 0, 0, 20, 20)
+}
+point_count = 5
+
+[node name="WinScreenTest" type="Node2D"]
+script = ExtResource("1_173vt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(235, 118)
+scale = Vector2(3, 3)
+texture = ExtResource("1_dljdi")
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Powerup_UI2" parent="UILayer" instance=ExtResource("3_fdusp")]
+
+[node name="ToolTip" type="RichTextLabel" parent="UILayer"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 188.0
+offset_bottom = 96.0
+theme_override_fonts/normal_font = ExtResource("4_eg56g")
+script = ExtResource("5_g5f25")
+
+[node name="EnemyArrowPath" type="Path2D" parent="UILayer"]
+curve = SubResource("Curve2D_de2e3")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://13xwqhx7bfdi"]
+[gd_scene load_steps=26 format=3 uid="uid://13xwqhx7bfdi"]
 
 [ext_resource type="Script" uid="uid://c7d1a0fadbiuh" path="res://level_handler.gd" id="1_lqfj4"]
 [ext_resource type="PackedScene" uid="uid://b2cpdbdyhjtim" path="res://Scenes/Screen/Levels/level_test.tscn" id="2_qhvoi"]
@@ -13,7 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cfsue25yh01um" path="res://Scenes/Screen/Levels/level7.tscn" id="10_2krk2"]
 [ext_resource type="PackedScene" uid="uid://cdgqrkdnkk6wj" path="res://Scenes/Screen/Levels/level8.tscn" id="11_awq1m"]
 [ext_resource type="PackedScene" uid="uid://dqpwwljopyet4" path="res://Scenes/Screen/Levels/level9.tscn" id="12_w0lqu"]
-[ext_resource type="PackedScene" uid="uid://bwqs08tpntw4e" path="res://Scenes/Screen/Levels/win_screen.tscn" id="13_stdk5"]
+[ext_resource type="PackedScene" uid="uid://cvrfgm4j2b4rn" path="res://Scenes/Screen/Levels/win_screen_test.tscn" id="13_ieiuh"]
+[ext_resource type="PackedScene" uid="uid://dkdk7trl1kski" path="res://Scenes/Screen/Levels/win_screen.tscn" id="13_stdk5"]
 [ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="15_6sqxo"]
 [ext_resource type="Shader" uid="uid://cuur0whpmdctd" path="res://level_handler.gdshader" id="15_7f2ic"]
 [ext_resource type="AudioStream" uid="uid://dbus1cin1gi13" path="res://Assets/Power Up Sound (Click Sound- Choose).wav" id="16_f2jn7"]
@@ -109,7 +110,8 @@ level_array = Dictionary[String, PackedScene]({
 "level9": ExtResource("12_w0lqu"),
 "test_level": ExtResource("2_qhvoi"),
 "tutorial": ExtResource("3_lsvq1"),
-"win_scene": ExtResource("13_stdk5")
+"win_screen": ExtResource("13_stdk5"),
+"win_screen_test": ExtResource("13_ieiuh")
 })
 dialogue_base = ExtResource("4_7ajdv")
 pop = ExtResource("15_6sqxo")

@@ -1,5 +1,7 @@
 extends Node2D
 @export var tap: AudioStream
+@onready var ui_layer = $UILayer
+
 
 func _on_texture_button_2_button_down() -> void:
 	AudioHandler.play_sfx(tap)
