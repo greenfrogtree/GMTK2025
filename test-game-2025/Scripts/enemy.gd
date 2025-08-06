@@ -7,6 +7,7 @@ extends PathFollow2D # IMPORTANT: Change base class to PathFollow2D
 
 @onready var enemy_character_body: CharacterBody2D = $CharacterBody2D # Reference to the actual CharacterBody2D child
 @onready var hit_box: CollisionShape2D = $CharacterBody2D/CollisionShape2D # Reference to its collision shape
+@onready var arrow_scene = preload("res://Scenes/enemy_arrow.tscn")
 
 enum State {CIRCLE, CHAIR, SEATED} # Keep original states
 var cur_state: State = State.CIRCLE # Initial state
@@ -46,6 +47,8 @@ var nav_check:= 0.0
 @export var debug := false
 var direction_to_chair= Vector2(0,0)
 var even:= false
+var arrow = null
+
 func _ready() -> void:
 	
 	speed *= Global.passive_mults["enemy_speed"]
@@ -63,6 +66,7 @@ func _ready() -> void:
 func _process(_delta:float) -> void:
 	pass
 func _physics_process(delta: float) -> void:
+	handle_arrow()
 	match cur_state:
 		State.CIRCLE:
 			_handle_circling(delta)
@@ -116,6 +120,7 @@ func _physics_process(delta: float) -> void:
 			await get_tree().create_timer(squash_frequency/4).timeout
 			squash_tween.kill()
 			#endregion
+			
 	enemy_character_body.rotation = 0
 	sprite.global_rotation = 0
 		
@@ -230,3 +235,25 @@ func make_path_to_chair():
 	if nearest_chair_target:
 		navigation_agent_2d.target_position = nearest_chair_target.global_position
 #endregion
+
+func handle_arrow():
+	if not visible_by_player() and arrow:
+		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(240, 135))
+		arrow.get_node("Sprite2D").global_rotation = 0
+	elif not visible_by_player() and not arrow:
+		arrow = arrow_scene.instantiate()
+		arrow.get_node("Sprite2D").texture = sprite.texture
+		Global.cur_level_reference.get_node("UILayer/EnemyArrowPath").add_child(arrow)
+		print("enemy just not visible")
+	elif visible_by_player() and arrow:
+		print("enemy just visible")
+		arrow.queue_free()
+		arrow = null
+
+func visible_by_player():
+	var distance = distance_from_player()
+	if distance: return abs(distance.x) < 255 and abs(distance.y) < 150
+	
+func distance_from_player():
+	var player = Global.cur_level_reference.player
+	if sprite and player: return Vector2(sprite.global_position.x - player.position.x, sprite.global_position.y - clamp(player.position.y, -105, 105))

@@ -157,12 +157,6 @@ func am_i_going_to_die():
 		SignalBus.player_lost.emit()
 		print("fail emitted")
 		hit_box.disabled = false
-		for powerup in Global.player_powerups:
-			powerup.uses_left = powerup.uses_from_round
-		Global.round_powerups_active = {}
-		for chairs in Global.chairs:
-			chairs.queue_free()
-		Global.chairs=[]
 	#if the player is dying from going out of the Area,
 	#the animation and fail.emit() is done by the Area
 func stretch_and_squash():

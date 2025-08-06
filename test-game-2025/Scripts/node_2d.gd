@@ -120,6 +120,12 @@ func spawn_fail_screen():
 	print("fail screen spawned")
 	var fail_screen = fail_screen_packed.instantiate()
 	ui_layer.add_child(fail_screen)
+	for powerup in Global.player_powerups:
+		powerup.uses_left = powerup.uses_from_round
+	Global.round_powerups_active = {}
+	for chairs in Global.chairs:
+		chairs.queue_free()
+	Global.chairs=[]
 
 func player_won():
 	for chairs in Global.chairs:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://41m0tui8igmx"]
+[gd_scene load_steps=34 format=3 uid="uid://41m0tui8igmx"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_jttg1"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_8mcju"]
@@ -35,6 +35,12 @@ vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
 agent_radius = 20.0
+
+[sub_resource type="Curve2D" id="Curve2D_8nqck"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 20, 20, 0, 0, 0, 0, 460, 20, 0, 0, 0, 0, 460, 250, 0, 0, 0, 0, 20, 250, 0, 0, 0, 0, 20, 20)
+}
+point_count = 5
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -99,6 +105,9 @@ offset_right = 188.0
 offset_bottom = 96.0
 theme_override_fonts/normal_font = ExtResource("7_722kk")
 script = ExtResource("8_8j6js")
+
+[node name="EnemyArrowPath" type="Path2D" parent="UILayer"]
+curve = SubResource("Curve2D_8nqck")
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("6_dnkjw")]
 position = Vector2(160, -85)
