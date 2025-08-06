@@ -5,7 +5,7 @@ class_name PowerupHint extends Control
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 var tween: Tween
-var text := "hey itch io fix your damn website! - Jechtoff":
+var text := "OHHHH GIRLS JUST WANNA HAVE FU-UN":
 	set(new_text):
 		if new_text:
 			text = new_text

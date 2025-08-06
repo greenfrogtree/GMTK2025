@@ -26,5 +26,3 @@ signal powerup_pickup()
 signal player_dash #hard coding the corner box ToT
 
 signal instantiate_hint(powerup)
-
-signal remove_detector

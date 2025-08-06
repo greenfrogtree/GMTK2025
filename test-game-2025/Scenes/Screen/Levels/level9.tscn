@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://dqpwwljopyet4"]
+[gd_scene load_steps=29 format=3 uid="uid://dqpwwljopyet4"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_arpkh"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_162ew"]
@@ -31,12 +31,6 @@ vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
 agent_radius = 20.0
-
-[sub_resource type="Curve2D" id="Curve2D_cdgim"]
-_data = {
-"points": PackedVector2Array(0, 0, 0, 0, 38, -134, 0, 0, 0, 0, 63, -138, 0, 0, 0, 0, 120.576, -128.649, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 167, -74, 0, 0, 0, 0, 175, -21, 0, 0, 0, 0, 193, 30, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 76, 114, 0, 0, 0, 0, 15, 110, 0, 0, 0, 0, -31, 114, 0, 0, 0, 0, -76, 118, 0, 0, 0, 0, -146, 114, 0, 0, 0, 0, -220, 79, 0, 0, 0, 0, -231, 29, 0, 0, 0, 0, -235, 1, 0, 0, 0, 0, -235, -29, 0, 0, 0, 0, -234, -71, 0, 0, 0, 0, -227, -112, 0, 0, 0, 0, -137, -131, 0, 0, 0, 0, -81, -129, 0, 0, 0, 0, -26, -137, 0, 0, 0, 0, 38, -132)
-}
-point_count = 23
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
@@ -114,10 +108,6 @@ offset_right = 188.0
 offset_bottom = 96.0
 theme_override_fonts/normal_font = ExtResource("7_mdlui")
 script = ExtResource("8_6nsxx")
-
-[node name="EnemyPathCopy" type="Path2D" parent="UILayer"]
-position = Vector2(257, 154)
-curve = SubResource("Curve2D_cdgim")
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("6_1chjl")]
 position = Vector2(130, -75)

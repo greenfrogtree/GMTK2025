@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bqkcpf0k5hsqa"]
+[gd_scene load_steps=28 format=3 uid="uid://bqkcpf0k5hsqa"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_8ded7"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_aa5r7"]
@@ -7,7 +7,6 @@
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="4_o0iwp"]
 [ext_resource type="PackedScene" uid="uid://cw21uedrasx74" path="res://Scenes/Entity/player.tscn" id="5_37q4h"]
 [ext_resource type="Script" uid="uid://b25m5qqncu8kl" path="res://Scripts/chair_manager.gd" id="6_trjs0"]
-[ext_resource type="Curve2D" uid="uid://b23vvblu6jexg" path="res://Scenes/Screen/Levels/formatpath.tres" id="6_xpg34"]
 [ext_resource type="PackedScene" uid="uid://nbb4yvyg2afe" path="res://Scenes/Entity/camera.tscn" id="7_er6i3"]
 [ext_resource type="Script" uid="uid://cbsfffp53qrsa" path="res://Scenes/Entity/camera.gd" id="8_tqf0l"]
 [ext_resource type="PackedScene" uid="uid://djcjjjewavit" path="res://Scenes/area_2d.tscn" id="9_tdlrk"]
@@ -32,13 +31,11 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
 agent_radius = 5.0
 
-[sub_resource type="Curve2D" id="Curve2D_xpg34"]
+[sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 38, -134, 0, 0, 0, 0, 63, -138, 0, 0, 0, 0, 120.576, -128.649, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 167, -74, 0, 0, 0, 0, 175, -21, 0, 0, 0, 0, 193, 30, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 76, 114, 0, 0, 0, 0, 15, 110, 0, 0, 0, 0, -31, 114, 0, 0, 0, 0, -76, 118, 0, 0, 0, 0, -146, 114, 0, 0, 0, 0, -220, 79, 0, 0, 0, 0, -231, 29, 0, 0, 0, 0, -235, 1, 0, 0, 0, 0, -235, -29, 0, 0, 0, 0, -234, -71, 0, 0, 0, 0, -227, -112, 0, 0, 0, 0, -137, -131, 0, 0, 0, 0, -81, -129, 0, 0, 0, 0, -26, -137, 0, 0, 0, 0, 38, -132)
+"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -58, 139, 0, 0, 0, 0, -94, 119, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
 }
 point_count = 23
-
-[sub_resource type="Curve2D" id="Curve2D_pdv8s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
 radius = 165.0
@@ -67,13 +64,6 @@ navigation_layers = 3
 
 [node name="Powerup_UI2" parent="UILayer" instance=ExtResource("4_o0iwp")]
 
-[node name="EnemyPathCopy" type="Path2D" parent="UILayer"]
-position = Vector2(257, 154)
-curve = SubResource("Curve2D_xpg34")
-
-[node name="Path2D" type="Path2D" parent="UILayer"]
-curve = SubResource("Curve2D_pdv8s")
-
 [node name="CharacterBody2D3" parent="." instance=ExtResource("5_37q4h")]
 position = Vector2(160, -85)
 
@@ -96,11 +86,11 @@ monitoring = false
 
 [node name="EnemyPath" type="Path2D" parent="."]
 position = Vector2(1, 46)
-curve = ExtResource("6_xpg34")
+curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("10_n5707")]
-position = Vector2(116.992, 112.005)
-progress = 458.359
+position = Vector2(-128.162, 90.6706)
+progress = 728.27
 rotates = false
 speed = 60.0
 chair_rush_speed = 30.0

@@ -19,8 +19,6 @@ var chair = preload("res://Scenes/Chair.tscn")
 var theta = 0
 var chair_tween: Tween
 @onready var ui_layer= $UILayer
-@onready var enemy_path_copy: Path2D = $UILayer/EnemyPathCopy
-
 func _ready() -> void:
 	print("wonwww")
 	timer.one_shot = false

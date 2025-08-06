@@ -41,6 +41,7 @@ var squashing:= false
 @export var sprite: Sprite2D
 @export var squash_frequency: float
 @export var possible_sprites: Array[Texture2D]
+
 var nav_check:= 0.0
 @export var debug := false
 var direction_to_chair= Vector2(0,0)
@@ -229,25 +230,3 @@ func make_path_to_chair():
 	if nearest_chair_target:
 		navigation_agent_2d.target_position = nearest_chair_target.global_position
 #endregion
-
-
-func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
-	
-	SignalBus.remove_detector.emit()
-
-func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	show_enemy_detector()
-
-
-func show_enemy_detector():
-	var instantPoint = preload("res://enemy_pointer.tscn")
-	#if you changed file location, change the filepath or the game kills itself
-	var instancePoint = instantPoint.instantiate()
-	instancePoint.icon = self.sprite.texture
-	instancePoint.enemy = self
-	print("INSTANCE POINT")
-	Global.cur_level_reference.enemy_path_copy.add_child(instancePoint)
-
-func _on_detector_timer_timeout() -> void:
-	if !$CharacterBody2D/VisibleOnScreenNotifier2D.is_on_screen():
-		show_enemy_detector()
