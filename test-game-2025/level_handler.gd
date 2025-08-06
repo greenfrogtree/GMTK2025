@@ -66,27 +66,27 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level1'])
-	dialogue(["So… Do you know why you’re here?", "...", "You can’t remember?", "While, it’s a funny story, but I’ll tell you after you win this round."])
+	dialogue(["So… Do you know why you're here?", "...", "You can’t remember?", "While, it's a funny story, but I’ll tell you after you win this round."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level2'])
-	dialogue(["Yep, we’re back here again.", "Why?", "Well you see, this sushi bar was really down on their luck, business was slow.", "So, the owner decided to start this little side show, with sushi playing musical chairs.", "What does this have to do with you? Just one more round and I’ll tell you."])
+	dialogue(["Yep, we're back here again.", "Why?", "Well you see, this sushi bar was really down on their luck, business was slow.", "So, the owner decided to start this little side show, with sushi playing musical chairs.", "What does this have to do with you? Just one more round and I'll tell you."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level3'])
-	dialogue(["Wow, you’re good at this game.", "Anyways, we were talking about how you got here.", "Since this show at the sushi bar was such a hit, it took off. So sentient sushi is kind of in high demand right now.", "Imagine my surprise when I found you on my plate at this very sushi bar!"])
+	dialogue(["Wow, you're good at this game.", "Anyways, we were talking about how you got here.", "Since this show at the sushi bar was such a hit, it took off. So sentient sushi is kind of in high demand right now.", "Imagine my surprise when I found you on my plate at this very sushi bar!"])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level4'])
-	dialogue(["Hey look! You were so good at this game we got transferred to the regional championships!", "Can you believe it? There’s a regional competition for this freaking game.", "...", "No, I won’t let you go."])
+	dialogue(["Hey look! You were so good at this game we got transferred to the regional championships!", "Can you believe it? There's a regional competition for this freaking game.", "...", "No, I won't let you go."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level5'])
-	dialogue(["What’s in it for me?", "Well you see, the winner of these games gets quite a nice reward.", "...",  "No, you don’t get a cut"])
+	dialogue(["What's in it for me?", "Well you see, the winner of these games gets quite a nice reward.", "...",  "No, you don't get a cut."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level6'])
-	dialogue(["Why am I doing this?", "Oh, will it make you feel better if I seriously need the money?", "Nah, I’m just greedy"])
+	dialogue(["Why am I doing this?", "Oh, will it make you feel better if I seriously need the money?", "Nah, I'm just greedy"])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level7'])
@@ -94,11 +94,11 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level8'])
-	dialogue(["Alright, alright, I said you could have freedom…", "But I didn’t say WHEN you’d get it!", "...", "...", "You don’t seem to find this as funny as I thought you would."])
+	dialogue(["Alright, alright, I said you could have freedom…", "But I didn’t say WHEN you'd get it!", "...", "...", "You don't seem to find this as funny as I thought you would."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level9'])
-	dialogue(["Okay, buddy, here’s the situation.", "One more game.", "Just one more.", "I promise this time."])
+	dialogue(["Okay, buddy, here's the situation.", "One more game.", "Just one more.", "I promise this time."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['win_screen'])
