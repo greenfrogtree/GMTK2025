@@ -27,6 +27,9 @@ possible_sprites = Array[Texture2D]([ExtResource("2_083xf"), ExtResource("3_td8e
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." groups=["sitter"]]
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="CharacterBody2D"]
+rect = Rect2(-10, -10, 20, 15)
+
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="CharacterBody2D"]
 path_desired_distance = 4.0
 radius = 30.0
@@ -47,4 +50,10 @@ shape = SubResource("CircleShape2D_083xf")
 
 [node name="Timer" type="Timer" parent="CharacterBody2D"]
 
+[node name="detector timer" type="Timer" parent="CharacterBody2D"]
+wait_time = 0.1
+
+[connection signal="screen_entered" from="CharacterBody2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="CharacterBody2D/VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
 [connection signal="timeout" from="CharacterBody2D/Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="CharacterBody2D/detector timer" to="." method="_on_detector_timer_timeout"]
