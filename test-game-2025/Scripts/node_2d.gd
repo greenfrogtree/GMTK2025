@@ -27,7 +27,7 @@ func _ready() -> void:
 	AudioHandler.set_stream(music)
 	Global.cur_level_reference= self
 	SignalBus.get_eaten.connect(spawn_animation)
-	SignalBus.fail.connect(spawn_fail_screen)
+	SignalBus.player_lost.connect(reset_field)
 	SignalBus.player_won.connect(player_won)
 	music_start()
 	AudioHandler.play_music()
@@ -116,10 +116,7 @@ func spawn_animation(target):
 
 
 ##Makes the game over screen appear
-func spawn_fail_screen():
-	print("fail screen spawned")
-	var fail_screen = fail_screen_packed.instantiate()
-	ui_layer.add_child(fail_screen)
+func reset_field():
 	for powerup in Global.player_powerups:
 		powerup.uses_left = powerup.uses_from_round
 	Global.round_powerups_active = {}

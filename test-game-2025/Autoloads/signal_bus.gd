@@ -13,7 +13,6 @@ signal next_level
 signal player_lost
 signal chair_destroyed(chair)
 
-signal fail
 signal start
 
 signal pop_sound
