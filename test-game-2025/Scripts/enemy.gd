@@ -3,6 +3,7 @@ extends PathFollow2D # IMPORTANT: Change base class to PathFollow2D
 
 @export var speed: float = 100.0 # Speed when following the path
 @export var chair_rush_speed: float = 150.0 # Speed when rushing for a chair
+@export var max_reaction_speed: float = 0.1
 @export var chair_arrival_threshold: float = 5.0 # How close to chair to be considered "arrived"
 
 @onready var enemy_character_body: CharacterBody2D = $CharacterBody2D # Reference to the actual CharacterBody2D child
@@ -183,6 +184,7 @@ func get_nearest_chair_target() -> Chair:
 
 # --- Music functions ---
 func music_stopped():
+	await get_tree().create_timer(randf_range(max_reaction_speed / 3.0, max_reaction_speed)).timeout
 	cur_state = State.CHAIR
 	is_targeting_chair = false
 	nearest_chair_target = null
