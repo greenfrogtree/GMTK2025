@@ -22,6 +22,7 @@ func _process(delta: float) -> void:
 	if holding:
 		if target:
 			if "enemy_character_body" in target: #if character is an enemy
+				if target.arrow: target.arrow.queue_free()
 				sprite_2d.set_texture(textures[1])
 				target.enemy_character_body.global_position = %Marker2D.global_position
 				target.enemy_character_body.set_collision_layer_value(1, false)

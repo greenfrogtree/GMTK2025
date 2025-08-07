@@ -20,6 +20,7 @@ var _current_menu_instance: Control = null
 
 var pickups = {}
 var newhint
+var ultahint
 func _ready():
 	SignalBus.player_won.connect(_on_player_won)
 	SignalBus.powerup_pickup.connect(create_pickup)
@@ -123,7 +124,7 @@ func create_pickup():
 	pickup_collider_area.body_entered.connect(claim_powerup.bind(powerup))
 
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
-	print("claimed")
+	print("claimed", powerup.powerup_name)
 	var pickup_remove
 	if pickups.find_key(powerup):
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
@@ -136,7 +137,8 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		#particles.finished.connect(func star_particles(): particles.queue_free())
 		
 		#some of it crashes check for optimization
-		var ultahint = newhint.instantiate()
+		if is_instance_valid(ultahint): Global.cur_level_reference.ui_layer.remove_child(ultahint)
+		ultahint = newhint.instantiate()
 		ultahint.text = powerup.hint
 		ultahint.icon = powerup.card_preview
 

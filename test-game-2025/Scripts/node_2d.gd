@@ -43,7 +43,6 @@ func _ready() -> void:
 		await get_tree().create_timer(0.01).timeout
 		
 func _process(_delta: float) -> void:
-	#pass # Keep this pass if no other _process logic is needed
 	if Input.is_action_just_pressed("debug1"):
 		SignalBus.player_lost.emit()
 

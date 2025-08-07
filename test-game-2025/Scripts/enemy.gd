@@ -223,7 +223,7 @@ func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
 		knockback = knockback_strength
 		moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
 	elif cur_state == State.CIRCLE:
-		moveTween.tween_property(self, "progress", progress - 200, duration)
+		moveTween.tween_property(self, "progress", progress - 150, duration)
 	await moveTween.finished
 	moveTween.kill()
 
@@ -237,6 +237,7 @@ func make_path_to_chair():
 #endregion
 
 func handle_arrow():
+	
 	if not visible_by_player() and arrow and distance_from_player():
 		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(230, 125))
 		arrow.get_node("Sprite2D").global_rotation = 0
