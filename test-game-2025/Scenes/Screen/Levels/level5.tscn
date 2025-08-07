@@ -135,43 +135,49 @@ curve = SubResource("Curve2D_u7krg")
 position = Vector2(-145.663, 68.1637)
 progress = 760.06
 rotates = false
-speed = 110.0
+speed = 90.0
 chair_rush_speed = 75.0
+max_reaction_speed = 0.7
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(-67.6252, 137.641)
 progress = 652.32
 rotates = false
-speed = 110.0
+speed = 90.0
 chair_rush_speed = 75.0
+max_reaction_speed = 0.7
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(124.294, 107.745)
 progress = 449.975
 rotates = false
-speed = 110.0
+speed = 90.0
 chair_rush_speed = 75.0
+max_reaction_speed = 0.7
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(185.39, -21.4351)
 progress = 303.287
 rotates = false
-speed = 110.0
+speed = 90.0
 chair_rush_speed = 75.0
+max_reaction_speed = 0.7
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(-181.439, -45.4924)
 progress = 881.743
 rotates = false
-speed = 110.0
+speed = 90.0
 chair_rush_speed = 75.0
+max_reaction_speed = 0.7
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("11_5y8ci")]
 position = Vector2(-100.89, -181.91)
 progress = 1045.26
 rotates = false
-speed = 110.0
+speed = 90.0
 chair_rush_speed = 75.0
+max_reaction_speed = 0.7
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
