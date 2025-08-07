@@ -115,7 +115,7 @@ func create_pickup():
 	pickup.z_index = 2
 	Global.cur_level_reference.add_child(pickup)
 	var random_angle = randf_range(0, 2 * PI)
-	pickup.position = Vector2(140 * cos(random_angle), 140 * sin(random_angle))
+	pickup.position = Vector2(130 * cos(random_angle), 130 * sin(random_angle))
 	Global.round_powerups_active[pickup.name] = 2
 	if pickups.has(pickup.name):
 		pickups[pickup.name + "2"] = powerup
