@@ -68,7 +68,7 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level1'])
-	dialogue(["So… Do you know why you're here?", "...", "You can’t remember?", "While, it's a funny story, but I’ll tell you after you win this round."])
+	dialogue(["So… Do you know why you're here?", "...", "You can't remember?", "While, it's a funny story, but I'll tell you after you win this round."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level2'])
@@ -92,11 +92,11 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level7'])
-	dialogue(["So uhhh, I know you’re mad at me, but we made it to the world championships.", "...", "This place is just ludicrous, you’ll literally be playing on a floating sushi boat.", "What more could you want?", "...", "Freedom?", "Fine."])
+	dialogue(["So uhhh, I know you're mad at me, but we made it to the world championships.", "...", "This place is just ludicrous, you'll literally be playing on a floating sushi boat.", "What more could you want?", "...", "Freedom?", "Fine."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level8'])
-	dialogue(["Alright, alright, I said you could have freedom…", "But I didn’t say WHEN you'd get it!", "...", "...", "You don't seem to find this as funny as I thought you would."])
+	dialogue(["Alright, alright, I said you could have freedom…", "But I didn't say WHEN you'd get it!", "...", "...", "You don't seem to find this as funny as I thought you would."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level9'])

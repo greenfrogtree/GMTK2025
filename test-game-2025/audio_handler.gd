@@ -5,6 +5,7 @@ var music: AudioStreamPlayer2D
 var SFX: AudioStreamPlayer2D
 var music_on = true
 var sfx_on = true
+var music_time
 #region Special note to all my programmers on this team
 # HEY MOTHERFUCKERS! THE NEXT TIME YOU BITCHES TELL ME TO
 # MAKE IT BETTER, TELL ME *HOW* TO MAKE IT BETTER, YOU MOTHERFUCKERS ARE SO VAGUE
@@ -25,6 +26,7 @@ var sfx_on = true
 func _ready() -> void:
 	SignalBus.music_started.connect(resume_music)
 	SignalBus.music_stopped.connect(pause_music)
+	SignalBus.powerup_selected.connect(reset_music)
 	instance_music()
 
 
@@ -42,8 +44,11 @@ func set_stream(audio: AudioStream):
 
 func resume_music():
 	music.stream_paused = false
+	if music_time != null:
+		music.play(music_time)
 	musicTween = create_tween()
 	musicTween.tween_property(music, "volume_db", 1.0, 1.0)
+
 
 
 func pause_music():
@@ -53,6 +58,7 @@ func pause_music():
 	print(music.volume_db, "volume")
 	await musicTween.finished
 	music.stream_paused = true
+	music_time = music.get_playback_position()
 
 
 func play_music():
@@ -74,3 +80,5 @@ func play_sfx(stream: AudioStream, pitch: float = 1.0, loudness_adjustment:float
 	SFX.play()
 	await SFX.finished
 	if SFX: SFX.queue_free()
+func reset_music():
+	music_time = null
