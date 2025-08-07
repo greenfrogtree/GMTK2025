@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("2_ay3kt")
-powerup_name = "Neko"
+powerup_name = "Maneki-Neko"
 powerup_type = 0
 description = "Pickup spawn probability is increased."
 card_preview = ExtResource("1_t4e1t")
