@@ -76,7 +76,7 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level3'])
-	dialogue(["Wow, you're good at this game.", "Anyways, we were talking about how you got here.", "Since this show at the sushi bar was such a hit, it took off. So sentient sushi is kind of in high demand right now.", "Imagine my surprise when I found you on my plate at this very sushi bar!"])
+	dialogue(["Wow, you're good at this gasme.", "Anyways, we were talking about how you got here.", "Since this show at the sushi bar was such a hit, it took off. So sentient sushi is kind of in high demand right now.", "Imagine my surprise when I found you on my plate at this very sushi bar!"])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level4'])
