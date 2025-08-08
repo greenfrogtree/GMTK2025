@@ -20,7 +20,6 @@ var theta = 0
 var chair_tween: Tween
 @onready var ui_layer= $UILayer
 func _ready() -> void:
-	print("wonwww")
 	timer.one_shot = false
 	chairs_to_wall = 130
 	AudioHandler.instance_music()
@@ -32,6 +31,8 @@ func _ready() -> void:
 	music_start()
 	AudioHandler.play_music()
 	$"Place your obstacles under here".bake_navigation_polygon(true)
+	for child in get_node("UILayer/EnemyArrowPath").get_children():
+		child.queue_free()
 
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()

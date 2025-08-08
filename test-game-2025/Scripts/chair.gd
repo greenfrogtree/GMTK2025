@@ -32,10 +32,8 @@ func eject()->void:
 		moveTween.kill()
 	occupant.hit_box.disabled = false
 	
-	moveTween = create_tween()
-	#moveTween.tween_property(body, "global_position", ejection_point.global_position,tween_duration)
-	#await get_tree().create_timer(tween_duration).timeout
-	occupant.cur_state = occupant.State.CIRCLE
+	if _body and _body != occupant: _body.global_position = ejection_point.global_position
+	if occupant: occupant.cur_state = occupant.State.CIRCLE
 	set_taken(false)
 	occupant = null
 	#hit_box.disabled = false
