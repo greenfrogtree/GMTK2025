@@ -22,6 +22,9 @@ func _ready() -> void:
 	SignalBus.powerup_selected.connect(reset_music)
 	instance_music()
 
+func _process(delta: float) -> void:
+	if music.get_playback_position() + 0.1 > music.stream.get_length():
+		music.play()
 
 func instance_music():
 	var children = get_children()
@@ -30,16 +33,18 @@ func instance_music():
 	music = AudioStreamPlayer2D.new()
 	music.bus = "Music"
 	add_child(music)
+	music
 
 
 func set_stream(audio: AudioStream):
 	music.stream = audio
 
 func resume_music():
-	music.stream_paused = false
+	#print(music.stream.get_length(), " gk " ,music_time, music.get_playback_position())
 	if music_time != null and !started:
 		music.play(music_time)
 		started =true
+	music.stream_paused = false
 	musicTween = create_tween()
 	musicTween.tween_property(music, "volume_db", 1.0, 1.0)
 

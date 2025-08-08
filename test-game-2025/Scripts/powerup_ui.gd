@@ -55,6 +55,7 @@ func place_down_power(powerup : powerupres):
 	Global.cur_level_reference.add_child(powerup_img)
 	powerup_img.global_position = click_position
 	SignalBus.powerup_sound.emit()
+	_update_powerup_bar()
 	if powerup.duration_type == 0: #if the duration type is in seconds
 		await get_tree().create_timer(powerup.duration).timeout
 		Global.cur_level_reference.remove_child(powerup_img)

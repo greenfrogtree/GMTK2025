@@ -1,6 +1,6 @@
 extends Node2D
 
-@export var slow_speed_mult: float = 0.3
+@export var slow_speed_mult: float = 0.4
 @export var texture : Texture2D
 @export var sound: AudioStream
 
