@@ -192,6 +192,9 @@ func music_stopped():
 	#print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
+	if arrow:
+		arrow.queue_free()
+		arrow = null
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
 	enemy_character_body.velocity = Vector2.ZERO
 	#cur_state = State.CIRCLE
@@ -225,7 +228,8 @@ func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
 		knockback = knockback_strength
 		moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
 	elif cur_state == State.CIRCLE:
-		moveTween.tween_property(self, "progress", progress - 150, duration)
+		var push = sign(get_parent().curve.get_closest_offset(Global.cur_level_reference.player.position) - progress) * 150
+		moveTween.tween_property(self, "progress", progress - push, duration)
 	await moveTween.finished
 	moveTween.kill()
 
@@ -241,13 +245,13 @@ func make_path_to_chair():
 func handle_arrow():
 	
 	if not visible_by_player() and arrow and distance_from_player():
-		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(230, 125))
-		arrow.get_node("Sprite2D").global_rotation = 0 
-		arrow.get_node("TextureRect").rotation = atan2(arrow.position.y - 125, arrow.position.x - 230) - arrow.rotation - PI / 2
+		update_arrow()
 	elif not visible_by_player() and not arrow:
 		arrow = arrow_scene.instantiate()
+		arrow.scale = Vector2(1.2, 1.2)
 		arrow.get_node("Sprite2D").texture = sprite.texture
 		Global.cur_level_reference.get_node("UILayer/EnemyArrowPath").add_child(arrow)
+		update_arrow()
 		print("enemy just not visible")
 	elif visible_by_player() and arrow:
 		print("enemy just visible")
@@ -261,3 +265,8 @@ func visible_by_player():
 func distance_from_player():
 	var player = Global.cur_level_reference.player
 	if sprite and player: return Vector2(sprite.global_position.x - player.position.x, sprite.global_position.y - clamp(player.position.y, -105, 105))
+	
+func update_arrow():
+	arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(240, 135))
+	arrow.get_node("Sprite2D").global_rotation = 0 
+	arrow.get_node("TextureRect").rotation = atan2(arrow.position.y - 105, arrow.position.x - 210) - arrow.rotation - PI / 2

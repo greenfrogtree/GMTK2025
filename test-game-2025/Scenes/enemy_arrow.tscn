@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cuet08sffht1k"]
 
 [ext_resource type="Texture2D" uid="uid://c0oarunn1t2iu" path="res://Assets/Pointer.png" id="1_gr482"]
-[ext_resource type="Texture2D" uid="uid://bcejw0amowblb" path="res://Assets/Sushi/Beef nigiri-export.png" id="2_gr482"]
+[ext_resource type="Texture2D" uid="uid://cpnfruwcptr65" path="res://Assets/Sushi/Shrimp-export.png" id="2_gr482"]
 
 [sub_resource type="Gradient" id="Gradient_gr482"]
 offsets = PackedFloat32Array(0, 0.00653595, 0.0522876)

@@ -77,9 +77,6 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	for powerup in Global.player_powerups:
 		powerup.uses_from_round = powerup.uses_left
 		
-	@warning_ignore("standalone_expression")
-	SignalBus.next_level.emit
-	
 	#var realHint = newhint.instantiate()
 	#realHint.text = chosen_powerup_dict.hint
 	#realHint.icon = chosen_powerup_dict.card_preview

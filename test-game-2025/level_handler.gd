@@ -51,6 +51,7 @@ func dialogue(list: Array[String]):
 	
 func dialogue_over():
 	get_tree().paused = false
+	SignalBus.bar_powerup_added.emit()
 
 func sequence1():
 	switch_to_level(level_array['tutorial'])
@@ -68,11 +69,11 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level1'])
-	dialogue(["So... Do you know why you're here?", "...", "You can't remember?", "While, it's a funny story, but I'll tell you after you win this round."])
+	dialogue(["So... Do you know why you're here?", "...", "You can't remember?", "Well, it's a funny story, but I'll tell you after you win this round."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level2'])
-	dialogue(["Yep, we're back here again.", "Why?", "Well you see, this sushi bar was really down on their luck, business was slow.", "So, the owner decided to start this little side show, with sushi playing musical chairs.", "What does this have to do with you? Just one more round and I'll tell you."])
+	dialogue(["Yep, we're back here again.", "Why?", "You see, this sushi bar was really down on their luck, business was slow.", "So, the owner decided to start this little side show, with sushi playing musical chairs.", "What does this have to do with you? Just one more round and I'll tell you."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level3'])
@@ -92,7 +93,7 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level7'])
-	dialogue(["So uhhh, I know you're mad at me, but we made it to the world championships.", "...", "This place is just ludicrous, you'll literally be playing on a floating sushi boat.", "What more could you want?", "...", "Freedom?", "Fine."])
+	dialogue(["So uhhh, I know you're mad at me, but we made it to the world championships.", "...", "This place is just ridiculous, you'll literally be playing on a floating sushi boat.", "What more could you want?", "...", "Freedom?", "Fine."])
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['level8'])

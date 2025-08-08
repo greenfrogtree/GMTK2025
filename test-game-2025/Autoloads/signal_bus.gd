@@ -9,7 +9,6 @@ signal chair_count_changed
 signal all_chairs_taken
 signal get_eaten(target)
 signal player_won
-signal next_level
 signal player_lost
 signal chair_destroyed(chair)
 
