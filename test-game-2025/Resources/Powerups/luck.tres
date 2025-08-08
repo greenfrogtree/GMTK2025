@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="powerupres" load_steps=3 format=3 uid="uid://cdwl83s81bxm0"]
 
-[ext_resource type="Texture2D" uid="uid://bn61xui2ps2n0" path="res://Assets/Props/Speed_boost.png" id="1_t4e1t"]
+[ext_resource type="Texture2D" uid="uid://dl6taki67ftd7" path="res://Assets/Manekineko.png" id="1_t4e1t"]
 [ext_resource type="Script" uid="uid://bfhlu3fib582e" path="res://Resources/Powerups/powerup_res.gd" id="2_ay3kt"]
 
 [resource]

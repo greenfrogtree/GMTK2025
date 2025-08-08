@@ -16,6 +16,7 @@ var SFXOn: bool = true
 
 func _ready():
 	music_switch.button_pressed = !AudioServer.is_bus_mute(0)
+	music_slider.value = AudioServer.get_bus_volume_db(0)
 
 func _process(delta: float) -> void:
 	AudioServer.set_bus_volume_db(0, music_slider.value)

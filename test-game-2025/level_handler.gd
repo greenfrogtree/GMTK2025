@@ -104,9 +104,11 @@ func sequence1():
 	dialogue(["Okay, buddy, here's the situation.", "One more game.", "Just one more.", "I promise this time."])
 	await SignalBus.powerup_selected
 	transition()
+	switch_to_level(level_array['win_screen'])
+	dialogue(["Welcome to the WORLD FINALS!!!", "We've worked so hard to get here, so enjoy yourself a little!", "...", "What do you mean I didn't work hard?", "...", "You still want to be free?", "Seriously? ", "Well, I don't CARE that I promised!", "There's nothing after this anyway, trust me.", "Let me get you some more powerups...", "Hey! Wait, where are you going?!!", "GET BACK HERE!!!!"])
+	await SignalBus.bar_powerup_added
+	transition()
 	switch_to_level(level_array['win_screen_test'])
-	#switch_to_level(level_array['win_screen'])
-	dialogue(["Hey, I promised."])
 func restart_level():
 	transition_in()
 	await get_tree().create_timer(0.75).timeout
