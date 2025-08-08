@@ -225,7 +225,9 @@ func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
 		knockback = knockback_strength
 		moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
 	elif cur_state == State.CIRCLE:
-		var push = sign(get_parent().curve.get_closest_offset(Global.cur_level_reference.player.position) - progress) * 150
+		var dist = get_parent().curve.get_closest_offset(Global.cur_level_reference.player.position) - progress
+		if abs(dist) > 300: dist = -dist
+		var push = sign(dist) * 150
 		moveTween.tween_property(self, "progress", progress - push, duration)
 	await moveTween.finished
 	moveTween.kill()
