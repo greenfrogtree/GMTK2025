@@ -242,7 +242,8 @@ func handle_arrow():
 	
 	if not visible_by_player() and arrow and distance_from_player():
 		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(230, 125))
-		arrow.get_node("Sprite2D").global_rotation = 0
+		arrow.get_node("Sprite2D").global_rotation = 0 
+		arrow.get_node("TextureRect").rotation = atan2(arrow.position.y - 125, arrow.position.x - 230) - arrow.rotation - PI / 2
 	elif not visible_by_player() and not arrow:
 		arrow = arrow_scene.instantiate()
 		arrow.get_node("Sprite2D").texture = sprite.texture
