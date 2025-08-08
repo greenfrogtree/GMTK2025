@@ -64,6 +64,8 @@ func music_stop():
 
 
 func music_start():
+	for child in get_node("UILayer/EnemyArrowPath").get_children():
+		child.queue_free()
 	if !music_on:
 		print("music started")
 		music_on = true

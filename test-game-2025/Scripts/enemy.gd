@@ -192,9 +192,6 @@ func music_stopped():
 	#print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
-	if arrow:
-		arrow.queue_free()
-		arrow = null
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
 	enemy_character_body.velocity = Vector2.ZERO
 	#cur_state = State.CIRCLE
@@ -244,7 +241,7 @@ func make_path_to_chair():
 
 func handle_arrow():
 	
-	if not visible_by_player() and arrow and distance_from_player():
+	if not visible_by_player() and arrow:
 		update_arrow()
 	elif not visible_by_player() and not arrow:
 		arrow = arrow_scene.instantiate()
@@ -267,6 +264,7 @@ func distance_from_player():
 	if sprite and player: return Vector2(sprite.global_position.x - player.position.x, sprite.global_position.y - clamp(player.position.y, -105, 105))
 	
 func update_arrow():
-	arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(240, 135))
-	arrow.get_node("Sprite2D").global_rotation = 0 
-	arrow.get_node("TextureRect").rotation = atan2(arrow.position.y - 105, arrow.position.x - 210) - arrow.rotation - PI / 2
+	if distance_from_player(): 
+		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(240, 135))
+		arrow.get_node("Sprite2D").global_rotation = 0 
+		arrow.get_node("TextureRect").rotation = atan2(arrow.position.y - 105, arrow.position.x - 210) - arrow.rotation - PI / 2

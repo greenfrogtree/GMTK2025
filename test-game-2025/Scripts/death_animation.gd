@@ -22,7 +22,6 @@ func _process(delta: float) -> void:
 	if holding:
 		if target:
 			if "enemy_character_body" in target: #if character is an enemy
-				if target.arrow: target.arrow.queue_free()
 				sprite_2d.set_texture(textures[1])
 				target.enemy_character_body.global_position = %Marker2D.global_position
 				target.enemy_character_body.set_collision_layer_value(1, false)
@@ -37,6 +36,7 @@ func _process(delta: float) -> void:
 			global_position = lerp(global_position, start_position, delta*2)
 			await get_tree().create_timer(1).timeout
 			
+			if target and target.arrow: target.arrow.queue_free()
 			if target: target.queue_free()
 			self.queue_free()
 	else:
