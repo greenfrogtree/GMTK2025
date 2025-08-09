@@ -33,7 +33,8 @@ func _ready() -> void:
 	$"Place your obstacles under here".bake_navigation_polygon(true)
 	for child in get_node("UILayer/EnemyArrowPath").get_children():
 		child.queue_free()
-
+	
+	theta = randf_range(-PI / chairs_num, PI / chairs_num)
 	for i in range(chairs_num):
 		var new_chair = chair.instantiate()
 		new_chair.global_position = chairs_center +Vector2(cos(theta)*chairs_radius, sin(theta)*chairs_radius)
@@ -64,8 +65,6 @@ func music_stop():
 
 
 func music_start():
-	for child in get_node("UILayer/EnemyArrowPath").get_children():
-		child.queue_free()
 	if !music_on:
 		print("music started")
 		music_on = true
@@ -90,6 +89,8 @@ func music_start():
 	timer.wait_time =randi_range(5,10)
 	timer.start()
 	SignalBus.emit_signal("music_started")
+	for child in get_node("UILayer/EnemyArrowPath").get_children():
+		child.queue_free()
 
 func chairs_swap():
 	print("chair kill" + str(chairs_num))
@@ -101,6 +102,7 @@ func chairs_swap():
 	print(Global.chairs.size())
 	if chair_tween and chair_tween.is_valid():
 		chair_tween.kill()
+	theta = randf_range(-PI / chairs_num, PI / chairs_num)
 	for chairs in Global.chairs:
 		if chairs != null:
 			chair_tween = create_tween()

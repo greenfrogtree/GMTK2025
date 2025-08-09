@@ -35,6 +35,7 @@ var punchTween: Tween
 var moveTween: Tween
 var punch_queued = false
 var walking = false
+var dead = false
 @onready var hitbox: CollisionShape2D = $hitbox_area/hitbox
 @onready var sprite:= $Sprite2D
 func _ready()->void:
@@ -151,6 +152,7 @@ func get_movement_input():
 func am_i_going_to_die():
 	print("ami I going to die")
 	if cur_state == State.CIRCLE:
+		dead = true
 		SignalBus.get_eaten.emit(self)
 		hit_box.disabled = true
 		await get_tree().create_timer(1.5).timeout

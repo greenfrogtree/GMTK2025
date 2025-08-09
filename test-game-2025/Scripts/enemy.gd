@@ -192,6 +192,8 @@ func music_stopped():
 	#print("Music stopped, Enemy %s switching to CHAIR state." % name)
 
 func music_started():
+	speed *= 1.04
+	chair_rush_speed *= 1.04
 	progress = get_parent().curve.get_closest_offset(get_parent().to_local(enemy_character_body.global_position))
 	enemy_character_body.velocity = Vector2.ZERO
 	#cur_state = State.CIRCLE

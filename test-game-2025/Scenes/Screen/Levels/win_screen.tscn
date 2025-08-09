@@ -406,7 +406,7 @@ speed = 70.0
 chair_rush_speed = 77.0
 
 [node name="Enemy9" parent="EnemyPath" instance=ExtResource("3_l5t5q")]
-position = Vector2(-47.0907, 141.291)
+position = Vector2(-47.0905, 141.291)
 progress = 631.641
 rotates = false
 speed = 70.0

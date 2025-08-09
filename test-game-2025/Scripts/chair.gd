@@ -80,9 +80,9 @@ func _on_sit_range_body_entered(body: Node2D) -> void:
 	sit_detector.get_child(0).disabled = true
 	if body.is_in_group("sitter"):
 		old_occupant = occupant
-		if body.get_parent() == get_parent():
+		if body.is_in_group("player"):
 			occupant = body
-			if Global.chairs.size()<=1:
+			if Global.chairs.size()<=1 and not body.dead:
 				print("Won won")
 				SignalBus.player_won.emit()
 			else:

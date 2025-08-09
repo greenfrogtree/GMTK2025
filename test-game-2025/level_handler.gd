@@ -52,61 +52,64 @@ func dialogue(list: Array[String]):
 func dialogue_over():
 	get_tree().paused = false
 	SignalBus.bar_powerup_added.emit()
+	for child in Global.cur_level_reference.get_node("UILayer/EnemyArrowPath").get_children():
+		child.queue_free()
 
 func sequence1():
-	switch_to_level(level_array['tutorial'])
-	transition_out()
-	dialogue(["Hey there, you've found yourself in a pretty ... unfortunate circumstance. You can get out of here, but you'll have to listen closely", 
-"You and all these other sushi are trapped in a twisted game of musical chairs, designed for the entertainment of this sushi bar",
-"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle, use WASD or arrow keys to move.",
-"If there are no chairs left and you're not in one, you're a goner"])
-	await SignalBus.player_won
-	dialogue(["Hey, you survived! Let me explain powerups briefly.",
-"PASSIVE powerups are simple stat boosts to help you. \n ACTION powerups give you an ability, like dash or punch. \n SPAWN powerups spawn different things onto the field.",
-"Use ACTION powerups by pressing their keyboard letter. To use SPAWN powerups, click on the item in the bar to select, then click again to place.",
-"Sometimes, you will find powerup pickups on the field. These give you additional powerup charges, but can be hard to get. Rush to get them before the other sushi do.",
-"Good luck! I believe in you."])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level1'])
-	dialogue(["So... Do you know why you're here?", "...", "You can't remember?", "Well, it's a funny story, but I'll tell you after you win this round."])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level2'])
-	dialogue(["Yep, we're back here again.", "Why?", "You see, this sushi bar was really down on their luck, business was slow.", "So, the owner decided to start this little side show, with sushi playing musical chairs.", "What does this have to do with you? Just one more round and I'll tell you."])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level3'])
-	dialogue(["Wow, you're good at this gasme.", "Anyways, we were talking about how you got here.", "Since this show at the sushi bar was such a hit, it took off. So sentient sushi is kind of in high demand right now.", "Imagine my surprise when I found you on my plate at this very sushi bar!"])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level4'])
-	dialogue(["Hey look! You were so good at this game we got transferred to the regional championships!", "Can you believe it? There's a regional competition for this freaking game.", "...", "No, I won't let you go."])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level5'])
-	dialogue(["What's in it for me?", "Well you see, the winner of these games gets quite a nice reward.", "...",  "No, you don't get a cut."])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level6'])
-	dialogue(["Why am I doing this?", "Oh, will it make you feel better if I seriously need the money?", "Nah, I'm just greedy"])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level7'])
-	dialogue(["So uhhh, I know you're mad at me, but we made it to the world championships.", "...", "This place is just ridiculous, you'll literally be playing on a floating sushi boat.", "What more could you want?", "...", "Freedom?", "Fine."])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level8'])
-	dialogue(["Alright, alright, I said you could have freedom...", "But I didn't say WHEN you'd get it!", "...", "...", "You don't seem to find this as funny as I thought you would."])
-	await SignalBus.powerup_selected
-	transition()
-	switch_to_level(level_array['level9'])
-	dialogue(["Okay, buddy, here's the situation.", "One more game.", "Just one more.", "I promise this time."])
-	await SignalBus.powerup_selected
+	#switch_to_level(level_array['tutorial'])
+	#transition_out()
+	#dialogue(["Hey there, you've found yourself in a pretty ... unfortunate circumstance. You can get out of here, but you'll have to listen closely", 
+#"You and all these other sushi are trapped in a twisted game of musical chairs, designed for the entertainment of this sushi bar",
+#"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle, use WASD or arrow keys to move.",
+#"If there are no chairs left and you're not in one, you're a goner"])
+	#await SignalBus.player_won
+	#dialogue(["Hey, you survived! Let me explain powerups briefly.",
+#"PASSIVE powerups are simple stat boosts to help you. \n ACTION powerups give you an ability, like dash or punch. \n SPAWN powerups spawn different things onto the field.",
+#"Use ACTION powerups by pressing their keyboard letter. To use SPAWN powerups, click on the item in the bar to select, then click again to place.",
+#"Sometimes, you will find powerup pickups on the field. These give you additional powerup charges, but can be hard to get. Rush to get them before the other sushi do.",
+#"Good luck! I believe in you."])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level1'])
+	#dialogue(["So... Do you know why you're here?", "...", "You can't remember?", "Well, it's a funny story, but I'll tell you after you win this round."])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level2'])
+	#dialogue(["Yep, we're back here again.", "Why?", "You see, this sushi bar was really down on their luck, business was slow.", "So, the owner decided to start this little side show, with sushi playing musical chairs.", "What does this have to do with you? Just one more round and I'll tell you."])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level3'])
+	#dialogue(["Wow, you're good at this game.", "Anyways, we were talking about how you got here.", "Since this show at the sushi bar was such a hit, it took off. So sentient sushi is kind of in high demand right now.", "Imagine my surprise when I found you on my plate at this very sushi bar!"])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level4'])
+	#dialogue(["Hey look! You were so good at this game we got transferred to the regional championships!", "Can you believe it? There's a regional competition for this freaking game.", "...", "No, I won't let you go."])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level5'])
+	#dialogue(["What's in it for me?", "Well you see, the winner of these games gets quite a nice reward.", "...",  "No, you don't get a cut."])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level6'])
+	#dialogue(["Why am I doing this?", "Oh, will it make you feel better if I seriously need the money?", "Nah, I'm just greedy"])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level7'])
+	#dialogue(["So uhhh, I know you're mad at me, but we made it to the world championships.", "...", "This place is just ridiculous, you'll literally be playing on a floating sushi boat.", "What more could you want?", "...", "Freedom?", "Fine."])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level8'])
+	#dialogue(["Alright, alright, I said you could have freedom...", "But I didn't say WHEN you'd get it!", "...", "...", "You don't seem to find this as funny as I thought you would."])
+	#await SignalBus.powerup_selected
+	#transition()
+	#switch_to_level(level_array['level9'])
+	#dialogue(["Okay, buddy, here's the situation.", "One more game.", "Just one more.", "I promise this time."])
+	#await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['win_screen'])
 	dialogue(["Welcome to the WORLD FINALS!!!", "We've worked so hard to get here, so enjoy yourself a little!", "...", "What do you mean I didn't work hard?", "...", "You still want to be free?", "Seriously? ", "Well, I don't CARE that I promised!", "There's nothing after this anyway, trust me.", "Let me get you some more powerups...", "Hey! Wait, where are you going?!!", "GET BACK HERE!!!!"])
 	await SignalBus.bar_powerup_added
+	Global.player_powerups = []
 	transition()
 	switch_to_level(level_array['win_screen_test'])
 func restart_level():

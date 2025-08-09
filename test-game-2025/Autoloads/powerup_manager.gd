@@ -115,17 +115,22 @@ func create_pickup():
 	pickup.position = Vector2(130 * cos(random_angle), 130 * sin(random_angle))
 	Global.round_powerups_active[pickup.name] = 2
 	if pickups.has(pickup.name):
-		pickups[pickup.name + "2"] = powerup
-	else:
-		pickups[pickup.name] = powerup
+		pickup.name = powerup.powerup_name + "f"
+	pickups[pickup.name] = powerup
 	pickup_collider_area.body_entered.connect(claim_powerup.bind(powerup))
 
 func claim_powerup(body:CharacterBody2D, powerup:Resource):
-	print("claimed", powerup.powerup_name)
+	print("claimed ", powerup.powerup_name)
 	var pickup_remove
 	if pickups.find_key(powerup):
+		print("blaimed ", powerup.powerup_name)
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
+		if not pickup_remove:
+			for child in Global.cur_level_reference.get_children():
+				if child is TextureRect and not pickup_remove:
+					if child.name in pickups: pickup_remove = child
 	if body.is_in_group("player") and pickup_remove:
+		print("alaimed ", powerup.powerup_name)
 		non_passive_add(powerup, 2)
 		#var particles = particles_pickup_packed.instantiate()
 		#await get_tree().create_timer(0.1).timeout
