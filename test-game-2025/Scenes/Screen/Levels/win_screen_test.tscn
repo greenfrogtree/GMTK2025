@@ -48,7 +48,7 @@ theme_override_fonts/normal_font = ExtResource("4_eg56g")
 text = "Return to Menu"
 
 [node name="Label" type="Label" parent="UILayer/Powerup_UI2"]
-modulate = Color(0.635294, 0.54902, 0.819608, 1)
+modulate = Color(0.968627, 0.486275, 0.447059, 1)
 layout_mode = 0
 offset_left = 59.0
 offset_top = 30.0
