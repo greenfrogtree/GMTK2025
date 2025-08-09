@@ -67,9 +67,6 @@ position = Vector2(-49, -3)
 navigation_polygon = SubResource("NavigationPolygon_34kux")
 navigation_layers = 3
 
-[node name="wall" parent="Place your obstacles under here" instance=ExtResource("4_cvjg3")]
-position = Vector2(87, -49)
-
 [node name="wall8" parent="Place your obstacles under here" instance=ExtResource("4_cvjg3")]
 position = Vector2(83, 114)
 

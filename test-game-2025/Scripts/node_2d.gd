@@ -125,7 +125,7 @@ func reset_field():
 		powerup.uses_left = powerup.uses_from_round
 	Global.round_powerups_active = {}
 	for chairs in Global.chairs:
-		chairs.queue_free()
+		if chairs: chairs.queue_free()
 	Global.chairs=[]
 
 func player_won():

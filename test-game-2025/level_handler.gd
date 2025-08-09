@@ -60,11 +60,11 @@ func sequence1():
 	transition_out()
 	dialogue(["Hey there, you've found yourself in a pretty ... unfortunate circumstance. You can get out of here, but you'll have to listen closely", 
 "You and all these other sushi are trapped in a twisted game of musical chairs, designed for the entertainment of this sushi bar",
-"You're stuck on this conveyor belt at the beginning, but when the music starts, you've got to make a mad dash for the chairs in the middle, use WASD or arrow keys to move.",
+"You're stuck on this conveyor belt at the beginning, but when the music stops, you've got to make a mad dash for the chairs in the middle. \nUse WASD or arrow keys to move.",
 "If there are no chairs left and you're not in one, you're a goner"])
 	await SignalBus.player_won
 	dialogue(["Hey, you survived! Let me explain powerups briefly.",
-"PASSIVE powerups are stat boosts to help you. \n ACTION powerups give you an ability, like dash or punch. \n SPAWN powerups spawn different things onto the field.",
+"PASSIVE powerups are stat boosts to help you. \nACTION powerups give you an ability, like dash or punch. \nSPAWN powerups spawn different things onto the field.",
 "Use ACTION powerups by pressing their keyboard letter. To use SPAWN powerups, click on the item in the bar to select, then click again to place.",
 "Sometimes, you will find powerup pickups on the field. These give you additional powerup charges, but can be hard to get. Rush to get them before the other sushi do.",
 "Good luck! I believe in you."])
