@@ -115,7 +115,7 @@ func create_pickup():
 	pickup.position = Vector2(130 * cos(random_angle), 130 * sin(random_angle))
 	Global.round_powerups_active[pickup.name] = 2
 	if pickups.has(pickup.name):
-		pickup.name = powerup.powerup_name + "f"
+		pickup.name = powerup.powerup_name + "7"
 	pickups[pickup.name] = powerup
 	pickup_collider_area.body_entered.connect(claim_powerup.bind(powerup))
 
@@ -127,8 +127,8 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		pickup_remove = Global.cur_level_reference.get_node(NodePath(pickups.find_key(powerup)))
 		if not pickup_remove:
 			for child in Global.cur_level_reference.get_children():
-				if child is TextureRect and not pickup_remove:
-					if child.name in pickups: pickup_remove = child
+				if child is TextureRect and not pickup_remove and pickups[child.name] == powerup:
+					pickup_remove = child
 	if body.is_in_group("player") and pickup_remove:
 		print("alaimed ", powerup.powerup_name)
 		non_passive_add(powerup, 2)
@@ -149,5 +149,4 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		Global.cur_level_reference.ui_layer.add_child(ultahint)
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
-		Global.cur_level_reference.remove_child.call_deferred(pickup_remove)
 		pickup_remove.queue_free()
