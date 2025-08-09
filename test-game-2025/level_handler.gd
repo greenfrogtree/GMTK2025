@@ -64,7 +64,7 @@ func sequence1():
 "If there are no chairs left and you're not in one, you're a goner"])
 	await SignalBus.player_won
 	dialogue(["Hey, you survived! Let me explain powerups briefly.",
-"PASSIVE powerups are simple stat boosts to help you. \n ACTION powerups give you an ability, like dash or punch. \n SPAWN powerups spawn different things onto the field.",
+"PASSIVE powerups are stat boosts to help you. \n ACTION powerups give you an ability, like dash or punch. \n SPAWN powerups spawn different things onto the field.",
 "Use ACTION powerups by pressing their keyboard letter. To use SPAWN powerups, click on the item in the bar to select, then click again to place.",
 "Sometimes, you will find powerup pickups on the field. These give you additional powerup charges, but can be hard to get. Rush to get them before the other sushi do.",
 "Good luck! I believe in you."])
@@ -107,7 +107,7 @@ func sequence1():
 	await SignalBus.powerup_selected
 	transition()
 	switch_to_level(level_array['win_screen'])
-	dialogue(["Welcome to the WORLD FINALS!!!", "We've worked so hard to get here, so enjoy yourself a little!", "...", "What do you mean I didn't work hard?", "...", "You still want to be free?", "Seriously? ", "Well, I don't CARE that I promised!", "There's nothing after this anyway, trust me.", "Let me get you some more powerups...", "Hey! Wait, where are you going?!!", "GET BACK HERE!!!!"])
+	dialogue(["Welcome to the WORLD FINALS!!! \nWe've worked so hard to get here, so enjoy yourself a little!", "...", "What do you mean I didn't work hard?", "...", "You still want to be free? \nSeriously? ", "Well, I don't CARE that I promised!", "There's nothing after this anyway, trust me. Now Let me get you some more powerups...", "Hey! Wait, where are you going?!! \nGET BACK HERE!!!!"])
 	await SignalBus.bar_powerup_added
 	Global.player_powerups = []
 	transition()

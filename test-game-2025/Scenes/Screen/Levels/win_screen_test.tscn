@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://cvrfgm4j2b4rn"]
+[gd_scene load_steps=10 format=3 uid="uid://cvrfgm4j2b4rn"]
 
 [ext_resource type="Script" uid="uid://c1gdmtivw5d4e" path="res://win_screen.gd" id="1_173vt"]
 [ext_resource type="Texture2D" uid="uid://enpr2vpyxkbl" path="res://Assets/Winscreen.png" id="2_173vt"]
 [ext_resource type="AudioStream" uid="uid://bnmwqq7isoqc4" path="res://Assets/Pop Sound (1).wav" id="2_eg56g"]
 [ext_resource type="PackedScene" uid="uid://p0kjy4hr5gd2" path="res://Scenes/Screen/PowerUpGUI/powerup_ui.tscn" id="3_fdusp"]
+[ext_resource type="AudioStream" uid="uid://o5nvludeintl" path="res://AUD-20250801-WA0017.mp3" id="3_g5f25"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="4_eg56g"]
 [ext_resource type="Script" uid="uid://cqlhhh828fsqa" path="res://Scenes/Screen/Levels/tool_tip.gd" id="5_g5f25"]
 [ext_resource type="Texture2D" uid="uid://cl3xupd52psig" path="res://Assets/Buttonred.png" id="6_fdusp"]
@@ -17,6 +18,7 @@ point_count = 5
 [node name="WinScreenTest" type="Node2D"]
 script = ExtResource("1_173vt")
 pop = ExtResource("2_eg56g")
+music = ExtResource("3_g5f25")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(238, 135)

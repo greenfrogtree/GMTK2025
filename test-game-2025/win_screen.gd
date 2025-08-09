@@ -2,6 +2,12 @@ extends Node2D
 @export var tap: AudioStream
 @onready var ui_layer = $UILayer
 @export var pop: AudioStream
+@export var music: AudioStream
+
+func _ready() -> void:
+	AudioHandler.instance_music()
+	AudioHandler.set_stream(music)
+	AudioHandler.play_music()
 
 func _on_goback_button_down() -> void:
 	print("okeijn")
