@@ -14,6 +14,7 @@ var occupant_type
 var moveTween: Tween
 
 func _ready()->void:
+	print("new chair")
 	SignalBus.music_stopped.connect(_on_music_stopped)
 	SignalBus.music_started.connect(_on_music_start)
 	SignalBus.chairs_swapped.connect(_on_chairs_swapped)

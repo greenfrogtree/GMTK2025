@@ -40,7 +40,7 @@ point_count = 5
 
 [sub_resource type="Curve2D" id="Curve2D_u7krg"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -2, -215, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 129, 105, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -67, 133, 0, 0, 0, 0, -103, 114, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -174, -1, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -136, -145, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -50, -206, 0, 0, 0, 0, -3, -214)
+"points": PackedVector2Array(0, 0, 0, 0, -5, -221, 0, 0, 0, 0, 62, -206, 0, 0, 0, 0, 121, -170, 0, 0, 0, 0, 163, -128, 0, 0, 0, 0, 184, -68, 0, 0, 0, 0, 186, -1, 0, 0, 0, 0, 172, 34, 0, 0, 0, 0, 127, 103, 0, 0, 0, 0, 69, 140, 0, 0, 0, 0, -23, 149, 0, 0, 0, 0, -67, 133, 0, 0, 0, 0, -103, 114, 0, 0, 0, 0, -135, 85, 0, 0, 0, 0, -154, 55, 0, 0, 0, 0, -171, 26, 0, 0, 0, 0, -179, -5, 0, 0, 0, 0, -181, -31, 0, 0, 0, 0, -182, -64, 0, 0, 0, 0, -163, -111, 0, 0, 0, 0, -142, -147, 0, 0, 0, 0, -97, -186, 0, 0, 0, 0, -57, -208, 0, 0, 0, 0, -5, -221)
 }
 point_count = 23
 
@@ -56,14 +56,12 @@ fail_screen_packed = ExtResource("3_u6nv0")
 chairs_radius = 50
 chairs_num = 8
 chairs_to_wall = 100
-chairs_center = Vector2(-49, -3)
 player = NodePath("CharacterBody2D3")
 inner_wall = NodePath("WallInner")
 timer = NodePath("Timer")
 music = ExtResource("4_h2o2g")
 
 [node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
-position = Vector2(-49, -3)
 navigation_polygon = SubResource("NavigationPolygon_34kux")
 navigation_layers = 3
 
@@ -80,13 +78,13 @@ position = Vector2(84, 105)
 position = Vector2(-78, 57)
 
 [node name="wall6" parent="Place your obstacles under here" instance=ExtResource("4_tydjw")]
-position = Vector2(8, 147)
+position = Vector2(8, 141)
 
 [node name="wall2" parent="Place your obstacles under here" instance=ExtResource("4_tydjw")]
 position = Vector2(76, 41)
 
 [node name="wall3" parent="Place your obstacles under here" instance=ExtResource("4_tydjw")]
-position = Vector2(-74, 123)
+position = Vector2(-69, 119)
 
 [node name="wall4" parent="Place your obstacles under here" instance=ExtResource("4_tydjw")]
 position = Vector2(-75, -80)
@@ -113,7 +111,7 @@ script = ExtResource("8_2f537")
 curve = SubResource("Curve2D_e8a2x")
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("6_7167a")]
-position = Vector2(115, -89)
+position = Vector2(133, -133)
 
 [node name="ChairManager" type="Node" parent="."]
 script = ExtResource("7_tqg55")
@@ -133,11 +131,11 @@ position = Vector2(1, 50)
 monitoring = false
 
 [node name="EnemyPath" type="Path2D" parent="."]
-position = Vector2(-43, 29)
+position = Vector2(6, 29)
 curve = SubResource("Curve2D_u7krg")
 
 [node name="Enemy1" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(50.8355, -207.57)
+position = Vector2(47.0765, -209.341)
 progress = 53.3518
 rotates = false
 speed = 82.0
@@ -145,7 +143,7 @@ chair_rush_speed = 65.0
 max_reaction_speed = 0.2
 
 [node name="Enemy2" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-173.922, -83.9828)
+position = Vector2(-174.998, -81.3209)
 progress = 918.732
 rotates = false
 speed = 82.0
@@ -153,7 +151,7 @@ chair_rush_speed = 65.0
 max_reaction_speed = 0.2
 
 [node name="Enemy3" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-112.934, 104.997)
+position = Vector2(-110.895, 106.846)
 progress = 707.285
 rotates = false
 speed = 82.0
@@ -161,15 +159,15 @@ chair_rush_speed = 65.0
 max_reaction_speed = 0.2
 
 [node name="Enemy4" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(173.463, -98.1057)
-progress = 224.815
+position = Vector2(179.397, -81.1528)
+progress = 246.931
 rotates = false
 speed = 82.0
 chair_rush_speed = 65.0
 max_reaction_speed = 0.2
 
 [node name="Enemy5" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(52.3762, 141.626)
+position = Vector2(55.0877, 141.361)
 progress = 530.636
 rotates = false
 speed = 82.0
@@ -177,7 +175,7 @@ chair_rush_speed = 65.0
 max_reaction_speed = 0.2
 
 [node name="Enemy6" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-106.337, -176.185)
+position = Vector2(-110.317, -174.459)
 progress = 1034.31
 rotates = false
 speed = 82.0
@@ -185,7 +183,7 @@ chair_rush_speed = 65.0
 max_reaction_speed = 0.2
 
 [node name="Enemy7" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(150.549, 69.4193)
+position = Vector2(151.581, 65.3096)
 progress = 402.846
 rotates = false
 speed = 82.0
@@ -193,7 +191,7 @@ chair_rush_speed = 65.0
 max_reaction_speed = 0.2
 
 [node name="Enemy8" parent="EnemyPath" instance=ExtResource("11_isnuc")]
-position = Vector2(-172.511, 12.4)
+position = Vector2(-173.732, 15.4142)
 progress = 819.865
 rotates = false
 speed = 82.0
@@ -202,18 +200,19 @@ max_reaction_speed = 0.2
 
 [node name="CbsrHr" type="Sprite2D" parent="."]
 z_index = -2
+position = Vector2(49, -3)
 texture = ExtResource("13_h2o2g")
 
 [node name="WallInner" type="StaticBody2D" parent="."]
 z_index = -1
-position = Vector2(-49, -3)
+position = Vector2(0, -6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallInner"]
 position = Vector2(6, 0)
 shape = SubResource("CircleShape2D_34kux")
 
 [node name="WallOuter" type="StaticBody2D" parent="."]
-position = Vector2(-49, 43)
+position = Vector2(0, 43)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WallOuter"]
 polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114, 207, -12, 179, 59, 147, 99, 91, 137, 34, 153, -41, 149, -91, 131, -135, 98, -160, 70, -195, -4, -195, -81, -166, -159, -113, -210, -60, -241, -2, -251, -23, -304, -246, -173, -232, 110, -105, 203, 142, 209, 312, -114, 14, -294)
@@ -221,7 +220,7 @@ polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114,
 [node name="Timer" type="Timer" parent="."]
 
 [node name="PlateGreen48" type="Sprite2D" parent="."]
-position = Vector2(-277, -5)
+position = Vector2(-227, -5)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen48"]
@@ -229,7 +228,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_myvdm")
 
 [node name="PlateGreen49" type="Sprite2D" parent="."]
-position = Vector2(162, 134)
+position = Vector2(212, 134)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen49"]
@@ -237,7 +236,7 @@ position = Vector2(1, 2)
 texture = ExtResource("17_myvdm")
 
 [node name="PlateGreen50" type="Sprite2D" parent="."]
-position = Vector2(159, -124)
+position = Vector2(209, -124)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen50"]
@@ -245,7 +244,7 @@ position = Vector2(1, 2)
 texture = ExtResource("18_t6t3m")
 
 [node name="PlateGreen71" type="Sprite2D" parent="."]
-position = Vector2(-307, 120)
+position = Vector2(-257, 120)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen71"]
@@ -253,7 +252,7 @@ position = Vector2(1, 2)
 texture = ExtResource("18_t6t3m")
 
 [node name="PlateGreen51" type="Sprite2D" parent="."]
-position = Vector2(-271, 56)
+position = Vector2(-221, 56)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen51"]
@@ -261,7 +260,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_cadhe")
 
 [node name="PlateGreen52" type="Sprite2D" parent="."]
-position = Vector2(197, 25)
+position = Vector2(247, 25)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen52"]
@@ -269,7 +268,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_cadhe")
 
 [node name="PlateGreen53" type="Sprite2D" parent="."]
-position = Vector2(-240, -135)
+position = Vector2(-190, -135)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen53"]
@@ -277,7 +276,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_cadhe")
 
 [node name="PlateGreen67" type="Sprite2D" parent="."]
-position = Vector2(-330, -42)
+position = Vector2(-280, -42)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen67"]
@@ -285,7 +284,7 @@ position = Vector2(1, 2)
 texture = ExtResource("19_cadhe")
 
 [node name="PlateGreen54" type="Sprite2D" parent="."]
-position = Vector2(-241, 135)
+position = Vector2(-191, 135)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen54"]
@@ -293,7 +292,7 @@ position = Vector2(1, 2)
 texture = ExtResource("20_hlhp5")
 
 [node name="PlateGreen55" type="Sprite2D" parent="."]
-position = Vector2(188, -58)
+position = Vector2(238, -58)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen55"]
@@ -301,7 +300,7 @@ position = Vector2(2, 7)
 texture = ExtResource("21_8jtfe")
 
 [node name="PlateGreen56" type="Sprite2D" parent="."]
-position = Vector2(-187, 181)
+position = Vector2(-137, 181)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen56"]
@@ -309,7 +308,7 @@ position = Vector2(1, 2)
 texture = ExtResource("20_hlhp5")
 
 [node name="PlateGreen58" type="Sprite2D" parent="."]
-position = Vector2(-198, -191)
+position = Vector2(-148, -191)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen58"]
@@ -317,7 +316,7 @@ position = Vector2(6, 1)
 texture = ExtResource("22_io8r2")
 
 [node name="PlateGreen69" type="Sprite2D" parent="."]
-position = Vector2(-327, 29)
+position = Vector2(-277, 29)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen69"]
@@ -325,7 +324,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_tmnys")
 
 [node name="PlateGreen70" type="Sprite2D" parent="."]
-position = Vector2(182, -176)
+position = Vector2(232, -176)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen70"]
@@ -333,7 +332,7 @@ position = Vector2(1, 5)
 texture = ExtResource("23_tmnys")
 
 [node name="PlateGreen59" type="Sprite2D" parent="."]
-position = Vector2(-274, -75)
+position = Vector2(-224, -75)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen59"]
@@ -345,7 +344,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_6vfsj")
 
 [node name="PlateGreen68" type="Sprite2D" parent="."]
-position = Vector2(-274, -75)
+position = Vector2(-224, -75)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen68"]
@@ -357,7 +356,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_6vfsj")
 
 [node name="PlateGreen60" type="Sprite2D" parent="."]
-position = Vector2(121, -179)
+position = Vector2(171, -179)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen60"]
@@ -369,7 +368,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_6vfsj")
 
 [node name="PlateGreen66" type="Sprite2D" parent="."]
-position = Vector2(-306, -129)
+position = Vector2(-256, -129)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen66"]
@@ -381,7 +380,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_6vfsj")
 
 [node name="PlateGreen61" type="Sprite2D" parent="."]
-position = Vector2(186, 77)
+position = Vector2(236, 77)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen61"]
@@ -393,7 +392,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_6vfsj")
 
 [node name="PlateGreen62" type="Sprite2D" parent="."]
-position = Vector2(114, 180)
+position = Vector2(164, 180)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen62"]
@@ -401,7 +400,7 @@ position = Vector2(2, 0)
 texture = ExtResource("25_a3o6h")
 
 [node name="PlateGreen73" type="Sprite2D" parent="."]
-position = Vector2(221, -112)
+position = Vector2(271, -112)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen73"]
@@ -409,7 +408,7 @@ position = Vector2(2, 0)
 texture = ExtResource("25_a3o6h")
 
 [node name="PlateGreen77" type="Sprite2D" parent="."]
-position = Vector2(223, 139)
+position = Vector2(273, 139)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen77"]
@@ -417,7 +416,7 @@ position = Vector2(2, 0)
 texture = ExtResource("25_a3o6h")
 
 [node name="PlateGreen74" type="Sprite2D" parent="."]
-position = Vector2(243, -25)
+position = Vector2(293, -25)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen74"]
@@ -429,7 +428,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_6vfsj")
 
 [node name="PlateGreen75" type="Sprite2D" parent="."]
-position = Vector2(243, -25)
+position = Vector2(293, -25)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen75"]
@@ -441,7 +440,7 @@ position = Vector2(-3, -5)
 texture = ExtResource("24_6vfsj")
 
 [node name="PlateGreen76" type="Sprite2D" parent="."]
-position = Vector2(242, 70)
+position = Vector2(292, 70)
 texture = ExtResource("16_e8a2x")
 
 [node name="BeefNigiri-export" type="Sprite2D" parent="PlateGreen76"]
