@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://bwqs08tpntw4e"]
+[gd_scene load_steps=31 format=3 uid="uid://bwqs08tpntw4e"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_refpj"]
 [ext_resource type="FontFile" uid="uid://c5rvq3whmtxy2" path="res://m6x11.ttf" id="2_l5t5q"]
@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bg5h0rdcp2v3a" path="res://Assets/Gyoza.png" id="23_epxjh"]
 [ext_resource type="Texture2D" uid="uid://b6vj1xm4t6o6l" path="res://Assets/edamame.png" id="24_4e2ll"]
 [ext_resource type="Texture2D" uid="uid://cfnorlgpvq6ix" path="res://Assets/miso soup character.png" id="25_rmwqh"]
+[ext_resource type="PackedScene" uid="uid://ds3f3cl7k2pts" path="res://Scenes/Entity/wall.tscn" id="26_wfprk"]
 
 [sub_resource type="Curve2D" id="Curve2D_cdgim"]
 _data = {
@@ -41,11 +42,11 @@ _data = {
 }
 point_count = 23
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_refpj"]
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_wrsdo"]
 vertices = PackedVector2Array(414.078, 228.93, -414.219, 218.063, -434.773, -226.039, 421.906, -233.953)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(-440, -231, 427, -239, 419, 234, -419, 223)])
-agent_radius = 5.0
+agent_radius = 20.0
 
 [node name="Node2D" type="Node2D" node_paths=PackedStringArray("player", "inner_wall", "timer")]
 process_mode = 1
@@ -463,8 +464,46 @@ theme_override_fonts/normal_font = ExtResource("2_l5t5q")
 text = "Main Menu"
 
 [node name="Place your obstacles under here" type="NavigationRegion2D" parent="."]
-navigation_polygon = SubResource("NavigationPolygon_refpj")
+position = Vector2(-49, -4)
+rotation = 6.28319
+navigation_polygon = SubResource("NavigationPolygon_wrsdo")
 navigation_layers = 3
+
+[node name="wall" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(75, -88)
+
+[node name="wall8" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(-71, -20)
+
+[node name="wall5" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(24, 144)
+
+[node name="wall7" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(110, 82)
+
+[node name="wall6" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(52, 68)
+
+[node name="wall2" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(150, 17)
+
+[node name="wall3" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(-74, 123)
+
+[node name="wall4" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(-21, -69)
+
+[node name="wall9" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(115, -47)
+
+[node name="wall10" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(-47, -129)
+
+[node name="wall11" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(-64, 63)
+
+[node name="wall12" parent="Place your obstacles under here" instance=ExtResource("26_wfprk")]
+position = Vector2(-120, 32)
 
 [connection signal="child_entered_tree" from="." to="ChairManager" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

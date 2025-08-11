@@ -116,7 +116,7 @@ func _process(delta)-> void:
 						moveTween.kill()
 					moveTween = create_tween()
 					set_collision_layer_value(1, false)
-					moveTween.tween_property(self, "global_position", Global.cur_level_reference.get_global_mouse_position(), 2)
+					moveTween.tween_property(self, "global_position", Global.cur_level_reference.get_global_mouse_position(), 2.5)
 					await moveTween.finished
 					set_collision_layer_value(1, true)
 			
@@ -180,7 +180,7 @@ func _on_hitbox_area_body_entered(body: Node2D) -> void:
 	if body.get_parent() is PathFollow2D and punch_queued:
 		AudioHandler.play_sfx(powerup_sound)
 		punch_queued = false
-		body.get_parent().enemy_knockback((body.global_position - global_position)* 20)
+		body.get_parent().enemy_knockback((body.global_position - global_position)* 25)
 
 func _on_hitbox_area_body_exited(body: Node2D) -> void:
 	_on_hitbox_area_body_entered(body)

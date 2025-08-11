@@ -7,12 +7,12 @@
 script = ExtResource("2_ot1p1")
 powerup_name = "Chopstick"
 powerup_type = 2
-description = "Flings entities to a random point. 5 uses."
+description = "Flings entities to a random point. 4 uses."
 card_preview = ExtResource("1_vulo5")
 image = ExtResource("1_vulo5")
 target = ""
 impact = 0.0
-uses = 5
+uses = 4
 active_ability = "fling"
 duration = 10
 duration_type = 0

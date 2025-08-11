@@ -8,14 +8,14 @@
 script = ExtResource("2_bhtkj")
 powerup_name = "Kakigori"
 powerup_type = 2
-description = "Freezes entities. 3 uses."
+description = "Freezes entities briefly. 4 uses."
 card_preview = ExtResource("1_f880o")
 image = ExtResource("2_evmo6")
 target = ""
 impact = 0.0
-uses = 3
+uses = 4
 active_ability = "freeze"
-duration = 2
+duration = 1
 duration_type = 0
 funny = "listen to aiscream by aiscream"
 hint = "Click on the icon, then click anywhere to create a short-lasting freeze area!"

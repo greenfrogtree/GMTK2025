@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://dymi8lcmqqba2"]
+[gd_scene load_steps=33 format=3 uid="uid://dymi8lcmqqba2"]
 
 [ext_resource type="Script" uid="uid://3bch48lpob4o" path="res://Scripts/node_2d.gd" id="1_w4q1f"]
 [ext_resource type="PackedScene" uid="uid://c8bj6im653t8s" path="res://Assets/death_animation.tscn" id="2_jj652"]
@@ -48,6 +48,12 @@ point_count = 23
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_34kux"]
 radius = 162.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_avpll"]
+size = Vector2(522, 656)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3b6q8"]
+size = Vector2(542, 656)
 
 [node name="Node2D2" type="Node2D" node_paths=PackedStringArray("player", "inner_wall", "timer")]
 process_mode = 1
@@ -159,7 +165,7 @@ texture = ExtResource("13_gbm5o")
 
 [node name="WallInner" type="StaticBody2D" parent="."]
 z_index = -1
-position = Vector2(0, 14)
+position = Vector2(0, 10)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallInner"]
 position = Vector2(6, 0)
@@ -167,6 +173,14 @@ shape = SubResource("CircleShape2D_34kux")
 
 [node name="WallOuter" type="StaticBody2D" parent="."]
 position = Vector2(0, 60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallOuter"]
+position = Vector2(475, -65)
+shape = SubResource("RectangleShape2D_avpll")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WallOuter"]
+position = Vector2(-471, -53)
+shape = SubResource("RectangleShape2D_3b6q8")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WallOuter"]
 polygon = PackedVector2Array(6, -248, 76, -240, 148, -193, 178, -156, 198, -114, 207, -12, 179, 59, 147, 99, 91, 137, 34, 153, -41, 149, -91, 131, -135, 98, -160, 70, -195, -4, -195, -81, -166, -159, -113, -210, -60, -241, -2, -251, -23, -304, -246, -173, -232, 110, -105, 203, 142, 209, 312, -114, 14, -294)

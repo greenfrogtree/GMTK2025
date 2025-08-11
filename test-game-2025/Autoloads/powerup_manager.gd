@@ -93,9 +93,8 @@ func non_passive_add(powerup, uses = 0):
 	print("Added non-passive ability to Global.player_powerups.")
 
 func create_pickup():
-	var powerup = _all_powerups.pick_random()
-	while powerup.powerup_type == powerup.PowerUpType.PASSIVE:
-		powerup = _all_powerups.pick_random()
+	var powerup = choose_pickup_powerup()
+	if not powerup: return
 	print("gen", powerup.powerup_name)
 	var pickup = TextureRect.new()
 	pickup.size = Vector2(64, 64)
@@ -150,3 +149,12 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
 		pickup_remove.queue_free()
+
+func choose_pickup_powerup():
+	var powerup = _all_powerups.pick_random()
+	var counter = 0
+	while (powerup.powerup_type == powerup.PowerUpType.PASSIVE or powerup in pickups.values()) and counter <= 100:
+		powerup = _all_powerups.pick_random()
+		counter += 1
+	if counter >= 99: powerup = null
+	return powerup

@@ -7,7 +7,7 @@
 script = ExtResource("2_m864h")
 powerup_name = "Pick-up"
 powerup_type = 1
-description = "Press T, move to mouse in 2 secs. 4 uses."
+description = "Press T, move to mouse in 2.5 secs. 4 uses."
 card_preview = ExtResource("1_4i3sj")
 image = ExtResource("1_4i3sj")
 target = "teleport"

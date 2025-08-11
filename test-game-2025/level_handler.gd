@@ -47,6 +47,8 @@ func dialogue(list: Array[String]):
 	cur_level.ui_layer.add_child(_dialogue)
 	_dialogue.dialogue_over.connect(dialogue_over)
 	get_tree().set_deferred("paused", true)
+	for child in Global.cur_level_reference.get_node("UILayer/EnemyArrowPath").get_children():
+		child.queue_free()
 	await dialogue_over()
 	
 func dialogue_over():

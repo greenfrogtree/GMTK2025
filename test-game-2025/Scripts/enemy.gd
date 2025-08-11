@@ -227,8 +227,9 @@ func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
 		knockback = knockback_strength
 		moveTween.tween_property(self, "knockback", Vector2.ZERO, duration)
 	elif cur_state == State.CIRCLE:
-		var dist = get_parent().curve.get_closest_offset(Global.cur_level_reference.player.position) - progress
+		var dist = get_parent().curve.get_closest_offset(get_parent().to_local(Global.cur_level_reference.player.position)) - progress
 		if abs(dist) > 300: dist = -dist
+		print(dist)
 		var push = sign(dist) * 150
 		moveTween.tween_property(self, "progress", progress - push, duration)
 	await moveTween.finished
@@ -269,6 +270,7 @@ func distance_from_player():
 	
 func update_arrow():
 	if distance_from_player(): 
-		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(240, 135))
 		arrow.get_node("Sprite2D").global_rotation = 0 
-		arrow.get_node("TextureRect").rotation = atan2(arrow.position.y - 105, arrow.position.x - 210) - arrow.rotation - PI / 2
+		var angle = atan2(arrow.position.y - 135, arrow.position.x - 240)
+		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(240, 135) - 16 * Vector2(1.5 * cos(angle), sin(angle)))
+		arrow.get_node("TextureRect").rotation = angle - arrow.rotation - PI / 2
