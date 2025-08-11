@@ -7,12 +7,12 @@
 script = ExtResource("2_6hler")
 powerup_name = "Ginger"
 powerup_type = 1
-description = "+4 Punch. E to trigger."
+description = "+5 Punch. E to trigger."
 card_preview = ExtResource("1_ug7ay")
 image = ExtResource("1_ug7ay")
 target = "enemy"
 impact = 0.0
-uses = 4
+uses = 5
 active_ability = ""
 duration = 0
 duration_type = null
