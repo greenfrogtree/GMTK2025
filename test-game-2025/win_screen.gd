@@ -10,6 +10,7 @@ func _ready() -> void:
 	"player_speed": 1,
 	"enemy_speed": 1,
 	"luck": 1 }
+	SignalBus.bar_powerup_added.emit()
 	AudioHandler.instance_music()
 	AudioHandler.set_stream(music)
 	AudioHandler.play_music()

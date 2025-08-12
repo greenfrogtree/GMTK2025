@@ -142,6 +142,8 @@ func _handle_circling(delta: float):
 
 	enemy_character_body.global_position = global_position
 	sprite.global_rotation = 0
+	
+	sprite.flip_h = !(progress > get_parent().curve.get_baked_length() * 0.25 && progress < get_parent().curve.get_baked_length() * 0.75)
 
 func _handle_chair_seeking(_delta: float):
 	pass
@@ -242,6 +244,7 @@ func _on_timer_timeout() -> void:
 func make_path_to_chair():
 	if nearest_chair_target:
 		navigation_agent_2d.target_position = nearest_chair_target.global_position
+	if not cur_state == State.SEATED: sprite.flip_h = nearest_chair_target.global_position.x - sprite.global_position.x > 0
 #endregion
 
 func handle_arrow():
