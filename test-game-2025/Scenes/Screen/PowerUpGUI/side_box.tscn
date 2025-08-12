@@ -133,6 +133,7 @@ _data = {
 }
 
 [node name="PowerupContainer" type="VBoxContainer" node_paths=PackedStringArray("powerup_button", "uses_label")]
+z_index = 2
 material = SubResource("ShaderMaterial_4oro1")
 offset_right = 53.0
 offset_bottom = 69.0
@@ -189,7 +190,6 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.04811, 1.04811)
 
 [node name="UsesLabel" type="Label" parent="FreeMovementUsesLabel/CenterUsesLabel"]
 layout_mode = 1

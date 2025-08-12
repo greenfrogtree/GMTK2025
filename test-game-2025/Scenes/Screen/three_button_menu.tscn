@@ -17,6 +17,7 @@
 gradient = SubResource("Gradient_xwl8j")
 
 [node name="ThreeButtonMenu" type="Control" node_paths=PackedStringArray("buttons")]
+z_index = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

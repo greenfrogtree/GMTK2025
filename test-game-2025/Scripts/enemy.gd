@@ -230,8 +230,8 @@ func enemy_knockback(knockback_strength: Vector2, duration: float = 0.25):
 		var dist = get_parent().curve.get_closest_offset(get_parent().to_local(Global.cur_level_reference.player.position)) - progress
 		if abs(dist) > 300: dist = -dist
 		print(dist)
-		var push = sign(dist) * 150
-		moveTween.tween_property(self, "progress", progress - push, duration)
+		var push = sign(dist) * 200
+		moveTween.tween_property(self, "progress", progress - push, duration * 1.5)
 	await moveTween.finished
 	moveTween.kill()
 

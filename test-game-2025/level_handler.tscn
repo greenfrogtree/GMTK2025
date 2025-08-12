@@ -19,7 +19,7 @@
 [ext_resource type="Shader" uid="uid://cuur0whpmdctd" path="res://level_handler.gdshader" id="15_7f2ic"]
 [ext_resource type="AudioStream" uid="uid://dbus1cin1gi13" path="res://Assets/Power Up Sound (Click Sound- Choose).wav" id="16_f2jn7"]
 [ext_resource type="Texture2D" uid="uid://bg851tbmgt7dw" path="res://Assets/color_rect.png" id="16_stdk5"]
-[ext_resource type="AudioStream" uid="uid://tb81vl2xcdrm" path="res://Assets/Power Up Sound (2).wav" id="19_ieiuh"]
+[ext_resource type="AudioStream" uid="uid://dnwvo54suhg4h" path="res://Assets/Power Up Sound.wav" id="20_30fte"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6sqxo"]
 shader = ExtResource("15_7f2ic")
@@ -146,5 +146,5 @@ libraries = {
 }
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("19_ieiuh")
+stream = ExtResource("20_30fte")
 volume_db = -10.0

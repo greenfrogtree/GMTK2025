@@ -12,6 +12,7 @@ func _ready():
 func _update_powerup_bar():
 	clear_children($VBoxContainer)
 	clear_children($HBoxContainer)
+	
 	#placing back containers for all of the powerups
 	for powerup in Global.player_powerups:
 		if powerup.uses_left <= 0:
@@ -44,6 +45,9 @@ func place_down_power(powerup : powerupres):
 		click_position = Global.cur_level_reference.get_global_mouse_position() +Vector2(-32, -32)
 	
 	#create a rect with an area2D that'll affect the player's movement
+	PowerupManager.selected_powerup = null
+	if PowerupManager.hint: PowerupManager.hint.kill()
+	
 	var powerup_img = TextureRect.new()
 	powerup_img.texture = powerup.image
 	powerup_img.size = Vector2(64, 64)

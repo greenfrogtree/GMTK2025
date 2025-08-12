@@ -15,24 +15,28 @@ var icon:= preload("res://Assets/Props/Speed_boost.png"):
 		if new_icon:
 			icon = new_icon
 
+var not_important = 1
+
 func _ready() -> void:
-	global_position = Vector2(180, -220)
-	#print("won tween")
-	if tween:
-		tween.kill()
-	#print("won tween2")
+	global_position = Vector2(180, 20)
 	label.text = str(text)
 	sprite_2d.texture = icon
-	#print("won tween3")
+	
+func jumpy():
+	global_position = Vector2(180, -220)
+	if tween:
+		tween.kill()
 	tween = create_tween()
-	tween.tween_property(self, "global_position", Vector2(180, 20), 1.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	await get_tree().create_timer(5.0).timeout
-	print("won tween4")
+	var timerspeed = 1.5 - not_important * 0.5
+	print(timerspeed, " jung ", not_important)
+	tween.tween_property(self, "global_position", Vector2(180, 20), 1.5 / timerspeed).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	await get_tree().create_timer(5.0 / ((timerspeed - 1) * 10 + timerspeed)).timeout
 	tween.kill()
 	tween = create_tween()
-	print("won tween5")
-	tween.tween_property(self, "global_position", Vector2(180, -220), 1.5)
+	tween.tween_property(self, "global_position", Vector2(180, -220), 1.5 / timerspeed)
 	await tween.finished
-	print("won tween6")
 	tween.kill()
+	kill()
+
+func kill():
 	queue_free()

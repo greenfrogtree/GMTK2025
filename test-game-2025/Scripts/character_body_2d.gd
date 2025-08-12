@@ -89,7 +89,6 @@ func _process(delta)-> void:
 				velocity = velocity.limit_length(speed*Global.passive_mults["player_speed"])
 			
 			if Input.is_action_just_pressed("dash") and !dashing:
-				AudioHandler.play_sfx(powerup_sound)
 				print("action pressed dash")
 				var powerup_ref
 				for powerup in Global.player_powerups:
@@ -97,6 +96,7 @@ func _process(delta)-> void:
 					if powerup.powerup_name == "Dash":
 						powerup_ref = powerup
 				if powerup_ref and powerup_ref.uses_left > 0:
+					AudioHandler.play_sfx(powerup_sound)
 					SignalBus.player_dash.emit()
 					dashing= true
 					dash_timer = dash_length
@@ -110,6 +110,7 @@ func _process(delta)-> void:
 					if powerup.powerup_name == "Pick-up":
 						powerup_ref = powerup
 				if powerup_ref and powerup_ref.uses_left > 0:
+					AudioHandler.play_sfx(powerup_sound)
 					powerup_ref.uses_left -= 1
 					SignalBus.bar_powerup_added.emit()
 					if moveTween and moveTween.is_valid():

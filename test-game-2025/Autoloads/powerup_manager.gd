@@ -17,10 +17,11 @@ var particles_pickup_packed: PackedScene = preload("uid://gqt436jh8m8l")
 ]
 
 var _current_menu_instance: Control = null
+var selected_powerup = null
 
 var pickups = {}
 var newhint
-var ultahint
+var hint
 func _ready():
 	SignalBus.player_won.connect(_on_player_won)
 	SignalBus.powerup_pickup.connect(create_pickup)
@@ -77,10 +78,6 @@ func _on_powerup_chosen(chosen_powerup_dict: Resource):
 	for powerup in Global.player_powerups:
 		powerup.uses_from_round = powerup.uses_left
 		
-	#var realHint = newhint.instantiate()
-	#realHint.text = chosen_powerup_dict.hint
-	#realHint.icon = chosen_powerup_dict.card_preview
-	#Global.cur_level_reference.ui_layer.call_deferred("add_child", realHint)
 
 func non_passive_add(powerup, uses = 0):
 	if uses == 0: uses = powerup.uses
@@ -138,14 +135,8 @@ func claim_powerup(body:CharacterBody2D, powerup:Resource):
 		#particles.finished.connect(func star_particles(): particles.queue_free())
 		
 		#some of it crashes check for optimization
-		if is_instance_valid(ultahint): Global.cur_level_reference.ui_layer.remove_child(ultahint)
-		ultahint = newhint.instantiate()
-		ultahint.text = powerup.hint
-		ultahint.icon = powerup.card_preview
-
-		#Global.cur_level_reference.ui_layer.get_child(1).text = powerup.hint
-
-		Global.cur_level_reference.ui_layer.add_child(ultahint)
+		create_powerup_hint(powerup, true)
+		
 	if pickup_remove:
 		pickups.erase(pickups.find_key(powerup))
 		pickup_remove.queue_free()
@@ -158,3 +149,13 @@ func choose_pickup_powerup():
 		counter += 1
 	if counter >= 99: powerup = null
 	return powerup
+
+func create_powerup_hint(powerup, jumpy):
+	if is_instance_valid(hint) and !hint.is_queued_for_deletion(): hint.kill()
+	hint = newhint.instantiate()
+	hint.text = powerup.hint
+	hint.icon = powerup.card_preview
+	Global.cur_level_reference.ui_layer.add_child(hint)
+	if jumpy: 
+		hint.jumpy()
+		if selected_powerup != null: hint.not_important = 0

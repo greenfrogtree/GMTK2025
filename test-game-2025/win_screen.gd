@@ -5,6 +5,11 @@ extends Node2D
 @export var music: AudioStream
 
 func _ready() -> void:
+	Global.player_powerups = []
+	Global.passive_mults = {
+	"player_speed": 1,
+	"enemy_speed": 1,
+	"luck": 1 }
 	AudioHandler.instance_music()
 	AudioHandler.set_stream(music)
 	AudioHandler.play_music()

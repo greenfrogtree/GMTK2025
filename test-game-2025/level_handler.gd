@@ -111,7 +111,6 @@ func sequence1():
 	switch_to_level(level_array['win_screen'])
 	dialogue(["Welcome to the WORLD FINALS!!! \nWe've worked so hard to get here, so enjoy yourself a little!", "...", "What do you mean I didn't work hard?", "...", "You still want to be free? \nSeriously? ", "Well, I don't CARE that I promised!", "There's nothing after this anyway, trust me. Now Let me get you some more powerups...", "Hey! Wait, where are you going?!! \nGET BACK HERE!!!!"])
 	await SignalBus.bar_powerup_added
-	Global.player_powerups = []
 	transition()
 	switch_to_level(level_array['win_screen_test'])
 func restart_level():
@@ -132,4 +131,4 @@ func pop_sound():
 func powerup_sound():
 	AudioHandler.play_sfx(powerup)
 func powerup_choose_sound():
-	$AudioStreamPlayer2D.play()
+	$AudioStreamPlayer2D.play(1)
