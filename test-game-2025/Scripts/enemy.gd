@@ -273,7 +273,8 @@ func distance_from_player():
 	
 func update_arrow():
 	if distance_from_player(): 
-		arrow.get_node("Sprite2D").global_rotation = 0 
+		arrow.get_node("Sprite2D").global_rotation = 0
+		arrow.get_node("Sprite2D").flip_h = sprite.flip_h 
 		var angle = atan2(arrow.position.y - 135, arrow.position.x - 240)
 		arrow.progress = arrow.get_parent().curve.get_closest_offset(distance_from_player() + Vector2(240, 135) - 16 * Vector2(1.5 * cos(angle), sin(angle)))
 		arrow.get_node("TextureRect").rotation = angle - arrow.rotation - PI / 2
